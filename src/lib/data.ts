@@ -1,4 +1,4 @@
-// Builds everything the page needs from content.toml + the résumé repo (ported from the old build.py).
+// Builds everything the page needs from content.toml + the resume repo (ported from the old build.py).
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'smol-toml';
@@ -85,7 +85,7 @@ export async function buildData() {
   if (email) clist.push(['Email', esc(email), `mailto:${email}`]);
   if (linkedin) clist.push(['LinkedIn', esc(shortUrl(linkedin)), linkedin]);
   if (github) clist.push(['GitHub', esc(shortUrl(github)), github]);
-  if (pdfs.length) clist.push(['Résumé PDF', esc(pdfs[0][0]), pdfs[0][1]]);
+  if (pdfs.length) clist.push(['Resume PDF', esc(pdfs[0][0]), pdfs[0][1]]);
   clist.push(['Resume repo', 'vchudaev_resume on GitHub', RESUME_REPO_URL]);
 
   const shortName = first || name.split(' ')[0];
@@ -100,7 +100,7 @@ export async function buildData() {
     canonical: site.base_url ?? '',
     name, role, shortName, location,
     resumeHref: pdfs.length ? pdfs[0][1] : RESUME_REPO_URL,
-    resumeLabel: pdfs.length ? 'Résumé (PDF)' : 'Resume',
+    resumeLabel: pdfs.length ? 'Resume (PDF)' : 'Resume',
   };
   return { P, page };
 }

@@ -1,4 +1,4 @@
-// Tiny Markdown helpers for the résumé repo files (ported from the old build.py).
+// Tiny Markdown helpers for the resume repo files (ported from the old build.py).
 
 export const esc = (s: string): string =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');

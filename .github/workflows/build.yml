@@ -9,7 +9,7 @@ on:
   repository_dispatch:
     types: [resume-updated]        # sent by vchudaev_resume on every push (needs a token there)
   schedule:
-    - cron: "*/30 * * * *"         # fallback: picks up résumé changes even without the token
+    - cron: "*/30 * * * *"         # fallback: picks up resume changes even without the token
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
       - name: Check out the site
         uses: actions/checkout@v4
 
-      - name: Check out the résumé (source of truth)
+      - name: Check out the resume (source of truth)
         uses: actions/checkout@v4
         with:
           repository: martycow/vchudaev_resume
