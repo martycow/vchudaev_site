@@ -35,7 +35,7 @@ Reason: "Slava" is easy to say. The full name is unique and makes search find th
 | 8 | Contact | exists | résumé README "Contact Info" |
 | 9 | `/archive`: first projects | new page | new folder `Showcase/Archive/` + `Archive.md` |
 | 10 | `/uses`: software, hardware, OS | new page | new file `Uses.md` in the résumé repo |
-| 11 | Easter egg | new | site repo only (`app.js`) |
+| 11 | Easter egg | new | site repo only (small script in `public/`) |
 
 ## Decisions
 
