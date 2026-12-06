@@ -61,7 +61,7 @@ Without this, résumé changes reach the site within about 30 minutes (scheduled
 ## Move the Pi to the new deploy (one time)
 
 ```bash
-cd ~/vchudaev_site && git pull && cd deploy
+cd /var/lib/portfolio/site-repo/deploy   # the old deploy.sh keeps this copy up to date
 sudo ./install.sh                     # installs the new deploy.sh, keeps your env file
                                       # your old /etc/portfolio/portfolio.env keeps working (DEPLOY_BRANCH defaults to "deploy")
 sudo systemctl start portfolio-deploy.service && journalctl -u portfolio-deploy -n 20
