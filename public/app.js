@@ -38,15 +38,15 @@ $('gem').innerHTML=sprite(GEM,'');
 
 $('pitch').textContent=P.pitch;
 $('meta').innerHTML=P.meta.map(m=>`<span>${m}</span>`).join('');
-$('shelf').innerHTML=C.map((c,i)=>`<button class="cover" data-i="${i}" aria-pressed="false"><span class="ci"><img src="img/${c.img}" alt=""><span class="badge">${c.stat}</span></span><div class="t"><b>${c.t}</b><span class="s">${c.kind} · ${c.yr}</span></div></button>`).join('');
+$('shelf').innerHTML=C.map((c,i)=>`<button class="cover" data-i="${i}" aria-pressed="false"><span class="ci"><img src="${c.img}" alt=""><span class="badge">${c.stat}</span></span><div class="t"><b>${c.t}</b><span class="s">${c.kind} · ${c.yr}</span></div></button>`).join('');
 
 function showShot(j){const c=C[cur];shot=j;const g=c.gal[j];
- $('vimg').src='img/'+g[0];$('vimg').alt=c.t+': '+g[1];$('vcap').textContent=g[1];
+ $('vimg').src=g[0];$('vimg').alt=c.t+': '+g[1];$('vcap').textContent=g[1];
  document.querySelectorAll('#gal button').forEach((b,k)=>b.setAttribute('aria-pressed',k===j));}
 
 function sel(i,scroll){cur=(i+C.length)%C.length;const c=C[cur];
  document.querySelectorAll('.cover').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===cur));
- $('store').innerHTML=`<div><div class="viewer"><img id="vimg" src="" alt=""><span class="cap" id="vcap"></span></div><div class="gal" id="gal">${c.gal.map((g,k)=>`<button data-k="${k}" aria-pressed="false" aria-label="${g[1]}"><img src="img/${g[0]}" alt="" loading="lazy"></button>`).join('')}</div></div>
+ $('store').innerHTML=`<div><div class="viewer"><img id="vimg" src="" alt=""><span class="cap" id="vcap"></span></div><div class="gal" id="gal">${c.gal.map((g,k)=>`<button data-k="${k}" aria-pressed="false" aria-label="${g[1]}"><img src="${g[0]}" alt="" loading="lazy"></button>`).join('')}</div></div>
  <div class="info"><h2>${c.t}</h2><div class="badges"><span>${c.stat}</span><span>${c.kind}</span><span>${c.co}</span><span>${c.yr}</span></div><h3>What I did</h3><ul>${c.li.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Tech</h3><div class="tech">${c.tags.map(t=>`<span>${t}</span>`).join('')}</div>${c.link?`<a class="more" href="${c.link[1]}">${c.link[0]} →</a>`:''}</div>`;
  showShot(0);
  if(scroll)document.querySelectorAll('.cover')[cur].scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest',inline:'nearest'});
@@ -61,10 +61,10 @@ sel(0);
 const nav=$('nav');const io=new IntersectionObserver(es=>nav.classList.toggle('solid',!es[0].isIntersecting),{rootMargin:'-80px 0px 0px 0px'});io.observe($('top'));
 
 $('stats').innerHTML=P.figs.map(f=>`<div class="win"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
-$('toolgrid').innerHTML=P.tools.map(t=>`<figure><img src="img/${t.img}" alt="${t.t}" loading="lazy"><figcaption><b>${t.t}</b>${t.d}</figcaption></figure>`).join('');
+$('toolgrid').innerHTML=P.tools.map(t=>`<figure><img src="${t.img}" alt="${t.t}" loading="lazy"><figcaption><b>${t.t}</b>${t.d}</figcaption></figure>`).join('');
 const pr=P.projects;
-$('pgrid').innerHTML=`<article class="pc"><div class="art2">${pr[0].img?`<img src="img/${pr[0].img}" alt="${pr[0].alt||pr[0].t}" style="width:100%;height:100%;object-fit:cover">`:scene(23,false)+'<span class="tag">Placeholder art</span>'}</div><div class="b"><b>${pr[0].t}</b><p>${pr[0].d}</p><small>${pr[0].s}</small></div></article>
-<div class="stackp"><article class="pc"><img src="img/${pr[1].img}" alt="${pr[1].alt||pr[1].t}" style="aspect-ratio:16/9;object-fit:cover;width:100%" loading="lazy"><div class="b"><b>${pr[1].t}</b><p>${pr[1].d}</p><small>${pr[1].s}${pr[1].link?` · <a href="${pr[1].link[1]}">${pr[1].link[0]}</a>`:''}</small></div></article>
+$('pgrid').innerHTML=`<article class="pc"><div class="art2">${pr[0].img?`<img src="${pr[0].img}" alt="${pr[0].alt||pr[0].t}" style="width:100%;height:100%;object-fit:cover">`:scene(23,false)+'<span class="tag">Placeholder art</span>'}</div><div class="b"><b>${pr[0].t}</b><p>${pr[0].d}</p><small>${pr[0].s}</small></div></article>
+<div class="stackp"><article class="pc"><img src="${pr[1].img}" alt="${pr[1].alt||pr[1].t}" style="aspect-ratio:16/9;object-fit:cover;width:100%" loading="lazy"><div class="b"><b>${pr[1].t}</b><p>${pr[1].d}</p><small>${pr[1].s}${pr[1].link?` · <a href="${pr[1].link[1]}">${pr[1].link[0]}</a>`:''}</small></div></article>
 <div class="minis">${pr.slice(2).map(p=>`<div><i>${sprite(HEAD,'')}</i><b>${p.t}</b><span>${p.d}</span><em>${p.s}</em></div>`).join('')}</div></div>`;
 $('skillgrid').innerHTML=P.skills.map(s=>`<div><b>${s[0]}</b>${s[1].split(', ').map(x=>`<span>${x}</span>`).join('')}</div>`).join('');
 $('track').innerHTML=P.tl.map(r=>`<div class="${r[2]?'':'gap'}"><span class="y">${r[0]}</span><b>${r[1]}</b><span>${r[2]}</span><span>${r[3]}</span></div>`).join('');

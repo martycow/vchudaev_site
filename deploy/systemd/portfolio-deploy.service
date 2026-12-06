@@ -1,5 +1,5 @@
 [Unit]
-Description=Rebuild the portfolio site from GitHub if it changed
+Description=Deploy the built portfolio site from GitHub if it changed
 Wants=network-online.target
 After=network-online.target
 

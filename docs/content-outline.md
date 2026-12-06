@@ -10,7 +10,7 @@ guard: none
 # Content outline
 
 Step 1 of the site plan: decide **what** is on the site before the redesign decides **how** it looks.
-Rule: facts live in `vchudaev_resume` (source of truth). `content.toml` only picks and orders them.
+Rule: facts live in `vchudaev_resume` (source of truth). `src/content.toml` only picks and orders them.
 
 ## Name
 

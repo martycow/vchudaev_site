@@ -10,7 +10,7 @@ guard: none
 # Shot list
 
 Step 2 of the site plan. Put new files in `vchudaev_resume/Showcase/<year> - <project>/`.
-`build.py` already resizes every image to a web JPEG (max 1400 px for galleries, 1800 px for heroes, quality 82), so upload originals.
+The site build already resizes every image to a web JPEG (max 1400 px for galleries, 1800 px for heroes, quality 82), so upload originals.
 
 ## Spec
 
@@ -19,7 +19,7 @@ Step 2 of the site plan. Put new files in `vchudaev_resume/Showcase/<year> - <pr
 | PC screenshot | PNG, **1920×1080 or larger**, 16:9, full frame |
 | Mobile screenshot | PNG, landscape if the game is landscape, native device resolution |
 | Before/after pair | Same camera, same size, names end with `Before` and `After` |
-| Clip (for motion: climbing, AI, VFX) | MP4 H.264, 5 to 10 s, 1080p, no sound. Not supported by `build.py` yet, keep for later |
+| Clip (for motion: climbing, AI, VFX) | MP4 H.264, 5 to 10 s, 1080p, no sound. Not supported by the site build yet, keep for later |
 | HUD and debug | Clean HUD for gameplay shots. Debug overlays only in the Tools category |
 | File name | What it shows, e.g. `Combat - Ability Combo.png`. Category first helps sorting |
 | Private data | No player names, chat, internal URLs or unreleased content you may not show |

@@ -1,0 +1,85 @@
+# Build the site with Astro and publish the static files to the "deploy" branch.
+# The Raspberry Pi only pulls that branch (deploy/deploy.sh). It never builds anything.
+name: Build site
+
+on:
+  push:
+    branches: [main]
+  pull_request:                    # build and check only, never publishes
+  repository_dispatch:
+    types: [resume-updated]        # sent by vchudaev_resume on every push (needs a token there)
+  schedule:
+    - cron: "*/30 * * * *"         # fallback: picks up résumé changes even without the token
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Check out the résumé (source of truth)
+        uses: actions/checkout@v4
+        with:
+          repository: martycow/vchudaev_resume
+          path: resume
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Keep resized screenshots between runs
+        uses: actions/cache@v4
+        with:
+          path: .cache/img
+          key: img-${{ hashFiles('resume/Showcase/**') }}
+          restore-keys: img-
+
+      - run: npm ci
+
+      - name: Type check
+        run: npm run check
+        env:
+          RESUME_DIR: ${{ github.workspace }}/resume
+
+      - name: Build
+        run: npm run build
+        env:
+          RESUME_DIR: ${{ github.workspace }}/resume
+
+      - name: Sanity check
+        run: |
+          test -s dist/index.html
+          grep -q "</html>" dist/index.html
+          resume_rev=$(git -C resume rev-parse HEAD)
+          printf '%s:%s\n' "$resume_rev" "$GITHUB_SHA" > dist/.build-info
+
+      - name: Publish to the deploy branch (only if the files changed)
+        if: github.event_name != 'pull_request'
+        run: |
+          cd dist
+          git init -q -b deploy
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Build $(cat .build-info)"
+          new_tree=$(git rev-parse 'HEAD^{tree}')
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          old_tree=$(git fetch -q --depth 1 origin deploy 2>/dev/null && git rev-parse 'FETCH_HEAD^{tree}' || true)
+          # .build-info always changes, so compare the trees without it.
+          if [ -n "$old_tree" ] && [ "$(git ls-tree -r "$new_tree" | grep -v '\.build-info$')" = "$(git ls-tree -r FETCH_HEAD | grep -v '\.build-info$')" ]; then
+            echo "Site unchanged, nothing to publish."
+          else
+            git push -q -f origin deploy
+            echo "Published $(cat .build-info)"
+          fi
