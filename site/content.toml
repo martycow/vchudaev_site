@@ -1,0 +1,147 @@
+# Curated parts of the portfolio (Game library design). Everything else comes from the vchudaev_resume repo.
+# Image paths are relative to the root of vchudaev_resume, e.g. "Showcase/2025 - Pantheon/Gameplay.png".
+# build.py resizes them to web JPEGs, so pushing a screenshot to the resume repo and naming it here is enough.
+
+[site]
+display_name = "Slava Chudaev"          # empty = "Short name + Last name" from the README
+role = "Unity gameplay engineer"        # empty = second line of the resume .md
+pitch = "10+ years of software development and 7+ in Unity. I build gameplay systems, UI and designer tools for live mobile games and a PC MMORPG, from combat and AI to the editors designers use every day."
+                                        # empty = SUMMARY paragraph of the resume .md
+resume_md = "Resume_Gameplay_Engineer.md"
+base_url = ""                           # e.g. "https://<your hostname>/" once you pick one
+
+[[figures]]
+value = "50M+"
+label = "downloads on Block City Wars 2"
+[[figures]]
+value = "3×"
+label = "monthly revenue after reworking Combat Quest offers"
+[[figures]]
+value = "4→2 GB"
+label = "memory cut on Combat Quest"
+[[figures]]
+value = "200"
+label = "open-world NPCs at once on ECS"
+
+# Games on the shelf, in order. "What I did" bullets come from the resume .md under the
+# project's bold heading (resume_project, defaults to title). Add `bullets = [...]` to override.
+# gallery = curated shots with captions; or set gallery_folder to show a whole Showcase folder.
+
+[[games]]
+id = "pantheon"
+title = "Pantheon: Rise of the Fallen"
+short = "Pantheon"
+kind = "PC MMORPG"
+stat = "Steam Early Access"
+company = "Visionary Realms"
+years = "2025–2026"
+cover = "Showcase/2025 - Pantheon/Gameplay.png"
+tags = ["C#", "Unity", "SQL", "Networking", "UI"]
+link_label = "Steam page"
+link_url = "https://store.steampowered.com/app/3107230/Pantheon_Rise_of_the_Fallen/"
+gallery = [
+  { image = "Showcase/2025 - Pantheon/Gameplay.png", caption = "Open-world combat" },
+  { image = "Showcase/2025 - Pantheon/Mail System.png", caption = "Mail system I built end to end" },
+  { image = "Showcase/2025 - Pantheon/Climbing Ladder.png", caption = "Ladder climbing rework" },
+  { image = "Showcase/2025 - Pantheon/Abilities Loadouts.png", caption = "Abilities loadout panel" },
+  { image = "Showcase/2025 - Pantheon/Pets Equipment Rendering.png", caption = "Items rendered on pets" },
+]
+
+[[games]]
+id = "bcw"
+title = "Block City Wars 2"
+short = "BCW2"
+kind = "Mobile open-world shooter"
+stat = "50M+ downloads"
+company = "Cubic Games"
+years = "2023–2024"
+cover = "Showcase/2023 - Block City Wars 2/Open World.PNG"
+tags = ["ECS (Morpeh)", "Photon", "AI", "NGUI"]
+link_label = "Google Play"
+link_url = "https://play.google.com/store/apps/details?id=block.app.wars"
+gallery = [
+  { image = "Showcase/2023 - Block City Wars 2/Open World.PNG", caption = "Open world" },
+  { image = "Showcase/2023 - Block City Wars 2/Peaceful NPCs crowd.PNG", caption = "Peaceful NPC crowds on ECS" },
+  { image = "Showcase/2023 - Block City Wars 2/Hostile NPCs.PNG", caption = "Hostile NPCs" },
+  { image = "Showcase/2023 - Block City Wars 2/Vehicle Customization.PNG", caption = "Vehicle customization" },
+  { image = "Showcase/2023 - Block City Wars 2/Weapon Customization.PNG", caption = "Weapon customization" },
+]
+
+[[games]]
+id = "cq"
+title = "Combat Quest"
+short = "Combat Quest"
+kind = "Mobile action RPG"
+stat = "1M+ downloads"
+company = "ChillBase"
+years = "2020–2022"
+cover = "Showcase/2020 - Combat Quest/Gameplay.jpg"
+hero = "Showcase/2020 - Combat Quest/NPC.jpg"   # background art behind the name; defaults to cover
+tall = true
+tags = ["Live ops", "Profiling", "IAP", "CI/CD"]
+link_label = "Google Play"
+link_url = "https://play.google.com/store/apps/details?id=com.chillgaming.combatquest"
+gallery = [
+  { image = "Showcase/2020 - Combat Quest/Gameplay.jpg", caption = "Arena gameplay" },
+  { image = "Showcase/2020 - Combat Quest/Global Map.PNG", caption = "Global map" },
+  { image = "Showcase/2020 - Combat Quest/Battle Pass.PNG", caption = "Battle pass" },
+  { image = "Showcase/2020 - Combat Quest/NPC.jpg", caption = "PvE level" },
+]
+
+[[games]]
+id = "dragon"
+title = "Dragon Game"
+short = "Dragon Game"
+kind = "2D RPG battler prototype"
+stat = "Lead engineer"
+company = "Ciprosoft"
+years = "2022–2023"
+cover = "Showcase/2022 - Dragon Game/Gameplay.PNG"
+tags = ["Architecture", "Combat", "WebGL", "Team lead"]
+gallery = [
+  { image = "Showcase/2022 - Dragon Game/Gameplay.PNG", caption = "Battle" },
+  { image = "Showcase/2022 - Dragon Game/Battle Preparation.PNG", caption = "Battle formation" },
+  { image = "Showcase/2022 - Dragon Game/Inventory.png", caption = "Inventory and customization" },
+]
+
+[[tools]]
+image = "Showcase/2023 - Block City Wars 2/NPC Waypoints Editor.png"
+title = "NPC waypoint and spawner editor"
+text = "Custom inspectors and scene gizmos for districts, spawners and routes in Block City Wars 2. I trained the team to use them."
+[[tools]]
+image = "Showcase/2025 - Pantheon/Creating Ability.png"
+title = "Ability graph nodes"
+text = "New graph-node logic and runtime support for abilities in Pantheon."
+[[tools]]
+image = "Showcase/2019 - SuperScada/FBD Editor 1.PNG"
+title = "SuperSCADA editors in Unity"
+text = "Dockable IDE-style UI with graph and code editors for IEC 61131-3. The prototype won a Skolkovo grant."
+
+# Projects: 1st is the big card, 2nd the card with a screenshot, the rest are small tiles.
+[[projects]]
+title = "Cedar Station"
+text = "A psychological thriller with stealth and puzzles in low-poly 3D with a PS2-era look. You play Russell, an opossum in a small Pacific Northwest town where strange things start happening. Every asset is made by hand."
+stack = "Unity 6, URP, Cinemachine, Blender · in development"
+image = ""        # empty = drawn placeholder scene; set to a Showcase path once a screenshot exists
+
+[[projects]]
+title = "Cedar Clerk"
+text = "Publishing platform for indie creators: multi-tenant blogs and one-click publishing to several platforms."
+stack = "ASP.NET Core, Angular, 1,700+ xUnit tests, Playwright"
+image = "Showcase/2026 - Cedar Clerk/Cedar Clerk .png"
+alt = "Cedar Clerk sign-in screen"
+link_label = "Code on GitHub"
+link_url = "https://github.com/martycow/CedarClerk"
+
+[[projects]]
+title = "ConceptTool"
+text = "macOS suite for indie game development."
+stack = "Swift, SwiftUI"
+[[projects]]
+title = "Timelapser"
+text = "Timelapse capture for a Sony camera."
+stack = "Rust"
+[[projects]]
+title = "barkeep"
+text = "Command-line tool for the Busy Bar device."
+stack = "Rust"
