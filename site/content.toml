@@ -3,6 +3,7 @@
 # build.py resizes them to web JPEGs, so pushing a screenshot to the resume repo and naming it here is enough.
 
 [site]
+title = "Viacheslav (Slava) Chudaev · Unity Gameplay Engineer"   # browser tab and search results; empty = display_name · role
 display_name = "Slava Chudaev"          # empty = "Short name + Last name" from the README
 role = "Unity gameplay engineer"        # empty = second line of the resume .md
 pitch = "10+ years of software development and 7+ in Unity. I build gameplay systems, UI and designer tools for live mobile games and a PC MMORPG, from combat and AI to the editors designers use every day."
