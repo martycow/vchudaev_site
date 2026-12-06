@@ -1,0 +1,19 @@
+[Unit]
+Description=Rebuild the portfolio site from GitHub if it changed
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=portfolio
+Group=portfolio
+EnvironmentFile=/etc/portfolio/portfolio.env
+ExecStart=/opt/portfolio/deploy.sh
+Nice=10
+IOSchedulingClass=idle
+# Hardening: the job only needs its own folders and the network.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/portfolio /srv/portfolio

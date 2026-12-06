@@ -1,0 +1,9 @@
+# /etc/cloudflared/config.yml
+# Fill in TUNNEL_ID (from `cloudflared tunnel create portfolio`) and your hostname.
+tunnel: TUNNEL_ID
+credentials-file: /etc/cloudflared/TUNNEL_ID.json
+
+ingress:
+  - hostname: YOUR_HOSTNAME          # e.g. the domain or subdomain you pick
+    service: http://127.0.0.1:8080
+  - service: http_status:404
