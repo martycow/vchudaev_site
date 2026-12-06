@@ -8,7 +8,7 @@ role = "Unity gameplay engineer"        # empty = second line of the resume .md
 pitch = "10+ years of software development and 7+ in Unity. I build gameplay systems, UI and designer tools for live mobile games and a PC MMORPG, from combat and AI to the editors designers use every day."
                                         # empty = SUMMARY paragraph of the resume .md
 resume_md = "Resume_Gameplay_Engineer.md"
-base_url = ""                           # e.g. "https://<your hostname>/" once you pick one
+base_url = "https://vchudaev.dev"
 
 [[figures]]
 value = "50M+"
