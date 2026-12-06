@@ -10,7 +10,7 @@ guard: none
 # Content outline
 
 Step 1 of the site plan: decide **what** is on the site before the redesign decides **how** it looks.
-Rule: facts live in `vchudaev_resume` (source of truth). `content.toml` only picks and orders them.
+Rule: facts live in `vchudaev_resume` (source of truth). `src/content.toml` only picks and orders them.
 
 ## Name
 
@@ -35,7 +35,7 @@ Reason: "Slava" is easy to say. The full name is unique and makes search find th
 | 8 | Contact | exists | résumé README "Contact Info" |
 | 9 | `/archive`: first projects | new page | new folder `Showcase/Archive/` + `Archive.md` |
 | 10 | `/uses`: software, hardware, OS | new page | new file `Uses.md` in the résumé repo |
-| 11 | Easter egg | new | site repo only (`app.js`) |
+| 11 | Easter egg | new | site repo only (small script in `public/`) |
 
 ## Decisions
 
