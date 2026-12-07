@@ -8,7 +8,7 @@ display_name = "Slava Chudaev"          # empty = "Short name + Last name" from 
 role = "Unity gameplay engineer"        # empty = second line of the resume .md
 pitch = "10+ years of software development and 7+ in Unity. I build gameplay systems, UI and designer tools for live mobile games and a PC MMORPG, from combat and AI to the editors designers use every day."
                                         # empty = SUMMARY paragraph of the resume .md
-resume_md = "Resume_Gameplay_Engineer.md"
+resume_md = "Gamedev/Gameplay/Resume_Gameplay_Engineer.md"
 base_url = "https://vchudaev.dev"
 
 [[figures]]
