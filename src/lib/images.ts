@@ -1,4 +1,4 @@
-// Screenshots from the résumé repo, resized to web JPEGs with sharp at build time.
+// Screenshots from the resume repo, resized to web JPEGs with sharp at build time.
 // Files go to .cache/img/ (kept between builds); astro.config.mjs copies the ones the page uses to /img/.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -10,7 +10,7 @@ export const CACHE_DIR = path.resolve('.cache/img');
 export const IMG_EXT = /\.(png|jpe?g|webp)$/i;
 const done = new Map<string, string>();
 
-/** URL of a résumé-repo image (path like "Showcase/2025 - Pantheon/Gameplay.png"), at most `width` px wide. */
+/** URL of a resume-repo image (path like "Showcase/2025 - Pantheon/Gameplay.png"), at most `width` px wide. */
 export async function img(rel: string, width = 1400): Promise<string> {
   const key = `${rel}@${width}`;
   const hit = done.get(key);

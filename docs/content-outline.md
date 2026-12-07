@@ -17,7 +17,7 @@ Rule: facts live in `vchudaev_resume` (source of truth). `src/content.toml` only
 | Where | Text |
 |---|---|
 | Site header, nav, greeting | **Slava Chudaev** |
-| `<title>`, meta, résumé, LinkedIn | **Viacheslav (Slava) Chudaev** |
+| `<title>`, meta, resume, LinkedIn | **Viacheslav (Slava) Chudaev** |
 
 Reason: "Slava" is easy to say. The full name is unique and makes search find the site.
 
@@ -25,16 +25,16 @@ Reason: "Slava" is easy to say. The full name is unique and makes search find th
 
 | # | Page / section | Status | Content source |
 |---|---|---|---|
-| 1 | Hero + about (photo, pitch, figures) | exists, needs photo | résumé `.md` SUMMARY, `content.toml` `[[figures]]`, photo (step 2) |
-| 2 | **Work Experience**: shipped games | exists (game shelf) | `content.toml` `[[games]]` + résumé bullets + `Showcase/` |
+| 1 | Hero + about (photo, pitch, figures) | exists, needs photo | resume `.md` SUMMARY, `content.toml` `[[figures]]`, photo (step 2) |
+| 2 | **Work Experience**: shipped games | exists (game shelf) | `content.toml` `[[games]]` + resume bullets + `Showcase/` |
 | 3 | Tools for designers | exists | `content.toml` `[[tools]]` |
 | 4 | **My Projects** (personal, Moo.exe) | exists | `content.toml` `[[projects]]` |
-| 5 | **My Skills** | exists | résumé README "Skills" table |
-| 6 | Career path (timeline) | exists | résumé README "Experience" table |
-| 7 | **My Story** | new | new file `Story.md` in the résumé repo |
-| 8 | Contact | exists | résumé README "Contact Info" |
+| 5 | **My Skills** | exists | resume README "Skills" table |
+| 6 | Career path (timeline) | exists | resume README "Experience" table |
+| 7 | **My Story** | new | new file `Story.md` in the resume repo |
+| 8 | Contact | exists | resume README "Contact Info" |
 | 9 | `/archive`: first projects | new page | new folder `Showcase/Archive/` + `Archive.md` |
-| 10 | `/uses`: software, hardware, OS | new page | new file `Uses.md` in the résumé repo |
+| 10 | `/uses`: software, hardware, OS | new page | new file `Uses.md` in the resume repo |
 | 11 | Easter egg | new | site repo only (small script in `public/`) |
 
 ## Decisions
@@ -66,5 +66,5 @@ Title, year, tool (Flash / ActionScript version), 1 line of what it was, screens
 ## Next steps
 
 1. Marty answers the "What Marty needs to give" lists.
-2. Claude writes `Story.md`, `Archive.md`, `Uses.md` in the résumé repo from those answers.
+2. Claude writes `Story.md`, `Archive.md`, `Uses.md` in the resume repo from those answers.
 3. Step 2 (assets) and step 3 (redesign) use this outline.

@@ -3,7 +3,7 @@
 // No client JS: everything is rendered at build time.
 import { buildData } from '../lib/data';
 const { P, page } = await buildData();
-const pdf = P.contact.find((c) => c[0] === 'Résumé PDF');
+const pdf = P.contact.find((c) => c[0] === 'Resume PDF');
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -116,7 +116,7 @@ footer{font-size:13px;color:var(--mute);padding:20px 0}
       <p class="role" set:html={P.role} />
       <p>{P.pitch}</p>
       <ul class="meta">{P.meta.map((m) => <li set:html={m} />)}</ul>
-      <a class="btn" href="#contact">Get in touch</a>{pdf && <a class="btn w" href={pdf[2]}>Résumé (PDF)</a>}
+      <a class="btn" href="#contact">Get in touch</a>{pdf && <a class="btn w" href={pdf[2]}>Resume (PDF)</a>}
     </div>
     <div class="mosaic">{P.cases.map((c) => <a href={`#${c.id}`}><img src={c.img} alt="" /><span set:html={c.short} /></a>)}</div>
   </header>

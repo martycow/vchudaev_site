@@ -16,7 +16,7 @@ The site is built with [Astro](https://astro.build) from two public repos. GitHu
 | Repo                                | Holds                                                                      |
 |-------------------------------------|----------------------------------------------------------------------------|
 | `martycow/vchudaev_site` (this one) | Astro source (`src/`), curated content (`src/content.toml`), CI, Pi deploy scripts |
-| `martycow/vchudaev_resume`          | Résumé content: README tables, résumé `.md`, PDFs, `Showcase/` screenshots (source of truth) |
+| `martycow/vchudaev_resume`          | Resume content: README tables, resume `.md`, PDFs, `Showcase/` screenshots (source of truth) |
 
 ```
 push to vchudaev_resume ──(repository_dispatch, or the 30-min schedule)──┐
@@ -40,7 +40,7 @@ visitor ─> Cloudflare ─> cloudflared (on Pi) ─> nginx 127.0.0.1:8080 ─> 
 
 ## Build locally
 
-Needs Node 22+. The résumé repo must be checked out next to this one (or set `RESUME_DIR`).
+Needs Node 22+. The resume repo must be checked out next to this one (or set `RESUME_DIR`).
 
 ```bash
 npm ci
@@ -50,9 +50,9 @@ RESUME_DIR=~/vchudaev_resume npm run build    # static files in dist/
 
 Resized screenshots are kept in `.cache/img/` between builds.
 
-## Instant rebuild on résumé push (optional)
+## Instant rebuild on resume push (optional)
 
-Without this, résumé changes reach the site within about 30 minutes (scheduled run).
+Without this, resume changes reach the site within about 30 minutes (scheduled run).
 
 1. Create a fine-grained token: repository `vchudaev_site` only, permission **Contents: Read and write**.
 2. In `vchudaev_resume` → Settings → Secrets → Actions, add it as `SITE_DISPATCH_TOKEN`.

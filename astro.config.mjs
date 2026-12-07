@@ -34,7 +34,7 @@ function screenshots() {
   };
 }
 
-/** Copy the résumé PDFs listed in the résumé README to /resume/ in the build output. */
+/** Copy the resume PDFs listed in the resume README to /resume/ in the build output. */
 function resumeFiles() {
   return {
     name: 'resume-files',
