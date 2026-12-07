@@ -10,7 +10,7 @@ guard: none
 # Content outline
 
 Step 1 of the site plan: decide **what** is on the site before the redesign decides **how** it looks.
-Rule: facts live in `vchudaev_resume` (source of truth). `content.toml` only picks and orders them.
+Rule: facts live in `vchudaev_resume` (source of truth). `src/content.toml` only picks and orders them.
 
 ## Name
 
@@ -66,5 +66,5 @@ Title, year, tool (Flash / ActionScript version), 1 line of what it was, screens
 ## Next steps
 
 1. Marty answers the "What Marty needs to give" lists.
-2. Claude writes `Story.md`, `Archive.md`, `Uses.md` in the résumé repo from those answers.
+2. Claude writes `Story.md`, `Archive.md`, `Uses.md` in the resume repo from those answers.
 3. Step 2 (assets) and step 3 (redesign) use this outline.

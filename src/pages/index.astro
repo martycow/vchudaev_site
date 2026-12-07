@@ -1,0 +1,163 @@
+---
+// Home page, "Studio" design. Content: src/content.toml + the vchudaev_resume repo (see src/lib/data.ts).
+// No client JS: everything is rendered at build time.
+import { buildData } from '../lib/data';
+const { P, page } = await buildData();
+const pdf = P.contact.find((c) => c[0] === 'Resume PDF');
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{page.title}</title>
+<meta name="description" content={page.description}>
+<meta property="og:title" content={page.title}>
+<meta property="og:description" content={page.description}>
+<meta property="og:type" content="website">
+<meta property="og:image" content={new URL(P.cases[0].img, page.canonical || 'https://vchudaev.dev').href}>
+<link rel="canonical" href={page.canonical}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style is:global>
+/* VOICE work, but warm: a studio lead deciding whom to call
+   IDEA a game studio's season report: colour band with the headline numbers, then the games as small multiples
+   PICTURE a mosaic of the four shipped games' covers inside the blue band
+   COLOUR sky #4fb3e8 band, white, ink #10223a, orange #ff7a1a for figures; night #0b1726
+   TYPE Outfit 600/700 + Inter
+   LAYOUT laptop: band with name left, mosaic right, figures row under it; phone: name, mosaic, figures */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8eef5);--mute:light-dark(#4a5d73,#9fb0c3);--sky:light-dark(#4fb3e8,#1d5f86);--deep:#10223a;--org:#ff7a1a;--card:light-dark(#f2f7fb,#12223a);--hair:light-dark(#d8e3ec,#22344d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{background:var(--sky);color:#06192b}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+nav .logo{font:700 20px Outfit,sans-serif;text-decoration:none}
+nav .links{display:flex;gap:20px;margin-left:auto;font-weight:500;font-size:15px}
+nav .links a{text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;padding-top:24px;padding-bottom:56px}
+.hero h1{font-size:clamp(48px,6.4vw,84px)}
+.hero .role{font:600 24px Outfit,sans-serif;margin:10px 0 16px}
+.hero p{margin:0 0 16px;max-width:56ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:0;list-style:none;font-size:14px}
+.meta li{background:rgb(255 255 255/.45);padding:3px 10px;border-radius:99px}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--deep);color:#fff;margin-right:8px}
+.btn.w{background:#fff;color:var(--deep)}
+.mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mosaic a{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:var(--deep)}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic span{position:absolute;left:8px;bottom:8px;background:var(--deep);color:#fff;font-size:13px;font-weight:600;padding:3px 8px;border-radius:6px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:28px 0;border-bottom:1px solid var(--hair)}
+.figs b{display:block;font:700 clamp(34px,4vw,52px)/1 Outfit,sans-serif;color:var(--org);white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+section{padding:64px 0 0}
+.sh{margin-bottom:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+.sh h2{font-size:clamp(32px,3.6vw,46px)}
+.sh p{margin:0;color:var(--mute)}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.g{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.g .cov{position:relative}
+.g .cov img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.g .badge{position:absolute;top:12px;left:12px;background:var(--org);color:#1a0d00;font-weight:600;font-size:13px;padding:4px 10px;border-radius:6px}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px}
+.thumbs img{aspect-ratio:16/10;object-fit:cover;width:100%;border-radius:4px}
+.g .b{padding:16px 20px 20px;flex:1}
+.g h3{font-size:26px}
+.g .sub{color:var(--mute);font-size:14px;margin:4px 0 12px}
+.g ul{margin:0 0 12px;padding-left:18px;font-size:15px}
+.g li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tags span{border:1px solid var(--hair);padding:2px 8px;border-radius:99px}
+.g .lnk{font-weight:600;font-size:15px;margin-top:12px;display:inline-block}
+.dark{background:var(--deep);color:#e8eef5;margin-top:72px;padding:56px 0}
+.dark .sh p{color:#9fb0c3}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.tools img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:12px}
+.tools h3{font-size:20px;margin:12px 0 6px}
+.tools p{margin:0;font-size:15px;color:#b9c6d4}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:16px}
+.proj div{background:var(--card);border-radius:12px;padding:16px 18px}
+.proj h3{font-size:21px;margin-bottom:6px}
+.proj p{margin:0 0 8px;font-size:15px}
+.proj small{color:var(--mute);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.sk{display:grid;gap:12px}
+.sk div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;font-size:14px}
+.sk b{font-weight:600}
+.sk span{display:flex;flex-wrap:wrap;gap:4px}
+.sk i{font-style:normal;background:var(--card);padding:2px 8px;border-radius:6px}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--sky)}
+.tl li{position:relative;padding:0 0 18px;font-size:15px}
+.tl li::before{content:'';position:absolute;left:-26px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--sky)}
+.tl .y{font-weight:600;color:var(--org);font-variant-numeric:tabular-nums}
+.tl b{display:block;font:700 18px Outfit,sans-serif}
+.tl span{color:var(--mute)}
+.contact{background:var(--sky);color:#06192b;margin-top:72px;padding:56px 0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact h2{font-size:clamp(36px,4.6vw,60px);margin-bottom:12px}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.cl li{background:#fff;border-radius:10px;padding:12px 14px;color:#10223a}
+.cl span{display:block;font-size:13px;color:#4a5d73}
+.cl a{font-weight:600;overflow-wrap:anywhere;text-decoration:none}
+footer{font-size:13px;color:var(--mute);padding:20px 0}
+@media(max-width:900px){.hero,.two,.contact .wrap,.sh{grid-template-columns:minmax(0,1fr)}.games{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){nav .links{display:none}.tools{grid-template-columns:minmax(0,1fr)}.sk div{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+</head>
+<body>
+<div class="band">
+  <nav><div class="wrap"><a class="logo" href="#top" set:html={P.name} /><div class="links"><a href="#work">Games</a><a href="#tools">Tools</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+  <header class="wrap hero" id="top">
+    <div>
+      <h1 set:html={P.name} />
+      <p class="role" set:html={P.role} />
+      <p>{P.pitch}</p>
+      <ul class="meta">{P.meta.map((m) => <li set:html={m} />)}</ul>
+      <a class="btn" href="#contact">Get in touch</a>{pdf && <a class="btn w" href={pdf[2]}>Resume (PDF)</a>}
+    </div>
+    <div class="mosaic">{P.cases.map((c) => <a href={`#${c.id}`}><img src={c.img} alt="" /><span set:html={c.short} /></a>)}</div>
+  </header>
+</div>
+<main class="wrap">
+  <div class="figs" aria-label="Career highlights">{P.figs.map((f) => <div><b set:html={f[0]} /><span set:html={f[1]} /></div>)}</div>
+  <section id="work">
+    <div class="sh"><h2>Games I shipped</h2><p>Gameplay systems, UI and tools on live mobile games and a PC MMORPG.</p></div>
+    <div class="games">{P.cases.map((c) => (
+      <article class="g" id={c.id}>
+        <div class="cov"><img src={c.img} alt={c.short} loading="lazy" /><span class="badge" set:html={c.stat} /></div>
+        <div class="thumbs">{c.gal.slice(1, 5).map((g) => <img src={g[0]} alt={g[1]} loading="lazy" />)}</div>
+        <div class="b">
+          <h3 set:html={c.t} />
+          <p class="sub" set:html={`${c.kind} · ${c.co} · ${c.yr}`} />
+          <ul>{c.li.map((x) => <li set:html={x} />)}</ul>
+          <div class="tags">{c.tags.map((t) => <span set:html={t} />)}</div>
+          {c.link && <a class="lnk" href={c.link[1]} set:html={c.link[0] + ' →'} />}
+        </div>
+      </article>
+    ))}</div>
+  </section>
+</main>
+<section class="dark" id="tools"><div class="wrap">
+  <div class="sh"><h2>Tools for designers</h2><p>Editors that let designers build content without waiting on a programmer.</p></div>
+  <div class="tools">{P.tools.map((t) => <figure style="margin:0"><img src={t.img} alt={t.t} loading="lazy" /><h3 set:html={t.t} /><p set:html={t.d} /></figure>)}</div>
+</div></section>
+<main class="wrap">
+  <section id="projects">
+    <div class="sh"><h2>Personal projects</h2><p>Games and tools I build on my own time.</p></div>
+    <div class="proj">{P.projects.map((p) => <div><h3 set:html={p.t} /><p set:html={p.d} /><small set:html={p.s} />{p.link && <small> · <a href={p.link[1]} set:html={p.link[0]} /></small>}</div>)}</div>
+  </section>
+  <section id="skills" class="two">
+    <div><div class="sh" style="display:block"><h2>Skills</h2></div><div class="sk">{P.skills.map((s) => <div><b set:html={s[0]} /><span>{s[1].split(', ').map((x) => <i set:html={x} />)}</span></div>)}</div></div>
+    <div><div class="sh" style="display:block"><h2>Career</h2></div><ol class="tl">{P.tl.map((r) => <li><span class="y" set:html={r[0]} /><b set:html={r[1]} /><span set:html={r[2]} />{r[3] && <><br /><span set:html={r[3]} /></>}</li>)}</ol></div>
+  </section>
+</main>
+<section class="contact" id="contact"><div class="wrap">
+  <div><h2>Let's make a game.</h2><p>I'm looking for a full-time Unity gameplay role, remote or in Portland, and I'm open to relocating within the U.S.</p></div>
+  <ul class="cl">{P.contact.map((c) => <li><span>{c[0]}</span><a href={c[2]} set:html={c[1]} /></li>)}</ul>
+</div></section>
+<footer><div class="wrap">© 2026 {page.name}{page.location ? ` · ${page.location}` : ''}</div></footer>
+</body>
+</html>
