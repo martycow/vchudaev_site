@@ -77,3 +77,97 @@ export function kvTable(block: string): Record<string, string> {
   for (const r of mdTable(block)) if (r.length >= 2) out[stripMd(r[0]).toLowerCase()] = r[1];
   return out;
 }
+
+/** `---` frontmatter with flat `key: value` lines, and the text after it. */
+export function frontmatter(text: string): { meta: Record<string, string>; body: string } {
+  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  if (!m) return { meta: {}, body: text };
+  const meta: Record<string, string> = {};
+  for (const line of m[1].split(/\r?\n/)) {
+    const kv = line.match(/^([\w-]+):\s*(.*)$/);
+    if (kv) meta[kv[1].toLowerCase()] = kv[2].trim().replace(/^(["'])(.*)\1$/, '$2');
+  }
+  return { meta, body: text.slice(m[0].length) };
+}
+
+export type Shot = { thumb: string; full: string; alt: string };
+
+/**
+ * Block Markdown for the content pages: headings, paragraphs, lists, quotes, code, rules, tables and images.
+ * `shot` turns an image path into its resized URLs. Lines with only images become one gallery.
+ * Raw HTML is escaped, so a page can never add a script or a style.
+ */
+export async function blockMd(md: string, shot: (path: string, alt: string) => Promise<Shot | null>): Promise<string> {
+  const lines = md.replace(/\r\n?/g, '\n').split('\n');
+  const out: string[] = [];
+  const image = /^!\[([^\]]*)\]\(([^)]+)\)$/;
+  let i = 0;
+  const slug = (s: string) => stripMd(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  while (i < lines.length) {
+    const line = lines[i];
+    const t = line.trim();
+    if (!t) { i++; continue; }
+    if (t.startsWith('```')) {
+      const code: string[] = [];
+      i++;
+      while (i < lines.length && !lines[i].trim().startsWith('```')) code.push(lines[i++]);
+      i++;
+      out.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`);
+      continue;
+    }
+    const h = t.match(/^(#{1,4})\s+(.*)$/);
+    if (h) {
+      const level = Math.min(h[1].length + 1, 4); // the page title is the only h1
+      out.push(`<h${level} id="${slug(h[2])}">${inlineMd(h[2])}</h${level}>`);
+      i++;
+      continue;
+    }
+    if (/^(-{3,}|\*{3,})$/.test(t)) { out.push('<hr>'); i++; continue; }
+    if (image.test(t)) {
+      const shots: string[] = [];
+      while (i < lines.length && (image.test(lines[i].trim()) || !lines[i].trim())) {
+        const m = lines[i].trim().match(image);
+        i++;
+        if (!m) { if (i < lines.length && image.test(lines[i].trim())) continue; break; }
+        const s = await shot(m[2].trim(), m[1]);
+        if (s) shots.push(`<figure><img class="zoom" src="${s.thumb}" data-full="${s.full}" data-cap="${esc(s.alt)}" alt="${esc(s.alt)}" loading="lazy">${s.alt ? `<figcaption>${esc(s.alt)}</figcaption>` : ''}</figure>`);
+      }
+      if (shots.length) out.push(`<div class="shots n${Math.min(shots.length, 3)}" data-group>${shots.join('')}</div>`);
+      continue;
+    }
+    if (t.startsWith('>')) {
+      const quote: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith('>')) quote.push(lines[i++].trim().replace(/^>\s?/, ''));
+      out.push(`<blockquote>${inlineMd(quote.join(' '))}</blockquote>`);
+      continue;
+    }
+    if (t.startsWith('|')) {
+      const block: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) block.push(lines[i++]);
+      const head = block[0].trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+      const rows = mdTable(block.join('\n'));
+      out.push(`<div class="tbl"><table><thead><tr>${head.map((c) => `<th>${inlineMd(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inlineMd(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      continue;
+    }
+    const bullet = /^([-*+]|\d+[.)])\s+(.*)$/;
+    if (bullet.test(t)) {
+      const ordered = /^\d/.test(t);
+      const items: string[] = [];
+      while (i < lines.length) {
+        const m = lines[i].trim().match(bullet);
+        if (m) items.push(m[2]);
+        else if (lines[i].trim() && /^\s+/.test(lines[i]) && items.length) items[items.length - 1] += ' ' + lines[i].trim();
+        else break;
+        i++;
+      }
+      const tag = ordered ? 'ol' : 'ul';
+      out.push(`<${tag}>${items.map((x) => `<li>${inlineMd(x)}</li>`).join('')}</${tag}>`);
+      continue;
+    }
+    const para: string[] = [];
+    while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|>|\||```|!\[)/.test(lines[i].trim()) && !bullet.test(lines[i].trim())) para.push(lines[i++].trim());
+    if (para.length) out.push(`<p>${inlineMd(para.join(' '))}</p>`);
+    else i++;
+  }
+  return out.join('\n');
+}

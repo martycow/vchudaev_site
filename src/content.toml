@@ -146,3 +146,84 @@ stack = "Rust"
 title = "barkeep"
 text = "Command-line tool for the Busy Bar device."
 stack = "Rust"
+
+# ---- Look and layout. Every key below is optional: the values shown are the defaults.
+
+[theme]
+band = "#4fb3e8"              # the colour band behind the name (light mode)
+band_dark = "#1d5f86"         # the same band in dark mode
+accent = "#ff7a1a"            # figures, badges, timeline years
+ink = "#10223a"               # text, dark sections and buttons
+background = "#ffffff"
+background_dark = "#0b1726"
+card = "#f2f7fb"
+card_dark = "#12223a"
+heading_font = "Outfit"       # any Google Fonts family name
+body_font = "Inter"
+radius = 16                   # corner radius of the game cards, px
+
+[hero]
+primary_label = "Get in touch"
+primary_href = "#contact"
+resume_label = "Resume (PDF)"
+show_resume = true
+
+# Sections of the home page, top to bottom. Change the order here; `enabled = false` hides one.
+# ids: work (games), tools, projects, skills (skills + career). `nav = ""` keeps it out of the menu.
+[[sections]]
+id = "work"
+nav = "Games"
+title = "Games I shipped"
+intro = "Gameplay systems, UI and tools on live mobile games and a PC MMORPG."
+[[sections]]
+id = "tools"
+nav = "Tools"
+title = "Tools for designers"
+intro = "Editors that let designers build content without waiting on a programmer."
+dark = true
+[[sections]]
+id = "projects"
+nav = "Projects"
+title = "Personal projects"
+intro = "Games and tools I build on my own time."
+[[sections]]
+id = "skills"
+nav = "Skills"
+title = "Skills"
+career_title = "Career"
+
+[contact]
+title = "Let's make a game."
+text = "I'm looking for a full-time Unity gameplay role, remote or in Portland, and I'm open to relocating within the U.S."
+
+[footer]
+text = ""                     # empty = "© year name · location"
+
+# Content pages. Each one is a Markdown file; images in it are paths in the resume repo.
+# The page is at /<slug>/. in_nav / in_footer put a link in the menu / the footer.
+[[pages]]
+slug = "story"
+title = "My Story"
+nav = "Story"
+file = "src/content/pages/story.md"
+in_nav = true
+in_footer = true
+[[pages]]
+slug = "archive"
+title = "Archive"
+nav = "Archive"
+file = "src/content/pages/archive.md"
+in_nav = false
+in_footer = true
+[[pages]]
+slug = "uses"
+title = "Uses"
+nav = "Uses"
+file = "src/content/pages/uses.md"
+in_nav = false
+in_footer = true
+
+# Extra menu links, after the sections and pages:
+# [[nav]]
+# label = "GitHub"
+# href = "https://github.com/martycow"

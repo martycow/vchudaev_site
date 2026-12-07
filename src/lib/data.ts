@@ -2,14 +2,72 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'smol-toml';
-import { esc, inlineMd, stripMd } from './md';
+import { blockMd, esc, frontmatter, inlineMd, stripMd } from './md';
 import { RESUME_DIR, RESUME_REPO_URL, Resume } from './resume';
 import { folderImages, img } from './images';
+
+/** Width of the picture that opens on a click. */
+const FULL = 2400;
+
+export function readConfig(): any {
+  return parse(fs.readFileSync(path.resolve('src/content.toml'), 'utf8'));
+}
+
+// What the page shows when content.toml says nothing. Every key can be set there.
+const THEME = {
+  band: '#4fb3e8', band_dark: '#1d5f86', accent: '#ff7a1a', ink: '#10223a',
+  background: '#ffffff', background_dark: '#0b1726', card: '#f2f7fb', card_dark: '#12223a',
+  heading_font: 'Outfit', body_font: 'Inter', radius: 16,
+};
+const SECTIONS = [
+  { id: 'work', nav: 'Games', title: 'Games I shipped', intro: 'Gameplay systems, UI and tools on live mobile games and a PC MMORPG.' },
+  { id: 'tools', nav: 'Tools', title: 'Tools for designers', intro: 'Editors that let designers build content without waiting on a programmer.', dark: true },
+  { id: 'projects', nav: 'Projects', title: 'Personal projects', intro: 'Games and tools I build on my own time.' },
+  { id: 'skills', nav: 'Skills', title: 'Skills', career_title: 'Career' },
+];
+const HEX = /^#[0-9a-f]{3,8}$/i;
+const FONT = /^[A-Za-z0-9 ]{1,40}$/;
+
+/** Colours and fonts, checked: a wrong value falls back to the default, so it cannot break the CSS. */
+export function theme(cfg: any) {
+  const t: any = { ...THEME };
+  for (const [k, v] of Object.entries(cfg.theme ?? {})) {
+    if (!(k in THEME)) continue;
+    if (k === 'radius') { if (typeof v === 'number' && v >= 0 && v <= 40) t[k] = v; }
+    else if (k.endsWith('_font')) { if (typeof v === 'string' && FONT.test(v)) t[k] = v; }
+    else if (typeof v === 'string' && HEX.test(v)) t[k] = v;
+  }
+  const fam = (f: string, w: string) => `family=${f.trim().replace(/ +/g, '+')}:wght@${w}`;
+  t.fonts_url = `https://fonts.googleapis.com/css2?${fam(t.heading_font, '600;700')}&${fam(t.body_font, '400;500;600')}&display=swap`;
+  return t;
+}
+
+/** The content pages listed in content.toml (`[[pages]]`) that have a file and are not switched off. */
+export function pages(cfg: any) {
+  return (cfg.pages ?? [])
+    .filter((p: any) => p.slug && /^[a-z0-9-]+$/.test(p.slug) && p.enabled !== false)
+    .map((p: any) => ({ slug: p.slug as string, title: String(p.title ?? p.slug), nav: String(p.nav ?? p.title ?? p.slug), file: String(p.file ?? `src/content/pages/${p.slug}.md`), in_nav: p.in_nav !== false, in_footer: p.in_footer !== false }))
+    .filter((p: any) => fs.existsSync(path.resolve(p.file)));
+}
+
+/** One content page: HTML from its Markdown file. Images are paths in the resume repo. */
+export async function buildPage(slug: string) {
+  const cfg = readConfig();
+  const p = pages(cfg).find((x: any) => x.slug === slug);
+  if (!p) throw new Error(`no page ${slug} in content.toml`);
+  const { meta, body } = frontmatter(fs.readFileSync(path.resolve(p.file), 'utf8'));
+  const html = await blockMd(body, async (rel, alt) => {
+    if (/^\w+:/.test(rel)) { console.warn(`warning: ${p.file}: only images from the resume repo can be shown, skipped ${rel}`); return null; }
+    const clean = decodeURIComponent(rel);
+    return { thumb: await img(clean, 900), full: await img(clean, FULL), alt };
+  });
+  return { title: meta.title || p.title, description: meta.description || '', html };
+}
 
 const shortUrl = (url: string) => url.replace(/^(https?:\/\/)?(www\.)?/, '').replace(/\/$/, '');
 
 export async function buildData() {
-  const cfg: any = parse(fs.readFileSync(path.resolve('src/content.toml'), 'utf8'));
+  const cfg: any = readConfig();
   const site = cfg.site ?? {};
   const r = new Resume(RESUME_DIR, site.resume_md ?? 'Gamedev/Gameplay/Resume_Gameplay_Engineer.md');
   const { primary, contact, prefs } = r;
@@ -40,31 +98,31 @@ export async function buildData() {
     bullets = bullets.slice(0, c.max_bullets ?? 4);
     if (!bullets.length) console.warn(`warning: no bullets for ${c.title}`);
     let gal: string[][] = [];
-    for (const g of c.gallery ?? []) gal.push([await img(g.image), esc(g.caption)]);
+    for (const g of c.gallery ?? []) gal.push([await img(g.image), esc(g.caption ?? ''), await img(g.image, FULL)]);
     if (!gal.length && c.gallery_folder) {
       for (const f of folderImages(c.gallery_folder).slice(0, c.max_gallery ?? 6))
-        gal.push([await img(f), esc(path.parse(f).name)]);
+        gal.push([await img(f), esc(path.parse(f).name), await img(f, FULL)]);
     }
     const cover = await img(c.cover);
     cases.push({
       id: c.id, t: esc(c.title), short: esc(c.short ?? c.title),
-      img: cover, hero: await img(c.hero ?? c.cover, 1800), tall: c.tall ? 1 : 0,
+      img: cover, full: await img(c.cover, FULL), hero: await img(c.hero ?? c.cover, 1800), tall: c.tall ? 1 : 0,
       kind: esc(c.kind), stat: esc(c.stat), co: esc(c.company), yr: esc(c.years),
       li: bullets.map((x) => inlineMd(x)),
-      gal: gal.length ? gal : [[cover, esc(c.title)]],
+      gal: gal.length ? gal : [[cover, esc(c.title), await img(c.cover, FULL)]],
       link: c.link_url ? [esc(c.link_label), c.link_url] : null,
       tags: (c.tags ?? []).map(esc),
     });
   }
 
   const tools: any[] = [];
-  for (const t of cfg.tools ?? []) tools.push({ t: esc(t.title), img: await img(t.image, 900), d: esc(t.text) });
+  for (const t of cfg.tools ?? []) tools.push({ t: esc(t.title), img: await img(t.image, 900), full: await img(t.image, FULL), d: esc(t.text) });
 
   const projects: any[] = [];
   for (const p of cfg.projects ?? []) {
     projects.push({
       t: esc(p.title), d: esc(p.text), s: esc(p.stack ?? ''),
-      img: p.image ? await img(p.image, 1200) : null, alt: esc(p.alt ?? p.title),
+      img: p.image ? await img(p.image, 1200) : null, full: p.image ? await img(p.image, FULL) : null, alt: esc(p.alt ?? p.title),
       link: p.link_url ? [esc(p.link_label), p.link_url] : null,
     });
   }
@@ -88,17 +146,40 @@ export async function buildData() {
   if (pdfs.length) clist.push(['Resume PDF', esc(pdfs[0][0]), pdfs[0][1]]);
   clist.push(['Resume repo', 'vchudaev_resume on GitHub', RESUME_REPO_URL]);
 
+  // Sections of the home page, in the order of `[[sections]]`. Unknown ids are dropped; missing ones keep their default place.
+  const listed: any[] = (cfg.sections ?? []).filter((x: any) => SECTIONS.some((d) => d.id === x.id));
+  const sections = [...listed, ...SECTIONS.filter((d) => !listed.some((x) => x.id === d.id))]
+    .map((x) => ({ ...SECTIONS.find((d) => d.id === x.id)!, ...x }))
+    .filter((x) => x.enabled !== false)
+    .map((x) => ({ id: x.id as string, nav: String(x.nav ?? ''), title: String(x.title ?? ''), intro: String(x.intro ?? ''), career_title: String(x.career_title ?? 'Career'), dark: !!x.dark }));
+  const pageList = pages(cfg);
+  const nav: string[][] = [
+    ...sections.filter((x) => x.nav).map((x) => [x.nav, `/#${x.id}`]),
+    ...pageList.filter((p: any) => p.in_nav).map((p: any) => [p.nav, `/${p.slug}/`]),
+    ...(cfg.nav ?? []).filter((n: any) => n.label && n.href).map((n: any) => [String(n.label), String(n.href)]),
+    ['Contact', '/#contact'],
+  ];
+  const hero = cfg.hero ?? {};
+  const contactBox = cfg.contact ?? {};
+  const footer = cfg.footer ?? {};
+
   const shortName = first || name.split(' ')[0];
   const P = {
     name: esc(name), short_name: esc(shortName), role: esc(role), pitch, meta: meta.map(esc),
     figs: (cfg.figures ?? []).map((f: any) => [esc(f.value), esc(f.label)]),
     cases, tools, projects, skills, tl, contact: clist,
+    sections, nav,
+    hero: { primary_label: String(hero.primary_label ?? 'Get in touch'), primary_href: String(hero.primary_href ?? '#contact'), resume_label: String(hero.resume_label ?? 'Resume (PDF)'), show_resume: hero.show_resume !== false },
+    contact_title: String(contactBox.title ?? "Let's make a game."),
+    contact_text: String(contactBox.text ?? "I'm looking for a full-time Unity gameplay role, remote or in Portland, and I'm open to relocating within the U.S."),
+    footer_text: String(footer.text ?? ''),
+    footer_links: pageList.filter((p: any) => p.in_footer).map((p: any) => [p.nav, `/${p.slug}/`]),
   };
   const page = {
     title: site.title || `${name} · ${role}`,
     description: pitch.slice(0, 300),
     canonical: site.base_url ?? '',
-    name, role, shortName, location,
+    name, role, shortName, location, theme: theme(cfg),
     resumeHref: pdfs.length ? pdfs[0][1] : RESUME_REPO_URL,
     resumeLabel: pdfs.length ? 'Resume (PDF)' : 'Resume',
   };

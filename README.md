@@ -2,7 +2,7 @@
 category: tech
 owner: marty
 created_at: 2026-12-06
-last_verified: 2026-12-06
+last_verified: 2026-12-07
 source_of_truth: how the site is built, published to the deploy branch and served from the Raspberry Pi
 guard: none
 ---
@@ -37,6 +37,25 @@ visitor ─> Cloudflare ─> cloudflared (on Pi) ─> nginx 127.0.0.1:8080 ─> 
 3. **No self-hosted runner.** A runner on a public repo would let anyone's pull request run code on the Pi.
 4. **Safe deploys.** Each build goes into its own folder. The live site switches only if the build succeeds. The last 5 builds stay for rollback.
 5. **Tunnel.** `cloudflared` makes an outbound connection to Cloudflare. nginx listens only on `127.0.0.1`.
+
+## What you can change without touching code
+
+All of it is in `src/content.toml`. Each key has a default, so you can delete what you do not need.
+
+| Table | Controls |
+|---|---|
+| `[site]`, `[hero]`, `[contact]`, `[footer]` | Name, role, pitch, button labels, the contact block, the footer line |
+| `[theme]` | Colours, the two fonts (Google Fonts names), the corner radius |
+| `[[sections]]` | Order, titles, intro lines and menu labels of the home page sections. `enabled = false` hides a section |
+| `[[figures]]`, `[[games]]`, `[[tools]]`, `[[projects]]` | The content of the home page |
+| `[[pages]]` | Content pages at `/<slug>/`. The text of each page is a Markdown file in `src/content/pages/` |
+| `[[nav]]` | Extra menu links |
+
+Images in `content.toml` and in the page files are paths in the resume repo, for example `Showcase/2025 - Pantheon/Gameplay.png`. The build makes a small copy for the page and a 2400 px copy for the picture viewer.
+
+A click on a picture opens it in full size (`public/lightbox.js`). The script is a file on the site, so the Content-Security-Policy does not change.
+
+The vchudaev Dashboard app edits these files in its Site section and through its MCP tools.
 
 ## Build locally
 
