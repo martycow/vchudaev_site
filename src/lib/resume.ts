@@ -69,10 +69,11 @@ export class Resume {
     return paras.length >= 3 ? { degree: paras[0], school: paras[1], years: paras[2] } : null;
   }
 
-  /** [label, repo-relative path] for each PDF in the "Full Resume" list. */
+  /** [label, repo-relative path] for each PDF in the "Full Resumes" (or older "Full Resume") list. */
   resumePdfs(): [string, string][] {
     const out: [string, string][] = [];
-    for (const line of this.section('Full Resume').split(/\r?\n/)) {
+    const list = this.section('Full Resumes') || this.section('Full Resume');
+    for (const line of list.split(/\r?\n/)) {
       const m = line.match(/^\s*-\s*(.+?):\s*(.*)$/);
       const pdf = m?.[2].match(/\[PDF\]\(([^)]+\.pdf)\)/i);
       if (m && pdf) out.push([stripMd(m[1]), decodeURIComponent(pdf[1])]);

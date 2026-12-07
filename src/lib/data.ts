@@ -11,7 +11,7 @@ const shortUrl = (url: string) => url.replace(/^(https?:\/\/)?(www\.)?/, '').rep
 export async function buildData() {
   const cfg: any = parse(fs.readFileSync(path.resolve('src/content.toml'), 'utf8'));
   const site = cfg.site ?? {};
-  const r = new Resume(RESUME_DIR, site.resume_md ?? 'Resume_Gameplay_Engineer.md');
+  const r = new Resume(RESUME_DIR, site.resume_md ?? 'Gamedev/Gameplay/Resume_Gameplay_Engineer.md');
   const { primary, contact, prefs } = r;
   const github = r.githubUrl();
 
