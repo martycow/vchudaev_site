@@ -14,28 +14,28 @@ Rule: facts live in `vchudaev_resume` (source of truth). `content.toml` only pic
 
 ## Name
 
-| Where | Text |
-|---|---|
-| Site header, nav, greeting | **Slava Chudaev** |
+| Where                             | Text                           |
+|-----------------------------------|--------------------------------|
+| Site header, nav, greeting        | **Slava Chudaev**              |
 | `<title>`, meta, résumé, LinkedIn | **Viacheslav (Slava) Chudaev** |
 
 Reason: "Slava" is easy to say. The full name is unique and makes search find the site.
 
 ## Site map
 
-| # | Page / section | Status | Content source |
-|---|---|---|---|
-| 1 | Hero + about (photo, pitch, figures) | exists, needs photo | résumé `.md` SUMMARY, `content.toml` `[[figures]]`, photo (step 2) |
-| 2 | **Work Experience**: shipped games | exists (game shelf) | `content.toml` `[[games]]` + résumé bullets + `Showcase/` |
-| 3 | Tools for designers | exists | `content.toml` `[[tools]]` |
-| 4 | **My Projects** (personal, Moo.exe) | exists | `content.toml` `[[projects]]` |
-| 5 | **My Skills** | exists | résumé README "Skills" table |
-| 6 | Career path (timeline) | exists | résumé README "Experience" table |
-| 7 | **My Story** | new | new file `Story.md` in the résumé repo |
-| 8 | Contact | exists | résumé README "Contact Info" |
-| 9 | `/archive`: first projects | new page | new folder `Showcase/Archive/` + `Archive.md` |
-| 10 | `/uses`: software, hardware, OS | new page | new file `Uses.md` in the résumé repo |
-| 11 | Easter egg | new | site repo only (`app.js`) |
+| #  | Page / section                       | Status              | Content source                                                     |
+|----|--------------------------------------|---------------------|--------------------------------------------------------------------|
+| 1  | Hero + about (photo, pitch, figures) | exists, needs photo | résumé `.md` SUMMARY, `content.toml` `[[figures]]`, photo (step 2) |
+| 2  | **Work Experience**: shipped games   | exists (game shelf) | `content.toml` `[[games]]` + résumé bullets + `Showcase/`          |
+| 3  | Tools for designers                  | exists              | `content.toml` `[[tools]]`                                         |
+| 4  | **My Projects** (personal, Moo.exe)  | exists              | `content.toml` `[[projects]]`                                      |
+| 5  | **My Skills**                        | exists              | résumé README "Skills" table                                       |
+| 6  | Career path (timeline)               | exists              | résumé README "Experience" table                                   |
+| 7  | **My Story**                         | new                 | new file `Story.md` in the résumé repo                             |
+| 8  | Contact                              | exists              | résumé README "Contact Info"                                       |
+| 9  | `/archive`: first projects           | new page            | new folder `Showcase/Archive/` + `Archive.md`                      |
+| 10 | `/uses`: software, hardware, OS      | new page            | new file `Uses.md` in the résumé repo                              |
+| 11 | Easter egg                           | new                 | site repo only (`app.js`)                                          |
 
 ## Decisions
 
