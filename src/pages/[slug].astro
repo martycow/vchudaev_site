@@ -14,8 +14,9 @@ const href = `/${slug}/`;
 ---
 <Base title={`${doc.title} · ${page.name}`} description={doc.description || page.description} canonical={page.canonical ? new URL(href, page.canonical).href : ''} P={P} page={page} current={href}>
   <header class="wrap pagehead" slot="band">
+    <a class="kick" href="/">← {page.name}</a>
     <h1>{doc.title}</h1>
     {doc.description && <p>{doc.description}</p>}
   </header>
-  <main class="wrap"><div class="prose" set:html={doc.html} /></main>
+  <div class="wrap"><div class="prose" set:html={doc.html} /></div>
 </Base>

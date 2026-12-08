@@ -2,7 +2,7 @@
 category: tech
 owner: marty
 created_at: 2026-12-06
-last_verified: 2026-12-07
+last_verified: 2026-12-08
 source_of_truth: how the site is built, published to the deploy branch and served from the Raspberry Pi
 guard: none
 ---
@@ -45,9 +45,9 @@ All of it is in `src/content.toml`. Each key has a default, so you can delete wh
 | Table | Controls |
 |---|---|
 | `[site]`, `[hero]`, `[contact]`, `[footer]` | Name, role, pitch, button labels, the contact block, the footer line |
-| `[theme]` | Colours, the two fonts (Google Fonts names), the corner radius |
+| `[theme]` | Design tokens: colours for light and dark mode, the two fonts (Google Fonts names), the corner radius |
 | `[[sections]]` | Order, titles, intro lines and menu labels of the home page sections. `enabled = false` hides a section |
-| `[[figures]]`, `[[games]]`, `[[tools]]`, `[[projects]]` | The content of the home page |
+| `[[figures]]`, `[[games]]`, `[[notes]]`, `[[tools]]`, `[[projects]]`, `[about]` | The content of the home page. `[[notes]]` are the engineering notes that open on a click |
 | `[[pages]]` | Content pages at `/<slug>/`. The text of each page is a Markdown file in `src/content/pages/` |
 | `[[nav]]` | Extra menu links |
 

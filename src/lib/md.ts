@@ -5,7 +5,8 @@ export const esc = (s: string): string =>
 
 export function safeUrl(url: string): string | null {
   url = url.trim().replace(/^<|>$/g, '');
-  return /^(https?:\/\/|mailto:)/i.test(url) ? url : null;
+  // Web and mail addresses, plus links inside the site ("/uses/", "#contact").
+  return /^(https?:\/\/|mailto:|\/(?!\/)|#)/i.test(url) ? url : null;
 }
 
 function emph(s: string): string {

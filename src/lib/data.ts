@@ -14,16 +14,19 @@ export function readConfig(): any {
 }
 
 // What the page shows when content.toml says nothing. Every key can be set there.
+// Design tokens ("The Engineer's Workshop"): warm canvas, cedar green, a little lime and coral.
 const THEME = {
-  band: '#4fb3e8', band_dark: '#1d5f86', accent: '#ff7a1a', ink: '#10223a',
-  background: '#ffffff', background_dark: '#0b1726', card: '#f2f7fb', card_dark: '#12223a',
-  heading_font: 'Outfit', body_font: 'Inter', radius: 16,
+  band: '#315644', band_dark: '#223d30', accent: '#ea7963', ink: '#202923',
+  background: '#f5f3ea', background_dark: '#141916', card: '#e7ede2', card_dark: '#222c26',
+  surface: '#ffffff', surface_dark: '#1b221e', lime: '#dceb9b',
+  mute: '#505d54', mute_dark: '#a7b2a8', border: '#d7dcd3', border_dark: '#313c35', green_dark: '#9cc7a9',
+  heading_font: 'Bricolage Grotesque', body_font: 'Inter', mono_font: 'IBM Plex Mono', radius: 10,
 };
 const SECTIONS = [
-  { id: 'work', nav: 'Games', title: 'Games I shipped', intro: 'Gameplay systems, UI and tools on live mobile games and a PC MMORPG.' },
-  { id: 'tools', nav: 'Tools', title: 'Tools for designers', intro: 'Editors that let designers build content without waiting on a programmer.', dark: true },
-  { id: 'projects', nav: 'Projects', title: 'Personal projects', intro: 'Games and tools I build on my own time.' },
-  { id: 'skills', nav: 'Skills', title: 'Skills', career_title: 'Career' },
+  { id: 'work', nav: 'Work', kicker: 'Selected work', title: 'Games I shipped', intro: 'Gameplay systems, UI and tools on live mobile games and a PC MMORPG.' },
+  { id: 'tools', nav: '', kicker: 'Engineering', title: 'Problems worth solving', intro: 'Short notes on technical problems, and the tools I built for designers.', tools_title: 'Tools for designers', dark: true },
+  { id: 'projects', nav: 'Workshop', kicker: 'The workshop', title: 'What I build on my own time', intro: 'Games and tools I make for myself.' },
+  { id: 'skills', nav: 'About', kicker: 'About', title: 'About', skills_title: 'Skills', career_title: 'Career' },
 ];
 const HEX = /^#[0-9a-f]{3,8}$/i;
 const FONT = /^[A-Za-z0-9 ]{1,40}$/;
@@ -38,7 +41,7 @@ export function theme(cfg: any) {
     else if (typeof v === 'string' && HEX.test(v)) t[k] = v;
   }
   const fam = (f: string, w: string) => `family=${f.trim().replace(/ +/g, '+')}:wght@${w}`;
-  t.fonts_url = `https://fonts.googleapis.com/css2?${fam(t.heading_font, '600;700')}&${fam(t.body_font, '400;500;600')}&display=swap`;
+  t.fonts_url = `https://fonts.googleapis.com/css2?${fam(t.heading_font, '600;700')}&${fam(t.body_font, '400;500;600')}&${fam(t.mono_font, '400;500')}&display=swap`;
   return t;
 }
 
@@ -95,7 +98,9 @@ export async function buildData() {
   const cases: any[] = [];
   for (const c of cfg.games ?? []) {
     let bullets: string[] = c.bullets ?? r.projectBullets(c.resume_project ?? c.title);
-    bullets = bullets.slice(0, c.max_bullets ?? 4);
+    bullets = bullets.slice(0, c.max_bullets ?? 6);
+    // The first `lead_bullets` show at once; the rest open on a click ("More detail").
+    const lead = Math.max(0, c.lead_bullets ?? 2);
     if (!bullets.length) console.warn(`warning: no bullets for ${c.title}`);
     let gal: string[][] = [];
     for (const g of c.gallery ?? []) gal.push([await img(g.image), esc(g.caption ?? ''), await img(g.image, FULL)]);
@@ -108,7 +113,9 @@ export async function buildData() {
       id: c.id, t: esc(c.title), short: esc(c.short ?? c.title),
       img: cover, full: await img(c.cover, FULL), hero: await img(c.hero ?? c.cover, 1800), tall: c.tall ? 1 : 0,
       kind: esc(c.kind), stat: esc(c.stat), co: esc(c.company), yr: esc(c.years),
-      li: bullets.map((x) => inlineMd(x)),
+      summary: esc(c.summary ?? ''),
+      li: bullets.slice(0, lead).map((x) => inlineMd(x)),
+      more: bullets.slice(lead).map((x) => inlineMd(x)),
       gal: gal.length ? gal : [[cover, esc(c.title), await img(c.cover, FULL)]],
       link: c.link_url ? [esc(c.link_label), c.link_url] : null,
       tags: (c.tags ?? []).map(esc),
@@ -126,6 +133,10 @@ export async function buildData() {
       link: p.link_url ? [esc(p.link_label), p.link_url] : null,
     });
   }
+
+  // Engineering notes: a short problem, how I went at it, and what came out. Open on a click.
+  const notes = (cfg.notes ?? []).filter((n: any) => n.title && n.text)
+    .map((n: any) => ({ t: esc(n.title), where: esc(n.where ?? ''), d: String(n.text).split(/\n\s*\n/).map((x) => inlineMd(x.trim())), tags: (n.tags ?? []).map(esc) }));
 
   const skills = r.skills().map(([k, v]) => [esc(k), stripMd(v).split(',').map((x) => esc(x.trim())).join(', ')]);
 
@@ -151,7 +162,7 @@ export async function buildData() {
   const sections = [...listed, ...SECTIONS.filter((d) => !listed.some((x) => x.id === d.id))]
     .map((x) => ({ ...SECTIONS.find((d) => d.id === x.id)!, ...x }))
     .filter((x) => x.enabled !== false)
-    .map((x) => ({ id: x.id as string, nav: String(x.nav ?? ''), title: String(x.title ?? ''), intro: String(x.intro ?? ''), career_title: String(x.career_title ?? 'Career'), dark: !!x.dark }));
+    .map((x, i) => ({ id: x.id as string, no: String(i + 1).padStart(2, '0'), nav: String(x.nav ?? ''), kicker: String(x.kicker ?? x.nav ?? ''), title: String(x.title ?? ''), intro: String(x.intro ?? ''), note: inlineMd(String(x.note ?? '')), tools_title: String(x.tools_title ?? 'Tools for designers'), skills_title: String(x.skills_title ?? 'Skills'), career_title: String(x.career_title ?? 'Career'), dark: !!x.dark }));
   const pageList = pages(cfg);
   const nav: string[][] = [
     ...sections.filter((x) => x.nav).map((x) => [x.nav, `/#${x.id}`]),
@@ -160,6 +171,9 @@ export async function buildData() {
     ['Contact', '/#contact'],
   ];
   const hero = cfg.hero ?? {};
+  // The resume is one click away from every page.
+  if (pdfs.length && hero.show_resume !== false) nav.splice(nav.length - 1, 0, [String(hero.resume_nav ?? 'Resume'), `/${pdfs[0][1]}`]);
+  const about = cfg.about ?? {};
   const contactBox = cfg.contact ?? {};
   const footer = cfg.footer ?? {};
 
@@ -167,11 +181,14 @@ export async function buildData() {
   const P = {
     name: esc(name), short_name: esc(shortName), role: esc(role), pitch, meta: meta.map(esc),
     figs: (cfg.figures ?? []).map((f: any) => [esc(f.value), esc(f.label)]),
-    cases, tools, projects, skills, tl, contact: clist,
+    cases, tools, projects, notes, skills, tl, contact: clist,
+    email, location: esc(location),
+    about: String(about.text ?? '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).map((x) => inlineMd(x)),
+    about_links: pageList.map((p: any) => [p.title, `/${p.slug}/`]),
     sections, nav,
-    hero: { primary_label: String(hero.primary_label ?? 'Get in touch'), primary_href: String(hero.primary_href ?? '#contact'), resume_label: String(hero.resume_label ?? 'Resume (PDF)'), show_resume: hero.show_resume !== false },
+    hero: { primary_label: String(hero.primary_label ?? 'See the work'), primary_href: String(hero.primary_href ?? '#work'), resume_label: String(hero.resume_label ?? 'Resume (PDF)'), show_resume: hero.show_resume !== false },
     contact_title: String(contactBox.title ?? "Let's make a game."),
-    contact_text: String(contactBox.text ?? "I'm looking for a full-time Unity gameplay role, remote or in Portland, and I'm open to relocating within the U.S."),
+    contact_text: String(contactBox.text ?? "I am looking for a full-time gameplay or game software engineering role, remote or in Portland, and I am open to relocating within the U.S."),
     footer_text: String(footer.text ?? ''),
     footer_links: pageList.filter((p: any) => p.in_footer).map((p: any) => [p.nav, `/${p.slug}/`]),
   };
@@ -179,7 +196,8 @@ export async function buildData() {
     title: site.title || `${name} · ${role}`,
     description: pitch.slice(0, 300),
     canonical: site.base_url ?? '',
-    name, role, shortName, location, theme: theme(cfg),
+    name, role, shortName, location, theme: theme(cfg), email,
+    sameAs: [linkedin, github].filter(Boolean),
     resumeHref: pdfs.length ? pdfs[0][1] : RESUME_REPO_URL,
     resumeLabel: pdfs.length ? 'Resume (PDF)' : 'Resume',
   };

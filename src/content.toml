@@ -1,12 +1,12 @@
-# Curated parts of the portfolio (Game library design). Everything else comes from the vchudaev_resume repo.
+# Curated parts of the portfolio ("The Engineer's Workshop" design). Everything else comes from the vchudaev_resume repo.
 # Image paths are relative to the root of vchudaev_resume, e.g. "Showcase/2025 - Pantheon/Gameplay.png".
 # The build resizes them to web JPEGs, so pushing a screenshot to the resume repo and naming it here is enough.
 
 [site]
-title = "Viacheslav (Slava) Chudaev · Unity Gameplay Engineer"   # browser tab and search results; empty = display_name · role
+title = "Viacheslav (Slava) Chudaev · Gameplay Engineer"   # browser tab and search results; empty = display_name · role
 display_name = "Slava Chudaev"          # empty = "Short name + Last name" from the README
-role = "Unity gameplay engineer"        # empty = second line of the resume .md
-pitch = "10+ years of software development and 7+ in Unity. I build gameplay systems, UI and designer tools for live mobile games and a PC MMORPG, from combat and AI to the editors designers use every day."
+role = "Game software engineer · Gameplay" # empty = second line of the resume .md
+pitch = "I build gameplay systems, AI, UI and designer tools. My work shipped in a PC MMORPG and in live mobile games with 50M+ downloads, and I started out writing firmware for industrial controllers."
                                         # empty = SUMMARY paragraph of the resume .md
 resume_md = "Gamedev/Gameplay/Resume_Gameplay_Engineer.md"
 base_url = "https://vchudaev.dev"
@@ -24,12 +24,14 @@ label = "memory cut on Combat Quest"
 value = "200"
 label = "open-world NPCs at once on ECS"
 
-# Games on the shelf, in order. "What I did" bullets come from the resume .md under the
+# Games, in order. `summary` is the one-sentence story; the first two bullets show at once,
+# the rest open under "More detail" (lead_bullets = 2, max_bullets = 6). "What I did" bullets come from the resume .md under the
 # project's bold heading (resume_project, defaults to title). Add `bullets = [...]` to override.
 # gallery = curated shots with captions; or set gallery_folder to show a whole Showcase folder.
 
 [[games]]
 id = "pantheon"
+summary = "I owned the in-game mail and market systems end to end, from SQL schemas and stored procedures to network serialization and UI, and reworked open-world climbing."
 title = "Pantheon: Rise of the Fallen"
 short = "Pantheon"
 kind = "PC MMORPG"
@@ -50,6 +52,7 @@ gallery = [
 
 [[games]]
 id = "bcw"
+summary = "I built behavior-tree NPC AI on ECS that runs 100–200 open-world characters at once, plus customization systems and the designer tools behind them."
 title = "Block City Wars 2"
 short = "BCW2"
 kind = "Mobile open-world shooter"
@@ -70,6 +73,7 @@ gallery = [
 
 [[games]]
 id = "cq"
+summary = "My first live game: PvP, abilities, live-ops features and the offers rework that tripled monthly revenue."
 title = "Combat Quest"
 short = "Combat Quest"
 kind = "Mobile action RPG"
@@ -91,6 +95,7 @@ gallery = [
 
 [[games]]
 id = "dragon"
+summary = "Lead and primary developer of a new prototype: architecture, combat, inventory and a WebGL port, through frequent design pivots."
 title = "Dragon Game"
 short = "Dragon Game"
 kind = "2D RPG battler prototype"
@@ -118,7 +123,41 @@ image = "Showcase/2019 - SuperScada/FBD Editor 1.PNG"
 title = "SuperSCADA editors in Unity"
 text = "Dockable IDE-style UI with graph and code editors for IEC 61131-3. The prototype won a Skolkovo grant."
 
-# Projects: 1st is the big card, 2nd the card with a screenshot, the rest are small tiles.
+# Engineering notes: one problem each. They open on a click, so the title must say what the problem was.
+# Keep to facts from the resume; `text` can have several paragraphs (blank line between them).
+[[notes]]
+title = "A knockback loop that only showed up at high ping"
+where = "Pantheon · networking"
+text = """At high ping, knockback into slopes and hills could loop between the client and the server state machines.
+
+I mapped the client-server interaction timeline step by step to find where the two sides disagreed, then fixed it with a guard condition."""
+tags = ["Client-server", "State machines", "Network physics"]
+
+[[notes]]
+title = "100–200 NPCs at once in a mobile open world"
+where = "Block City Wars 2 · AI"
+text = """Peaceful and hostile characters run behavior trees on top of ECS (Morpeh), so the open world can hold 100–200 NPCs at once.
+
+Every feature I delivered also had to stay in sync in multiplayer over Photon. Designers set up districts, spawners and routes with editor tools I built for them."""
+tags = ["Behavior trees", "ECS (Morpeh)", "Photon"]
+
+[[notes]]
+title = "Cutting memory from 4 GB to 2 GB"
+where = "Combat Quest · performance"
+text = """Combat Quest used about 4 GB of memory, and older devices could no longer run it.
+
+Profiling plus graphics and UI optimization brought it down to about 2 GB and restored support for those devices."""
+tags = ["Profiling", "Memory", "Low-end devices"]
+
+[[notes]]
+title = "An IDE-style interface inside Unity"
+where = "SuperSCADA · tools"
+text = """An industrial SCADA suite needs dockable panels, lists, hierarchies and code editors. Unity has none of them out of the box.
+
+I proposed Unity for the product, built the first prototype alone, and wrote graph and code editors for the IEC 61131-3 controller languages. The prototype won a Skolkovo innovation grant."""
+tags = ["Unity UI", "Graph editors", "IEC 61131-3"]
+
+# Projects: the 1st is the featured one, the rest are rows (a row with `image` shows a small screenshot).
 [[projects]]
 title = "Cedar Station"
 text = "A psychological thriller with stealth and puzzles in low-poly 3D with a PS2-era look. You play Russell, an opossum in a small Pacific Northwest town where strange things start happening. Every asset is made by hand."
@@ -150,51 +189,74 @@ stack = "Rust"
 # ---- Look and layout. Every key below is optional: the values shown are the defaults.
 
 [theme]
-band = "#4fb3e8"              # the colour band behind the name (light mode)
-band_dark = "#1d5f86"         # the same band in dark mode
-accent = "#ff7a1a"            # figures, badges, timeline years
-ink = "#10223a"               # text, dark sections and buttons
-background = "#ffffff"
-background_dark = "#0b1726"
-card = "#f2f7fb"
-card_dark = "#12223a"
-heading_font = "Outfit"       # any Google Fonts family name
+band = "#315644"              # Cedar Green: the Engineering and Contact sections, links, list marks
+band_dark = "#223d30"         # the same sections in dark mode
+green_dark = "#9cc7a9"        # the green of links and marks in dark mode
+accent = "#ea7963"            # Coral: small marks and link underlines only (too light for text)
+lime = "#dceb9b"              # Lime: status labels and the main button in Contact
+ink = "#202923"               # text and buttons
+mute = "#505d54"              # secondary text
+mute_dark = "#a7b2a8"
+background = "#f5f3ea"        # Canvas
+background_dark = "#141916"
+surface = "#ffffff"
+surface_dark = "#1b221e"
+card = "#e7ede2"              # Soft Green: the featured project, hover fills
+card_dark = "#222c26"
+border = "#d7dcd3"
+border_dark = "#313c35"
+heading_font = "Bricolage Grotesque"   # any Google Fonts family name
 body_font = "Inter"
-radius = 16                   # corner radius of the game cards, px
+radius = 10                   # corner radius of pictures, px
 
 [hero]
-primary_label = "Get in touch"
-primary_href = "#contact"
+primary_label = "See the work"
+primary_href = "#work"
 resume_label = "Resume (PDF)"
 show_resume = true
 
 # Sections of the home page, top to bottom. Change the order here; `enabled = false` hides one.
-# ids: work (games), tools, projects, skills (skills + career). `nav = ""` keeps it out of the menu.
+# ids: work (games), tools (engineering notes + tools), projects (the workshop), skills (about, career, skills).
+# `nav = ""` keeps a section out of the menu. `kicker` is the small label above the title.
 [[sections]]
 id = "work"
-nav = "Games"
-title = "Games I shipped"
-intro = "Gameplay systems, UI and tools on live mobile games and a PC MMORPG."
+nav = "Work"
+kicker = "Selected work"
+title = "Games I helped ship"
+intro = "Four games, four different jobs: an MMORPG on PC, an open-world shooter and an action RPG on phones, and a prototype I led."
 [[sections]]
 id = "tools"
-nav = "Tools"
-title = "Tools for designers"
-intro = "Editors that let designers build content without waiting on a programmer."
+nav = ""
+kicker = "Engineering"
+title = "Problems I liked solving"
+intro = "Short notes on how I work through technical problems. Open one to read more."
+tools_title = "Tools I built for designers"
 dark = true
 [[sections]]
 id = "projects"
-nav = "Projects"
-title = "Personal projects"
-intro = "Games and tools I build on my own time."
+nav = "Workshop"
+kicker = "The workshop"
+title = "What I make on my own time"
+intro = "A game of my own, and small tools I wanted to exist."
+note = "This site is a workshop project too: built with Astro, served from a Raspberry Pi at home through Cloudflare Tunnel. The details are on the [Uses](/uses/) page."
 [[sections]]
 id = "skills"
-nav = "Skills"
-title = "Skills"
-career_title = "Career"
+nav = "About"
+kicker = "About"
+title = "Engineer first, game maker always"
+skills_title = "Skills"
+career_title = "Where I worked"
+
+[about]
+text = """I am a game software engineer in Portland, Oregon. I started in 2015 with C# firmware that read heat, water and electricity meters over RS-485 and Modbus. Then I worked on a WPF IDE and Angular web platforms, and I came to Unity when I proposed it for an industrial SCADA suite.
+
+Since 2020 I have made games full time: combat, abilities, NPC AI, multiplayer, UI and the tools designers use. I like a system best when I can follow it all the way down, from the database row or the wire protocol up to what the player sees.
+
+On my own time I make Cedar Station by hand, and I care about game audio, music and visual storytelling as much as about the code."""
 
 [contact]
 title = "Let's make a game."
-text = "I'm looking for a full-time Unity gameplay role, remote or in Portland, and I'm open to relocating within the U.S."
+text = "I am looking for a full-time gameplay or game software engineering role, remote or in Portland, and I am open to relocating within the U.S."
 
 [footer]
 text = ""                     # empty = "© year name · location"
@@ -206,7 +268,7 @@ slug = "story"
 title = "My Story"
 nav = "Story"
 file = "src/content/pages/story.md"
-in_nav = true
+in_nav = false
 in_footer = true
 [[pages]]
 slug = "archive"
