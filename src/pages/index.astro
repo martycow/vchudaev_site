@@ -27,7 +27,7 @@ const rest = P.projects.slice(1);
     </div>
     <div class="shots3">{P.cases.slice(0, 3).map((c, i) => (
       <a href={`#${c.id}`}>
-        <span class="im"><img src={c.img} srcset={c.set} sizes={i === 0 ? '(max-width: 960px) 92vw, 560px' : '(max-width: 960px) 50vw, 320px'} width="1400" height="788" alt={`${c.t}, ${c.kind}`} fetchpriority={i === 0 ? 'high' : undefined} /></span>
+        <span class="im"><img src={c.img} srcset={c.set} sizes={i === 0 ? '(max-width: 960px) 92vw, 560px' : '(max-width: 960px) 50vw, 320px'} alt={`${c.t}, ${c.kind}`} fetchpriority={i === 0 ? 'high' : undefined} /></span>
         <span class="cap"><span>{String(i + 1).padStart(2, '0')}</span><b set:html={c.short} />{i === 0 && <span set:html={c.kind} />}</span>
       </a>
     ))}</div>
