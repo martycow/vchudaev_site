@@ -23,9 +23,9 @@ const THEME = {
   heading_font: 'Bricolage Grotesque', body_font: 'Inter', mono_font: 'IBM Plex Mono', radius: 10,
 };
 const SECTIONS = [
-  { id: 'work', nav: 'Work', kicker: 'Selected work', title: 'Games I shipped', intro: 'Gameplay systems, UI and tools on live mobile games and a PC MMORPG.' },
+  { id: 'work', nav: 'Work', kicker: 'Commercial projects', title: 'Selected work', intro: 'Gameplay systems, UI and tools on live mobile games and a PC MMORPG.' },
   { id: 'tools', nav: '', kicker: 'Engineering', title: 'Problems worth solving', intro: 'Short notes on technical problems, and the tools I built for designers.', tools_title: 'Tools for designers', dark: true },
-  { id: 'projects', nav: 'Workshop', kicker: 'The workshop', title: 'What I build on my own time', intro: 'Games and tools I make for myself.' },
+  { id: 'projects', nav: 'Workshop', kicker: 'Personal projects', title: 'The Workshop', intro: 'Games and tools I make for myself.' },
   { id: 'skills', nav: 'About', kicker: 'About', title: 'About', skills_title: 'Skills', career_title: 'Career' },
 ];
 const HEX = /^#[0-9a-f]{3,8}$/i;
@@ -103,17 +103,19 @@ export async function buildData() {
     const lead = Math.max(0, c.lead_bullets ?? 2);
     if (!bullets.length) console.warn(`warning: no bullets for ${c.title}`);
     let gal: string[][] = [];
-    for (const g of c.gallery ?? []) gal.push([await img(g.image), esc(g.caption ?? ''), await img(g.image, FULL)]);
+    for (const g of c.gallery ?? []) gal.push([await img(g.image, 480), esc(g.caption ?? ''), await img(g.image, FULL)]);
     if (!gal.length && c.gallery_folder) {
       for (const f of folderImages(c.gallery_folder).slice(0, c.max_gallery ?? 6))
-        gal.push([await img(f), esc(path.parse(f).name), await img(f, FULL)]);
+        gal.push([await img(f, 480), esc(path.parse(f).name), await img(f, FULL)]);
     }
     const cover = await img(c.cover);
+    const og = await img(c.cover, 1200, 'jpg'); // social cards do not all read WebP
     cases.push({
       id: c.id, t: esc(c.title), short: esc(c.short ?? c.title),
-      img: cover, full: await img(c.cover, FULL), hero: await img(c.hero ?? c.cover, 1800), tall: c.tall ? 1 : 0,
+      img: cover, set: `${await img(c.cover, 720)} 720w, ${cover} 1400w`, og, full: await img(c.cover, FULL), hero: await img(c.hero ?? c.cover, 1800), tall: c.tall ? 1 : 0,
       kind: esc(c.kind), stat: esc(c.stat), co: esc(c.company), yr: esc(c.years),
-      summary: esc(c.summary ?? ''),
+      summary: esc(c.summary ?? ''), about: esc(c.about ?? ''), role: esc(c.role ?? ''), platform: esc(c.platform ?? ''),
+      page: c.page && /^[a-z0-9-]+$/.test(c.page) ? `/${c.page}/` : '',
       li: bullets.slice(0, lead).map((x) => inlineMd(x)),
       more: bullets.slice(lead).map((x) => inlineMd(x)),
       gal: gal.length ? gal : [[cover, esc(c.title), await img(c.cover, FULL)]],
@@ -127,7 +129,9 @@ export async function buildData() {
 
   const projects: any[] = [];
   for (const p of cfg.projects ?? []) {
+    if (p.enabled === false) continue;
     projects.push({
+      status: esc(p.status ?? ''),
       t: esc(p.title), d: esc(p.text), s: esc(p.stack ?? ''),
       img: p.image ? await img(p.image, 1200) : null, full: p.image ? await img(p.image, FULL) : null, alt: esc(p.alt ?? p.title),
       link: p.link_url ? [esc(p.link_label), p.link_url] : null,
@@ -137,6 +141,10 @@ export async function buildData() {
   // Engineering notes: a short problem, how I went at it, and what came out. Open on a click.
   const notes = (cfg.notes ?? []).filter((n: any) => n.title && n.text)
     .map((n: any) => ({ t: esc(n.title), where: esc(n.where ?? ''), d: String(n.text).split(/\n\s*\n/).map((x) => inlineMd(x.trim())), tags: (n.tags ?? []).map(esc) }));
+
+  // "What I enjoy building" and the compact technology list.
+  const interests = (cfg.interests ?? []).filter((x: any) => x.title).map((x: any) => ({ t: esc(x.title), d: inlineMd(String(x.text ?? '')) }));
+  const stack = (cfg.stack ?? []).filter((x: any) => x.label).map((x: any) => [esc(x.label), esc(String(x.items ?? ''))]);
 
   const skills = r.skills().map(([k, v]) => [esc(k), stripMd(v).split(',').map((x) => esc(x.trim())).join(', ')]);
 
@@ -162,7 +170,7 @@ export async function buildData() {
   const sections = [...listed, ...SECTIONS.filter((d) => !listed.some((x) => x.id === d.id))]
     .map((x) => ({ ...SECTIONS.find((d) => d.id === x.id)!, ...x }))
     .filter((x) => x.enabled !== false)
-    .map((x, i) => ({ id: x.id as string, no: String(i + 1).padStart(2, '0'), nav: String(x.nav ?? ''), kicker: String(x.kicker ?? x.nav ?? ''), title: String(x.title ?? ''), intro: String(x.intro ?? ''), note: inlineMd(String(x.note ?? '')), tools_title: String(x.tools_title ?? 'Tools for designers'), skills_title: String(x.skills_title ?? 'Skills'), career_title: String(x.career_title ?? 'Career'), dark: !!x.dark }));
+    .map((x, i) => ({ id: x.id as string, no: String(i + 1).padStart(2, '0'), nav: String(x.nav ?? ''), kicker: String(x.kicker ?? x.nav ?? ''), title: String(x.title ?? ''), intro: String(x.intro ?? ''), lead: String(x.lead ?? ''), interests_title: String(x.interests_title ?? 'What I enjoy building'), show_skills: !!x.show_skills, show_career: !!x.show_career, note: inlineMd(String(x.note ?? '')), tools_title: String(x.tools_title ?? 'Tools for designers'), skills_title: String(x.skills_title ?? 'Skills'), career_title: String(x.career_title ?? 'Career'), dark: !!x.dark }));
   const pageList = pages(cfg);
   const nav: string[][] = [
     ...sections.filter((x) => x.nav).map((x) => [x.nav, `/#${x.id}`]),
@@ -181,20 +189,22 @@ export async function buildData() {
   const P = {
     name: esc(name), short_name: esc(shortName), role: esc(role), pitch, meta: meta.map(esc),
     figs: (cfg.figures ?? []).map((f: any) => [esc(f.value), esc(f.label)]),
-    cases, tools, projects, notes, skills, tl, contact: clist,
+    cases, tools, projects, notes, interests, stack, skills, tl, contact: clist,
+    headline: String(hero.headline ?? ''), intro: inlineMd(String(hero.intro ?? '')),
     email, location: esc(location),
     about: String(about.text ?? '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).map((x) => inlineMd(x)),
     about_links: pageList.map((p: any) => [p.title, `/${p.slug}/`]),
     sections, nav,
-    hero: { primary_label: String(hero.primary_label ?? 'See the work'), primary_href: String(hero.primary_href ?? '#work'), resume_label: String(hero.resume_label ?? 'Resume (PDF)'), show_resume: hero.show_resume !== false },
-    contact_title: String(contactBox.title ?? "Let's make a game."),
+    hero: { primary_label: String(hero.primary_label ?? 'Explore my work'), primary_href: String(hero.primary_href ?? '#work'), resume_label: String(hero.resume_label ?? 'View resume'), show_resume: hero.show_resume !== false },
+    contact_title: String(contactBox.title ?? "Let's make something worth playing."),
     contact_text: String(contactBox.text ?? "I am looking for a full-time gameplay or game software engineering role, remote or in Portland, and I am open to relocating within the U.S."),
     footer_text: String(footer.text ?? ''),
     footer_links: pageList.filter((p: any) => p.in_footer).map((p: any) => [p.nav, `/${p.slug}/`]),
   };
   const page = {
     title: site.title || `${name} · ${role}`,
-    description: pitch.slice(0, 300),
+    description: stripMd(String(site.description || pitch)).slice(0, 300),
+    pages: pageList.map((p: any) => `/${p.slug}/`),
     canonical: site.base_url ?? '',
     name, role, shortName, location, theme: theme(cfg), email,
     sameAs: [linkedin, github].filter(Boolean),

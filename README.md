@@ -47,13 +47,14 @@ All of it is in `src/content.toml`. Each key has a default, so you can delete wh
 | `[site]`, `[hero]`, `[contact]`, `[footer]` | Name, role, pitch, button labels, the contact block, the footer line |
 | `[theme]` | Design tokens: colours for light and dark mode, the two fonts (Google Fonts names), the corner radius |
 | `[[sections]]` | Order, titles, intro lines and menu labels of the home page sections. `enabled = false` hides a section |
-| `[[figures]]`, `[[games]]`, `[[notes]]`, `[[tools]]`, `[[projects]]`, `[about]` | The content of the home page. `[[notes]]` are the engineering notes that open on a click |
+| `[[figures]]`, `[[games]]`, `[[notes]]`, `[[tools]]`, `[[projects]]` | The content of the home page. `[[figures]]` is the professional snapshot under the hero, `[[notes]]` are the engineering notes that open on a click. A project with `enabled = false` is hidden; `status` is its label (Released, In development, Prototype, Experiment, Concept) |
+| `[about]`, `[[interests]]`, `[[stack]]` | The About section: the text, "What I enjoy building" and the short technology list |
 | `[[pages]]` | Content pages at `/<slug>/`. The text of each page is a Markdown file in `src/content/pages/` |
 | `[[nav]]` | Extra menu links |
 
-Images in `content.toml` and in the page files are paths in the resume repo, for example `Showcase/2025 - Pantheon/Gameplay.png`. The build makes a small copy for the page and a 2400 px copy for the picture viewer.
+Images in `content.toml` and in the page files are paths in the resume repo, for example `Showcase/2025 - Pantheon/Gameplay.png`. The build makes small WebP copies for the page and a 2400 px copy for the picture viewer.
 
-A click on a picture opens it in full size (`public/lightbox.js`). The script is a file on the site, so the Content-Security-Policy does not change.
+A click on a picture opens it in full size (`public/lightbox.js`). `public/egg.js` is a small easter egg (the Konami code). The script is a file on the site, so the Content-Security-Policy does not change.
 
 The vchudaev Dashboard app edits these files in its Site section and through its MCP tools.
 

@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /e/
+
+Sitemap: https://vchudaev.dev/sitemap.xml

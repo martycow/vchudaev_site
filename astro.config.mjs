@@ -15,7 +15,7 @@ function screenshots() {
         server.middlewares.use('/img', (req, res, next) => {
           const file = path.join(IMG_CACHE, path.basename(decodeURIComponent(req.url ?? '')));
           if (!fs.existsSync(file)) return next();
-          res.setHeader('Content-Type', 'image/jpeg');
+          res.setHeader('Content-Type', file.endsWith('.webp') ? 'image/webp' : 'image/jpeg');
           fs.createReadStream(file).pipe(res);
         });
       },
@@ -26,7 +26,7 @@ function screenshots() {
         const used = new Set();
         for (const f of fs.readdirSync(root, { recursive: true })) {
           if (!/\.(html|js)$/.test(String(f))) continue;
-          for (const m of fs.readFileSync(path.join(root, String(f)), 'utf8').matchAll(/\/img\/([\w.-]+\.jpg)/g)) used.add(m[1]);
+          for (const m of fs.readFileSync(path.join(root, String(f)), 'utf8').matchAll(/\/img\/([\w.-]+\.(?:jpg|webp))/g)) used.add(m[1]);
         }
         for (const name of used) fs.copyFileSync(path.join(IMG_CACHE, name), path.join(out, name));
       },

@@ -47,6 +47,7 @@ const year = new Date().getFullYear();
 {ogImage && <meta property="og:image" content={new URL(ogImage, base).href}>}
 <link rel="canonical" href={canonical}>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="sitemap" href="/sitemap.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href={t.fonts_url} rel="stylesheet">
 <script type="application/ld+json" is:inline set:html={person} />
@@ -84,7 +85,7 @@ p{text-wrap:pretty}
 /* Header */
 .top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:24px;min-height:60px}
-.logo{display:inline-flex;align-items:center;gap:10px;font:700 19px var(--hf);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding-right:8px;font:700 19px var(--hf);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
 .mark{width:12px;height:12px;background:var(--coral);border-radius:2px;box-shadow:5px 5px 0 var(--green);margin-right:5px;transition:transform var(--ease)}
 .logo:hover .mark{transform:rotate(90deg)}
 .top nav{margin-left:auto}
@@ -106,13 +107,18 @@ p{text-wrap:pretty}
 .sub,.stack,.cap{color:var(--mute)}
 
 /* Hero */
-.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:64px;align-items:center;padding-top:64px;padding-bottom:64px}
+.hero{display:grid;grid-template-columns:minmax(0,13fr) minmax(0,11fr);gap:64px;align-items:center;padding-top:64px;padding-bottom:64px}
 .hero .kick{color:var(--mute);margin:0 0 16px;text-transform:uppercase;letter-spacing:.06em}
 .hero h1{font-size:clamp(48px,6vw,76px)}
+.hero h1.say{font-size:clamp(40px,4.5vw,62px)}
+.hero .lead.hi{margin-bottom:12px}
+.hero .lead.hi b{font-weight:600}
+.hero .lead2{font-size:17px;line-height:1.6;color:var(--mute);margin:0 0 32px;max-width:36em}
 .hero .lead{font-size:clamp(19px,1.6vw,21px);line-height:1.5;margin:24px 0;max-width:34em}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 .facts{list-style:none;margin:32px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:4px;font:13px/1.5 var(--mf);color:var(--mute)}
-.facts li::before{content:'';display:inline-block;width:6px;height:6px;background:var(--green);margin-right:10px;vertical-align:1px}
+.facts li{display:flex;gap:10px}
+.facts li::before{content:'';flex:none;width:6px;height:6px;background:var(--green);margin-top:7px}
 .shots3{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;margin:0}
 .shots3 a{display:block;text-decoration:none}
 .shots3 a:first-child{grid-column:1/-1}
@@ -151,7 +157,12 @@ section{padding:96px 0 0}
 .thumbs img:hover{opacity:1}
 .case .hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
 .case h3{font-size:clamp(26px,2.6vw,34px);margin-bottom:16px}
+.case .abt{color:var(--mute);margin:-8px 0 16px;font-size:16px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 16px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mini dt{font:12px/1.5 var(--mf);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.mini dd{margin:0;font-size:15px;font-weight:500}
 .case .sum{font-size:18px;line-height:1.5;margin:0 0 16px}
+.case .links{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0}
 .case ul{margin:0 0 16px;padding-left:20px;font-size:16px}
 .case li{margin-bottom:8px}
 .case li::marker{color:var(--green)}
@@ -190,6 +201,10 @@ details summary::-webkit-details-marker{display:none}
 /* Workshop */
 .feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding:48px;background:var(--soft);border-radius:var(--r)}
 .feat.solo{grid-template-columns:minmax(0,1fr)}
+.wlead{font-size:19px;line-height:1.55;max-width:38em;margin:-16px 0 48px}
+.feat .hd,.prow .lbl{margin:0}
+.feat .hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.prow h3+.lbl{margin-top:8px}
 .feat h3{font-size:clamp(28px,3vw,40px);margin:12px 0 16px}
 .feat p{margin:0 0 16px;font-size:18px;line-height:1.5;max-width:36em}
 .feat img{width:100%;border-radius:var(--r)}
@@ -212,6 +227,10 @@ details summary::-webkit-details-marker{display:none}
 .tl .y{font:13px/1.7 var(--mf);color:var(--mute)}
 .tl b{font-weight:600;display:block}
 .tl span span{color:var(--mute)}
+.enjoy dl{margin:0}
+.enjoy dl div{padding:12px 0;border-bottom:1px solid var(--line)}
+.enjoy dt{font:700 18px/1.3 var(--hf);letter-spacing:-.01em}
+.enjoy dd{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--mute)}
 .sk{grid-column:1/-1;margin:0}
 .sk dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;margin:0}
 .sk dl div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
@@ -223,6 +242,8 @@ details summary::-webkit-details-marker{display:none}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px 64px;align-items:end}
 .contact h2{font-size:clamp(40px,5.4vw,72px);margin-bottom:24px}
 .contact p{margin:0 0 32px;font-size:19px;max-width:32em;color:var(--on-band-mute)}
+.contact .cbtn{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.contact .btn.o{background:transparent;border-color:var(--on-band);color:var(--on-band)}
 .contact .btn{background:var(--lime);border-color:var(--lime);color:var(--label-ink)}
 .contact .btn:hover{background:var(--on-band);border-color:var(--on-band);color:var(--label-ink)}
 .contact :focus-visible{outline-color:var(--lime)}
@@ -238,6 +259,8 @@ footer a{text-decoration:none}
 footer a:hover{color:var(--ink);text-decoration:underline}
 footer .pi{margin-left:auto}
 
+/* Easter egg (public/egg.js): a small note after the Konami code */
+.egg{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:45;background:var(--ink);color:var(--bg);font:13px/1.5 var(--mf);padding:10px 16px;border-radius:8px;border-bottom:3px solid var(--coral)}
 /* Picture viewer */
 .zoom{cursor:zoom-in}
 .lb{position:fixed;inset:0;z-index:50;background:rgb(14 20 16/.95);display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;padding:16px;gap:10px}
@@ -302,7 +325,8 @@ section{padding-top:64px}
 .top .wrap{flex-wrap:wrap;gap:0;padding-top:8px}
 .top nav{margin:0 -12px;width:calc(100% + 24px);overflow-x:auto;scrollbar-width:none}
 .top ul{font-size:14px;gap:0}
-.top li a{padding:10px 12px;white-space:nowrap}
+.top li a{padding:13px 10px;white-space:nowrap}
+.top nav{margin:0 -10px;width:calc(100% + 20px)}
 .top li a.res{border:0;margin:0;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
 html{scroll-padding-top:110px}
 body{font-size:16px}
@@ -318,7 +342,7 @@ body{font-size:16px}
 footer .pi{margin-left:0}
 .shots3 a:nth-child(3){margin-top:16px}
 }
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.lb img{animation:lbin .18s ease-out}@keyframes lbin{from{opacity:0;transform:scale(.97)}}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.lb img{animation:lbin .18s ease-out}@keyframes lbin{from{opacity:0;transform:scale(.97)}}.egg{animation:egg .25s ease-out}@keyframes egg{from{opacity:0;translate:-50% 12px}}.logo.up .mark{animation:up .5s ease-out}@keyframes up{40%{transform:translateY(-10px) rotate(180deg)}}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{.top,.lb,.skip{display:none}body{background:#fff}}
 </style>
@@ -341,5 +365,6 @@ footer .pi{margin-left:0}
 <div class="lb" hidden role="dialog" aria-modal="true" aria-label="Picture viewer"><img alt=""><p></p><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous picture">‹</button><button class="n" aria-label="Next picture">›</button></div>
 <script is:inline src="/lightbox.js" defer></script>
 <script is:inline src="/t.js" defer></script>
+<script is:inline src="/egg.js" defer></script>
 </body>
 </html>

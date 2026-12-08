@@ -3,34 +3,40 @@
 # The build resizes them to web JPEGs, so pushing a screenshot to the resume repo and naming it here is enough.
 
 [site]
-title = "Viacheslav (Slava) Chudaev · Gameplay Engineer"   # browser tab and search results; empty = display_name · role
+title = "Viacheslav (Slava) Chudaev · Gameplay Engineer & Game Developer"   # browser tab and search results; empty = display_name · role
 display_name = "Slava Chudaev"          # empty = "Short name + Last name" from the README
-role = "Game software engineer · Gameplay" # empty = second line of the resume .md
-pitch = "I build gameplay systems, AI, UI and designer tools. My work shipped in a PC MMORPG and in live mobile games with 50M+ downloads, and I started out writing firmware for industrial controllers."
+role = "Gameplay Engineer · Game Software Engineer" # empty = second line of the resume .md
+pitch = "I build gameplay systems, developer tools and interactive experiences. My background spans a multiplayer PC MMORPG, live mobile games and industrial software. I care about how games feel, how their systems work, and how enjoyable they are to build."
+description = "Gameplay engineer based in Portland, Oregon. Commercial PC and mobile games, gameplay systems, developer tools and independent game development."   # for search results and link previews; empty = pitch
                                         # empty = SUMMARY paragraph of the resume .md
 resume_md = "Gamedev/Gameplay/Resume_Gameplay_Engineer.md"
 base_url = "https://vchudaev.dev"
 
+# Professional snapshot under the hero. Verified numbers only (from the resume and My Story).
 [[figures]]
-value = "50M+"
-label = "downloads on Block City Wars 2"
+value = "10+"
+label = "years of software engineering"
 [[figures]]
-value = "3×"
-label = "monthly revenue after reworking Combat Quest offers"
+value = "7+"
+label = "years building with Unity"
 [[figures]]
-value = "4→2 GB"
-label = "memory cut on Combat Quest"
+value = "5"
+label = "professional game projects on PC, mobile and WebGL"
 [[figures]]
-value = "200"
-label = "open-world NPCs at once on ECS"
+value = "4"
+label = "programmers on a team I led"
 
 # Games, in order. `summary` is the one-sentence story; the first two bullets show at once,
-# the rest open under "More detail" (lead_bullets = 2, max_bullets = 6). "What I did" bullets come from the resume .md under the
+# the rest open under "More detail" (lead_bullets = 2, max_bullets = 6).
+# `about` describes the game itself, `summary` my part in it. `page = "slug"` links a case-study page from `[[pages]]`. "What I did" bullets come from the resume .md under the
 # project's bold heading (resume_project, defaults to title). Add `bullets = [...]` to override.
 # gallery = curated shots with captions; or set gallery_folder to show a whole Showcase folder.
 
 [[games]]
 id = "pantheon"
+about = "A 3D high-fantasy MMORPG in Steam Early Access."
+role = "Unity Gameplay Engineer"
+platform = "PC"
 summary = "I owned the in-game mail and market systems end to end, from SQL schemas and stored procedures to network serialization and UI, and reworked open-world climbing."
 title = "Pantheon: Rise of the Fallen"
 short = "Pantheon"
@@ -52,6 +58,9 @@ gallery = [
 
 [[games]]
 id = "bcw"
+about = "A 3D open-world multiplayer shooter with 50M+ downloads."
+role = "Unity Gameplay Engineer"
+platform = "iOS, Android"
 summary = "I built behavior-tree NPC AI on ECS that runs 100–200 open-world characters at once, plus customization systems and the designer tools behind them."
 title = "Block City Wars 2"
 short = "BCW2"
@@ -73,6 +82,9 @@ gallery = [
 
 [[games]]
 id = "cq"
+about = "A 3D action RPG with 1M+ downloads and a 4.5+ rating."
+role = "Unity Gameplay Engineer"
+platform = "iOS, Android"
 summary = "My first live game: PvP, abilities, live-ops features and the offers rework that tripled monthly revenue."
 title = "Combat Quest"
 short = "Combat Quest"
@@ -95,11 +107,14 @@ gallery = [
 
 [[games]]
 id = "dragon"
+about = "A 2D RPG battler prototype."
+role = "Lead Unity Engineer"
+platform = "Prototype, ported to WebGL"
 summary = "Lead and primary developer of a new prototype: architecture, combat, inventory and a WebGL port, through frequent design pivots."
 title = "Dragon Game"
 short = "Dragon Game"
 kind = "2D RPG battler prototype"
-stat = "Lead engineer"
+stat = "Prototype"
 company = "Ciprosoft"
 years = "2022–2023"
 cover = "Showcase/2022 - Dragon Game/Gameplay.PNG"
@@ -160,18 +175,41 @@ tags = ["Unity UI", "Graph editors", "IEC 61131-3"]
 # Projects: the 1st is the featured one, the rest are rows (a row with `image` shows a small screenshot).
 [[projects]]
 title = "Cedar Station"
-text = "A psychological thriller with stealth and puzzles in low-poly 3D with a PS2-era look. You play Russell, an opossum in a small Pacific Northwest town where strange things start happening. Every asset is made by hand."
-stack = "Unity 6, URP, Cinemachine, Blender · in development"
-image = ""        # empty = drawn placeholder scene; set to a Showcase path once a screenshot exists
+status = "In development"       # Released | In development | Prototype | Experiment | Concept
+text = "My own indie game: a psychological thriller with stealth and puzzles, set in a small Pacific Northwest town. Low-poly 3D with a PS2-era look, atmospheric exploration and experimental game audio. You play Russell, an opossum. Every asset is made by hand."
+stack = "Unity 6, URP, Cinemachine, Blender"
+image = ""        # set to a Showcase path once a screenshot exists
 
 [[projects]]
 title = "Cedar Clerk"
+status = "In development"
 text = "Publishing platform for indie creators: multi-tenant blogs and one-click publishing to several platforms."
 stack = "ASP.NET Core, Angular, 1,700+ xUnit tests, Playwright"
 image = "Showcase/2026 - Cedar Clerk/Cedar Clerk .png"
 alt = "Cedar Clerk sign-in screen"
 link_label = "Code on GitHub"
 link_url = "https://github.com/martycow/CedarClerk"
+
+# Hidden until the real status is set: put Released, In development, Prototype, Experiment or Concept
+# in `status`, check the text, then delete `enabled = false`.
+[[projects]]
+title = "Adaptaudio"
+enabled = false
+status = ""
+text = "An experimental tool for writing adaptive game music: soundtracks that follow game state, with hardware synthesizers in the loop."
+stack = ""
+[[projects]]
+title = "Cowtext"
+enabled = false
+status = ""
+text = "A local-first developer tool that manages AI agent context as a graph and compiles it deterministically."
+stack = "Rust"
+[[projects]]
+title = "CedarHub"
+enabled = false
+status = ""
+text = "A personal game development workspace built around the needs of one independent game project."
+stack = ""
 
 [[projects]]
 title = "ConceptTool"
@@ -210,9 +248,11 @@ body_font = "Inter"
 radius = 10                   # corner radius of pictures, px
 
 [hero]
-primary_label = "See the work"
+headline = "I build the systems behind the play."
+intro = "Hey, I'm **Slava Chudaev**, a gameplay engineer based in Portland, Oregon."
+primary_label = "Explore my work"
 primary_href = "#work"
-resume_label = "Resume (PDF)"
+resume_label = "View resume"
 show_resume = true
 
 # Sections of the home page, top to bottom. Change the order here; `enabled = false` hides one.
@@ -221,9 +261,9 @@ show_resume = true
 [[sections]]
 id = "work"
 nav = "Work"
-kicker = "Selected work"
-title = "Games I helped ship"
-intro = "Four games, four different jobs: an MMORPG on PC, an open-world shooter and an action RPG on phones, and a prototype I led."
+kicker = "Commercial projects"
+title = "Selected work"
+intro = "Different games, different challenges, the same curiosity. Here's a closer look at the projects I've helped build and the engineering behind them."
 [[sections]]
 id = "tools"
 nav = ""
@@ -235,28 +275,64 @@ dark = true
 [[sections]]
 id = "projects"
 nav = "Workshop"
-kicker = "The workshop"
-title = "What I make on my own time"
-intro = "A game of my own, and small tools I wanted to exist."
+kicker = "Personal projects"
+title = "The Workshop"
+intro = "The things I build when nobody asks me to."
+lead = "Not everything I make starts with a production roadmap. Sometimes it starts with a strange idea, a technical question, or a tool I wish existed. This is where I try out game mechanics, experiment with sound, build developer tools and work on my own indie game."
 note = "This site is a workshop project too: built with Astro, served from a Raspberry Pi at home through Cloudflare Tunnel. The details are on the [Uses](/uses/) page."
 [[sections]]
 id = "skills"
 nav = "About"
 kicker = "About"
-title = "Engineer first, game maker always"
-skills_title = "Skills"
-career_title = "Where I worked"
+title = "An engineer with a soft spot for video games"
+interests_title = "What I enjoy building"
+show_career = false           # the career list and the full skills table live in the resume
+show_skills = false
 
 [about]
-text = """I am a game software engineer in Portland, Oregon. I started in 2015 with C# firmware that read heat, water and electricity meters over RS-485 and Modbus. Then I worked on a WPF IDE and Angular web platforms, and I came to Unity when I proposed it for an industrial SCADA suite.
+text = """My career started far from the games industry. I worked with industrial equipment, hardware, communication protocols and software that had to work reliably in the real world.
 
-Since 2020 I have made games full time: combat, abilities, NPC AI, multiplayer, UI and the tools designers use. I like a system best when I can follow it all the way down, from the database row or the wire protocol up to what the player sees.
+That experience shaped how I approach game development today. I enjoy understanding how systems work, solving difficult technical problems, and turning complex requirements into something that feels intuitive to players.
 
-On my own time I make Cedar Station by hand, and I care about game audio, music and visual storytelling as much as about the code."""
+Outside of work I'm developing my own indie game, experimenting with synthesizers and adaptive game audio, and building tools that make game development a little more enjoyable. I'm most interested in the place where engineering, creativity and play meet."""
+
+# "What I enjoy building": interests, not a skills list.
+[[interests]]
+title = "Gameplay systems"
+text = "Combat, abilities, NPC behavior and the rules underneath them. The part of the game a player actually touches."
+[[interests]]
+title = "Game architecture"
+text = "Code a team can still change a year later: modular systems, clear ownership, and data that designers can edit."
+[[interests]]
+title = "Developer tools"
+text = "Editors, inspectors and small utilities that take the waiting out of someone else's day."
+[[interests]]
+title = "Multiplayer and performance"
+text = "Keeping client and server in agreement, and keeping a game inside the memory and frame time it really has."
+[[interests]]
+title = "Interactive audio"
+text = "Music and sound that respond to what the game is doing. For me this is an experiment, not a job title."
+[[interests]]
+title = "Hardware and software"
+text = "I started with meters, controllers and serial protocols, and I still like software that talks to a real device."
+
+# Technologies, grouped by what they are for. Keep it short; the full list is in the resume.
+[[stack]]
+label = "Languages"
+items = "C#, TypeScript, SQL, C++ (Unreal, personal projects), Rust and Swift (personal tools), HLSL (basic)"
+[[stack]]
+label = "Game development"
+items = "Unity, ECS (Morpeh), Zenject, UniTask, Addressables, Photon, UGUI and NGUI, Unity editor extensions"
+[[stack]]
+label = "Application development"
+items = "ASP.NET Core, Entity Framework Core, Angular, WPF, Electron"
+[[stack]]
+label = "Engineering tools"
+items = "Git, Unity Profiler, Xcode Memory Profiler, NUnit, xUnit, Playwright, CI/CD, Claude Code, Codex"
 
 [contact]
-title = "Let's make a game."
-text = "I am looking for a full-time gameplay or game software engineering role, remote or in Portland, and I am open to relocating within the U.S."
+title = "Let's make something worth playing."
+text = "I'm interested in joining a team that cares about thoughtful gameplay, solid engineering and memorable experiences for players. I'm based in Portland, Oregon, and open to remote work or relocating within the U.S. Feel free to reach out. I'd love to hear what you're building."
 
 [footer]
 text = ""                     # empty = "© year name · location"

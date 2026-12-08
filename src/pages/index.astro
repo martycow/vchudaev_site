@@ -6,48 +6,53 @@ import { buildData } from '../lib/data';
 const { P, page } = await buildData();
 const pdf = P.contact.find((c) => c[0] === 'Resume PDF');
 const pdfHref = pdf ? `/${pdf[2]}` : '';
+// The line above the headline already names the city.
+const facts = P.meta.filter((m) => m !== P.location);
 const lead = P.projects[0];
 const rest = P.projects.slice(1);
 ---
-<Base title={page.title} description={page.description} canonical={page.canonical} ogImage={P.cases[0]?.img} P={P} page={page}>
+<Base title={page.title} description={page.description} canonical={page.canonical} ogImage={P.cases[0]?.og} P={P} page={page}>
   <div class="wrap hero" id="top" slot="band">
     <div>
       <p class="kick">{[P.role, P.location].filter(Boolean).join(' · ')}</p>
-      <h1 set:html={P.name} />
-      <p class="lead">{P.pitch}</p>
+      {P.headline ? <h1 class="say">{P.headline}</h1> : <h1 set:html={P.name} />}
+      {P.intro && <p class="lead hi" set:html={P.intro} />}
+      <p class={P.intro ? 'lead2' : 'lead'}>{P.pitch}</p>
       <div class="cta">
         <a class="btn" href={P.hero.primary_href}>{P.hero.primary_label}</a>
         {pdf && P.hero.show_resume && <a class="btn o" href={pdfHref}>{P.hero.resume_label}</a>}
         {P.email && <a class="lnk" href={`mailto:${P.email}`}>{P.email}</a>}
       </div>
-      {P.meta.length > 0 && <ul class="facts">{P.meta.map((m) => <li set:html={m} />)}</ul>}
+      {facts.length > 0 && <ul class="facts">{facts.map((m) => <li set:html={m} />)}</ul>}
     </div>
     <div class="shots3">{P.cases.slice(0, 3).map((c, i) => (
       <a href={`#${c.id}`}>
-        <span class="im"><img src={c.img} alt={`${c.t}, ${c.kind}`} fetchpriority={i === 0 ? 'high' : undefined} /></span>
+        <span class="im"><img src={c.img} srcset={c.set} sizes={i === 0 ? '(max-width: 960px) 92vw, 560px' : '(max-width: 960px) 50vw, 320px'} width="1400" height="788" alt={`${c.t}, ${c.kind}`} fetchpriority={i === 0 ? 'high' : undefined} /></span>
         <span class="cap"><span>{String(i + 1).padStart(2, '0')}</span><b set:html={c.short} />{i === 0 && <span set:html={c.kind} />}</span>
       </a>
     ))}</div>
   </div>
-  {P.figs.length > 0 && <div class="wrap"><dl class="figs" aria-label="Results">{P.figs.map((f) => <div><dt set:html={f[0]} /><dd set:html={f[1]} /></div>)}</dl></div>}
+  {P.figs.length > 0 && <div class="wrap"><dl class="figs" aria-label="Professional snapshot">{P.figs.map((f) => <div><dt set:html={f[0]} /><dd set:html={f[1]} /></div>)}</dl></div>}
   {P.sections.map((s) => (
     <section id={s.id} class={s.dark ? 'dark' : undefined} aria-labelledby={`${s.id}-h`}><div class="wrap">
       <div class="sh"><p class="kick"><b>{s.no}</b>{s.kicker}</p><h2 id={`${s.id}-h`}>{s.title}</h2>{s.intro && <p>{s.intro}</p>}</div>
       {s.id === 'work' && <div class="cases">{P.cases.map((c) => (
         <article class="case" id={c.id} data-group>
           <div class="media">
-            <span class="cov"><img class="zoom" tabindex="0" role="button" src={c.img} data-full={c.full} data-cap={c.t} alt={`${c.t}: open the pictures`} loading="lazy" /></span>
+            <span class="cov"><img class="zoom" tabindex="0" role="button" src={c.img} srcset={c.set} sizes="(max-width: 960px) 92vw, 700px" data-full={c.full} data-cap={c.t} alt={`${c.t}: open the pictures`} loading="lazy" /></span>
             <div class="thumbs">{c.gal.slice(1, 5).map((g) => <img class="zoom" tabindex="0" role="button" src={g[0]} data-full={g[2]} data-cap={g[1]} alt={g[1]} loading="lazy" />)}</div>
             {c.gal.slice(5).map((g) => <span hidden data-full={g[2]} data-cap={g[1]} />)}
           </div>
           <div class="b">
-            <p class="hd"><span class="lbl" set:html={c.stat} /><span class="sub" set:html={`${c.kind} · ${c.co} · ${c.yr}`} /></p>
+            <p class="hd">{c.stat && <span class="lbl" set:html={c.stat} />}<span class="sub" set:html={`${c.kind} · ${c.co} · ${c.yr}`} /></p>
             <h3 set:html={c.t} />
+            {c.about && <p class="abt" set:html={c.about} />}
+            {(c.role || c.platform) && <dl class="mini">{c.role && <div><dt>Role</dt><dd set:html={c.role} /></div>}{c.platform && <div><dt>Platform</dt><dd set:html={c.platform} /></div>}</dl>}
             {c.summary && <p class="sum" set:html={c.summary} />}
             {c.li.length > 0 && <ul>{c.li.map((x) => <li set:html={x} />)}</ul>}
             {c.more.length > 0 && <details class="more"><summary>More detail</summary><ul>{c.more.map((x) => <li set:html={x} />)}</ul></details>}
             {c.tags.length > 0 && <p class="stack" set:html={c.tags.join(' · ')} />}
-            {c.link && <a class="lnk" href={c.link[1]} set:html={c.link[0] + ' ↗'} />}
+            <p class="links">{c.page && <a class="lnk" href={c.page}>Read the case study →</a>}{c.link && <a class="lnk" href={c.link[1]} set:html={c.link[0] + ' ↗'} />}</p>
           </div>
         </article>
       ))}</div>}
@@ -64,13 +69,14 @@ const rest = P.projects.slice(1);
         </>}
       </>}
       {s.id === 'projects' && <>
+        {s.lead && <p class="wlead">{s.lead}</p>}
         {lead && <div class={lead.img ? 'feat' : 'feat solo'} data-group>
-          <div><p class="stack" set:html={lead.s} /><h3 set:html={lead.t} /><p set:html={lead.d} />{lead.link && <a class="lnk" href={lead.link[1]} set:html={lead.link[0] + ' ↗'} />}</div>
+          <div><p class="hd">{lead.status && <span class="lbl" set:html={lead.status} />}<span class="stack" set:html={lead.s} /></p><h3 set:html={lead.t} /><p set:html={lead.d} />{lead.link && <a class="lnk" href={lead.link[1]} set:html={lead.link[0] + ' ↗'} />}</div>
           {lead.img && <img class="zoom" tabindex="0" role="button" src={lead.img} data-full={lead.full} data-cap={lead.t} alt={lead.alt} loading="lazy" />}
         </div>}
         <div class="plist">{rest.map((p) => (
           <div class={p.img ? 'prow pic' : 'prow'}>
-            <h3 set:html={p.t} />
+            <div><h3 set:html={p.t} />{p.status && <span class="lbl" set:html={p.status} />}</div>
             <div><p set:html={p.d} />{p.link && <p style="margin-top:8px"><a class="lnk" href={p.link[1]} set:html={p.link[0] + ' ↗'} /></p>}</div>
             <div><p class="stack" set:html={p.s} />{p.img && <img class="zoom" tabindex="0" role="button" src={p.img} data-full={p.full} data-cap={p.t} alt={p.alt} loading="lazy" />}</div>
           </div>
@@ -82,19 +88,27 @@ const rest = P.projects.slice(1);
           {P.about.map((x) => <p set:html={x} />)}
           {P.about_links.length > 0 && <div class="more-links">{P.about_links.map((l) => <a class="lnk" href={l[1]}>{l[0]} →</a>)}</div>}
         </div>
-        <div>
+        {P.interests.length > 0 && <div class="enjoy">
+          <h3 class="h3m">{s.interests_title}</h3>
+          <dl>{P.interests.map((x) => <div><dt set:html={x.t} /><dd set:html={x.d} /></div>)}</dl>
+        </div>}
+        {P.stack.length > 0 && <div class="sk">
+          <h3 class="h3m">Tools of the trade</h3>
+          <dl>{P.stack.map((k) => <div><dt set:html={k[0]} /><dd set:html={k[1]} /></div>)}</dl>
+        </div>}
+        {s.show_career && <div>
           <h3 class="h3m">{s.career_title}</h3>
           <ol class="tl">{P.tl.map((r) => <li><span class="y" set:html={r[0]} /><span><b set:html={r[1]} /><span set:html={r[2]} /></span></li>)}</ol>
-        </div>
-        <div class="sk">
+        </div>}
+        {s.show_skills && <div class="sk">
           <h3 class="h3m">{s.skills_title}</h3>
           <dl>{P.skills.map((k) => <div><dt set:html={k[0]} /><dd set:html={k[1]} /></div>)}</dl>
-        </div>
+        </div>}
       </div>}
     </div></section>
   ))}
   <section class="contact" id="contact" aria-labelledby="contact-h"><div class="wrap">
-    <div><h2 id="contact-h">{P.contact_title}</h2><p>{P.contact_text}</p>{P.email && <a class="btn" href={`mailto:${P.email}`}>Email me</a>}</div>
+    <div><h2 id="contact-h">{P.contact_title}</h2><p>{P.contact_text}</p><p class="cbtn">{P.email && <a class="btn" href={`mailto:${P.email}`}>Email me</a>}{pdf && <a class="btn o" href={pdfHref}>Download resume</a>}</p></div>
     <ul class="cl">{P.contact.map((c) => <li><span>{c[0]}</span><a href={c[2].startsWith('resume/') ? `/${c[2]}` : c[2]} set:html={c[1]} /></li>)}</ul>
   </div></section>
 </Base>
