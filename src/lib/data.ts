@@ -150,9 +150,9 @@ export async function buildData() {
 
   const tl = r.experience().map((e) => {
     const gap = !stripMd(e.role);
-    const sub = [stripMd(e.role), stripMd(e.type).toLowerCase()].filter(Boolean).join(' · ');
+    const sub = [stripMd(e.role), stripMd(e.type).toLowerCase()].filter(Boolean).join(', ');
     let what = inlineMd(e.project);
-    if (e.note.trim()) what += (what ? ' · ' : '') + inlineMd(e.note);
+    if (e.note.trim()) what += (what ? ', ' : '') + inlineMd(e.note);
     return [esc(stripMd(e.years)), esc(stripMd(e.company)), esc(sub), gap ? '' : what];
   });
   const edu = r.education();
@@ -202,7 +202,7 @@ export async function buildData() {
     footer_links: pageList.filter((p: any) => p.in_footer).map((p: any) => [p.nav, `/${p.slug}/`]),
   };
   const page = {
-    title: site.title || `${name} · ${role}`,
+    title: site.title || `${name}, ${role}`,
     description: stripMd(String(site.description || pitch)).slice(0, 300),
     pages: pageList.map((p: any) => `/${p.slug}/`),
     canonical: site.base_url ?? '',

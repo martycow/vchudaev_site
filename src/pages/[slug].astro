@@ -12,7 +12,7 @@ const { P, page } = await buildData();
 const doc = await buildPage(slug!);
 const href = `/${slug}/`;
 ---
-<Base title={`${doc.title} · ${page.name}`} description={doc.description || page.description} canonical={page.canonical ? new URL(href, page.canonical).href : ''} P={P} page={page} current={href}>
+<Base title={`${doc.title} | ${page.name}`} description={doc.description || page.description} canonical={page.canonical ? new URL(href, page.canonical).href : ''} P={P} page={page} current={href}>
   <header class="wrap pagehead" slot="band">
     <a class="kick" href="/">← {page.name}</a>
     <h1>{doc.title}</h1>

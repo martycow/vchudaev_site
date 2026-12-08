@@ -3,9 +3,9 @@
 # The build resizes them to web JPEGs, so pushing a screenshot to the resume repo and naming it here is enough.
 
 [site]
-title = "Viacheslav (Slava) Chudaev · Gameplay Engineer & Game Developer"   # browser tab and search results; empty = display_name · role
+title = "Viacheslav (Slava) Chudaev, Gameplay Engineer"   # browser tab and search results; empty = display_name, role
 display_name = "Slava Chudaev"          # empty = "Short name + Last name" from the README
-role = "Gameplay Engineer · Game Software Engineer" # empty = second line of the resume .md
+role = "Gameplay Engineer"              # empty = second line of the resume .md
 pitch = "I build gameplay systems, developer tools and interactive experiences. My background spans a multiplayer PC MMORPG, live mobile games and industrial software. I care about how games feel, how their systems work, and how enjoyable they are to build."
 description = "Gameplay engineer based in Portland, Oregon. Commercial PC and mobile games, gameplay systems, developer tools and independent game development."   # for search results and link previews; empty = pitch
                                         # empty = SUMMARY paragraph of the resume .md
@@ -111,7 +111,8 @@ about = "A 2D RPG battler prototype."
 role = "Lead Unity Engineer"
 platform = "Prototype, ported to WebGL"
 summary = "Lead and primary developer of a new prototype: architecture, combat, inventory and a WebGL port, through frequent design pivots."
-title = "Dragon Game"
+title = "Dragon Game (Working Title)"
+resume_project = "Dragon Game"   # the heading of this project in the resume
 short = "Dragon Game"
 kind = "2D RPG battler prototype"
 stat = "Prototype"
@@ -142,7 +143,7 @@ text = "Dockable IDE-style UI with graph and code editors for IEC 61131-3. The p
 # Keep to facts from the resume; `text` can have several paragraphs (blank line between them).
 [[notes]]
 title = "A knockback loop that only showed up at high ping"
-where = "Pantheon · networking"
+where = "Pantheon, networking"
 text = """At high ping, knockback into slopes and hills could loop between the client and the server state machines.
 
 I mapped the client-server interaction timeline step by step to find where the two sides disagreed, then fixed it with a guard condition."""
@@ -150,7 +151,7 @@ tags = ["Client-server", "State machines", "Network physics"]
 
 [[notes]]
 title = "100–200 NPCs at once in a mobile open world"
-where = "Block City Wars 2 · AI"
+where = "Block City Wars 2, AI"
 text = """Peaceful and hostile characters run behavior trees on top of ECS (Morpeh), so the open world can hold 100–200 NPCs at once.
 
 Every feature I delivered also had to stay in sync in multiplayer over Photon. Designers set up districts, spawners and routes with editor tools I built for them."""
@@ -158,7 +159,7 @@ tags = ["Behavior trees", "ECS (Morpeh)", "Photon"]
 
 [[notes]]
 title = "Cutting memory from 4 GB to 2 GB"
-where = "Combat Quest · performance"
+where = "Combat Quest, performance"
 text = """Combat Quest used about 4 GB of memory, and older devices could no longer run it.
 
 Profiling plus graphics and UI optimization brought it down to about 2 GB and restored support for those devices."""
@@ -166,7 +167,7 @@ tags = ["Profiling", "Memory", "Low-end devices"]
 
 [[notes]]
 title = "An IDE-style interface inside Unity"
-where = "SuperSCADA · tools"
+where = "SuperSCADA, tools"
 text = """An industrial SCADA suite needs dockable panels, lists, hierarchies and code editors. Unity has none of them out of the box.
 
 I proposed Unity for the product, built the first prototype alone, and wrote graph and code editors for the IEC 61131-3 controller languages. The prototype won a Skolkovo innovation grant."""
@@ -249,7 +250,7 @@ radius = 10                   # corner radius of pictures, px
 
 [hero]
 headline = "I build the systems behind the play."
-intro = "Hey, I'm **Slava Chudaev**, a gameplay engineer based in Portland, Oregon."
+intro = "Hey, I'm **Viacheslav Chudaev**, but everyone calls me **Slava**. I'm a gameplay engineer based in Portland, Oregon."
 primary_label = "Explore my work"
 primary_href = "#work"
 resume_label = "View resume"
@@ -335,7 +336,7 @@ title = "Let's make something worth playing."
 text = "I'm interested in joining a team that cares about thoughtful gameplay, solid engineering and memorable experiences for players. I'm based in Portland, Oregon, and open to remote work or relocating within the U.S. Feel free to reach out. I'd love to hear what you're building."
 
 [footer]
-text = ""                     # empty = "© year name · location"
+text = ""                     # empty = "© year name, location"
 
 # Content pages. Each one is a Markdown file; images in it are paths in the resume repo.
 # The page is at /<slug>/. in_nav / in_footer put a link in the menu / the footer.

@@ -57,7 +57,7 @@ const year = new Date().getFullYear();
    COLOUR warm canvas, ink, cedar green; lime for status labels, coral for small marks only
    TYPE heading grotesque + Inter; mono for numbers, dates, labels and stacks, never for paragraphs
    LAYOUT 12-column feel, rows and rules instead of cards, one cedar section for rhythm
-   SPACE 4 8 12 16 24 32 48 64 96 128 · RADIUS 4 (labels, thumbs) / 8 (buttons) / --r (pictures)
+   SPACE 4 8 12 16 24 32 48 64 96 128. RADIUS 4 (labels, thumbs) / 8 (buttons) / --r (pictures)
    Tokens come from `[theme]` in src/content.toml (see theme() in src/lib/data.ts). */
 :root{color-scheme:light dark;
 --bg:light-dark(var(--t-bg),var(--t-bg-dark));--surface:light-dark(var(--t-surface),var(--t-surface-dark));
@@ -86,8 +86,7 @@ p{text-wrap:pretty}
 .top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:24px;min-height:60px}
 .logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding-right:8px;font:700 19px var(--hf);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
-.mark{width:12px;height:12px;background:var(--coral);border-radius:2px;box-shadow:5px 5px 0 var(--green);margin-right:5px;transition:transform var(--ease)}
-.logo:hover .mark{transform:rotate(90deg)}
+.logo:hover{color:var(--green)}
 .top nav{margin-left:auto}
 .top ul{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
 .top li a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none}
@@ -108,7 +107,8 @@ p{text-wrap:pretty}
 
 /* Hero */
 .hero{display:grid;grid-template-columns:minmax(0,13fr) minmax(0,11fr);gap:64px;align-items:center;padding-top:64px;padding-bottom:64px}
-.hero .kick{color:var(--mute);margin:0 0 16px;text-transform:uppercase;letter-spacing:.06em}
+.hero .kick{display:flex;flex-wrap:wrap;gap:4px 24px;color:var(--mute);margin:0 0 16px;text-transform:uppercase;letter-spacing:.06em}
+.hero .kick span:first-child{color:var(--ink)}
 .hero h1{font-size:clamp(48px,6vw,76px)}
 .hero h1.say{font-size:clamp(40px,4.5vw,62px)}
 .hero .lead.hi{margin-bottom:12px}
@@ -158,7 +158,7 @@ section{padding:96px 0 0}
 .case .hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
 .case h3{font-size:clamp(26px,2.6vw,34px);margin-bottom:16px}
 .case .abt{color:var(--mute);margin:-8px 0 16px;font-size:16px}
-.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 16px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:0 0 16px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .mini dt{font:12px/1.5 var(--mf);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 .mini dd{margin:0;font-size:15px;font-weight:500}
 .case .sum{font-size:18px;line-height:1.5;margin:0 0 16px}
@@ -342,7 +342,7 @@ body{font-size:16px}
 footer .pi{margin-left:0}
 .shots3 a:nth-child(3){margin-top:16px}
 }
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.lb img{animation:lbin .18s ease-out}@keyframes lbin{from{opacity:0;transform:scale(.97)}}.egg{animation:egg .25s ease-out}@keyframes egg{from{opacity:0;translate:-50% 12px}}.logo.up .mark{animation:up .5s ease-out}@keyframes up{40%{transform:translateY(-10px) rotate(180deg)}}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.lb img{animation:lbin .18s ease-out}@keyframes lbin{from{opacity:0;transform:scale(.97)}}.egg{animation:egg .25s ease-out}@keyframes egg{from{opacity:0;translate:-50% 12px}}.logo.up{animation:up .5s ease-out}@keyframes up{40%{transform:translateY(-8px)}}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{.top,.lb,.skip{display:none}body{background:#fff}}
 </style>
@@ -350,7 +350,7 @@ footer .pi{margin-left:0}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="logo" href="/" aria-label={`${page.name}, home`}><span class="mark" aria-hidden="true"></span><span set:html={P.name} /></a>
+  <a class="logo" href="/" aria-label={`${page.name}, home`} set:html={P.name} />
   <nav aria-label="Main"><ul>{P.nav.map((n: string[]) => <li><a href={n[1]} class={n[1].startsWith('/resume/') ? 'res' : undefined} aria-current={n[1] === current ? 'page' : undefined}>{n[0]}</a></li>)}</ul></nav>
 </div></header>
 <main id="main">
@@ -358,7 +358,7 @@ footer .pi{margin-left:0}
 <slot />
 </main>
 <footer><div class="wrap">
-  <span>{P.footer_text || `© ${year} ${page.name}${page.location ? ` · ${page.location}` : ''}`}</span>
+  <span>{P.footer_text || `© ${year} ${page.name}${page.location ? `, ${page.location}` : ''}`}</span>
   {P.footer_links.map((l: string[]) => <a href={l[1]}>{l[0]}</a>)}
   <span class="pi">Served from a Raspberry Pi at home</span>
 </div></footer>

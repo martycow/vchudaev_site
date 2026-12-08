@@ -14,7 +14,7 @@ const rest = P.projects.slice(1);
 <Base title={page.title} description={page.description} canonical={page.canonical} ogImage={P.cases[0]?.og} P={P} page={page}>
   <div class="wrap hero" id="top" slot="band">
     <div>
-      <p class="kick">{[P.role, P.location].filter(Boolean).join(' · ')}</p>
+      <p class="kick"><span>{P.role}</span>{P.location && <span set:html={P.location} />}</p>
       {P.headline ? <h1 class="say">{P.headline}</h1> : <h1 set:html={P.name} />}
       {P.intro && <p class="lead hi" set:html={P.intro} />}
       <p class={P.intro ? 'lead2' : 'lead'}>{P.pitch}</p>
@@ -44,14 +44,14 @@ const rest = P.projects.slice(1);
             {c.gal.slice(5).map((g) => <span hidden data-full={g[2]} data-cap={g[1]} />)}
           </div>
           <div class="b">
-            <p class="hd">{c.stat && <span class="lbl" set:html={c.stat} />}<span class="sub" set:html={`${c.kind} · ${c.co} · ${c.yr}`} /></p>
+            <p class="hd">{c.stat && <span class="lbl" set:html={c.stat} />}<span class="sub" set:html={c.kind} /></p>
             <h3 set:html={c.t} />
             {c.about && <p class="abt" set:html={c.about} />}
-            {(c.role || c.platform) && <dl class="mini">{c.role && <div><dt>Role</dt><dd set:html={c.role} /></div>}{c.platform && <div><dt>Platform</dt><dd set:html={c.platform} /></div>}</dl>}
+            {(c.role || c.platform || c.co || c.yr) && <dl class="mini">{c.role && <div><dt>Role</dt><dd set:html={c.role} /></div>}{c.platform && <div><dt>Platform</dt><dd set:html={c.platform} /></div>}{c.co && <div><dt>Studio</dt><dd set:html={c.co} /></div>}{c.yr && <div><dt>Years</dt><dd set:html={c.yr} /></div>}</dl>}
             {c.summary && <p class="sum" set:html={c.summary} />}
             {c.li.length > 0 && <ul>{c.li.map((x) => <li set:html={x} />)}</ul>}
             {c.more.length > 0 && <details class="more"><summary>More detail</summary><ul>{c.more.map((x) => <li set:html={x} />)}</ul></details>}
-            {c.tags.length > 0 && <p class="stack" set:html={c.tags.join(' · ')} />}
+            {c.tags.length > 0 && <p class="stack" set:html={c.tags.join(', ')} />}
             <p class="links">{c.page && <a class="lnk" href={c.page}>Read the case study →</a>}{c.link && <a class="lnk" href={c.link[1]} set:html={c.link[0] + ' ↗'} />}</p>
           </div>
         </article>
@@ -60,7 +60,7 @@ const rest = P.projects.slice(1);
         {P.notes.length > 0 && <div class="notes">{P.notes.map((n) => (
           <details class="note">
             <summary><span class="sub" set:html={n.where} /><h3 set:html={n.t} /></summary>
-            <div class="bd"><div>{n.d.map((x) => <p set:html={x} />)}{n.tags.length > 0 && <p class="stack" set:html={n.tags.join(' · ')} />}</div></div>
+            <div class="bd"><div>{n.d.map((x) => <p set:html={x} />)}{n.tags.length > 0 && <p class="stack" set:html={n.tags.join(', ')} />}</div></div>
           </details>
         ))}</div>}
         {P.tools.length > 0 && <>
