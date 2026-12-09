@@ -3,6 +3,7 @@
 // Sections come in the order of `[[sections]]` in content.toml.
 import Base from '../layouts/Base.astro';
 import { buildData } from '../lib/data';
+import Photo from '../components/Photo.astro';
 const { P, page } = await buildData();
 const pdf = P.contact.find((c) => c[0] === 'Resume PDF');
 const pdfHref = pdf ? `/${pdf[2]}` : '';
@@ -16,7 +17,9 @@ const rest = P.projects.slice(1);
     <div>
       <p class="kick"><span>{P.role}</span>{P.location && <span set:html={P.location} />}</p>
       {P.headline ? <h1 class="say">{P.headline}</h1> : <h1 set:html={P.name} />}
-      {P.intro && <p class="lead hi" set:html={P.intro} />}
+      {P.intro && (P.heroPhoto
+        ? <div class="me"><Photo p={P.heroPhoto} cls="ava" sizes="112px" eager /><p class="lead hi" set:html={P.intro} /></div>
+        : <p class="lead hi" set:html={P.intro} />)}
       <p class={P.intro ? 'lead2' : 'lead'}>{P.pitch}</p>
       <div class="cta">
         <a class="btn" href={P.hero.primary_href}>{P.hero.primary_label}</a>
@@ -36,6 +39,7 @@ const rest = P.projects.slice(1);
   {P.sections.map((s) => (
     <section id={s.id} class={s.dark ? 'dark' : undefined} aria-labelledby={`${s.id}-h`}><div class="wrap">
       <div class="sh"><p class="kick"><b>{s.no}</b>{s.kicker}</p><h2 id={`${s.id}-h`}>{s.title}</h2>{s.intro && <p>{s.intro}</p>}</div>
+      {P.secPhotos[s.id] && <figure class="secph"><Photo p={P.secPhotos[s.id]} sizes="(max-width: 1200px) 92vw, 1140px" />{P.secPhotos[s.id].caption && <figcaption set:html={P.secPhotos[s.id].caption} />}</figure>}
       {s.id === 'work' && <div class="cases">{P.cases.map((c) => (
         <article class="case" id={c.id} data-group>
           <div class="media">
@@ -87,6 +91,7 @@ const rest = P.projects.slice(1);
         <div class="txt">
           {P.about.map((x) => <p set:html={x} />)}
           {P.about_links.length > 0 && <div class="more-links">{P.about_links.map((l) => <a class="lnk" href={l[1]}>{l[0]} →</a>)}</div>}
+          {P.aboutPhoto && <Photo p={P.aboutPhoto} cls="aph" sizes="(max-width: 960px) 92vw, 400px" />}
         </div>
         {P.interests.length > 0 && <div class="enjoy">
           <h3 class="h3m">{s.interests_title}</h3>

@@ -255,6 +255,8 @@ primary_label = "Explore my work"
 primary_href = "#work"
 resume_label = "View resume"
 show_resume = true
+photo = "portrait-lake.jpg"        # src/assets/photos/; shown next to the intro
+photo_alt = "Slava Chudaev, portrait by a lake"
 
 # Sections of the home page, top to bottom. Change the order here; `enabled = false` hides one.
 # ids: work (games), tools (engineering notes + tools), projects (the workshop), skills (about, career, skills).
@@ -265,6 +267,9 @@ nav = "Work"
 kicker = "Commercial projects"
 title = "Selected work"
 intro = "Different games, different challenges, the same curiosity. Here's a closer look at the projects I've helped build and the engineering behind them."
+photo = "work-event.jpg"           # optional wide photo under the section title (src/assets/photos/)
+photo_alt = "Slava and a colleague looking at a laptop at a Cubic Games event"
+photo_caption = "At a Cubic Games event, December 2023."
 [[sections]]
 id = "tools"
 nav = ""
@@ -291,6 +296,8 @@ show_career = false           # the career list and the full skills table live i
 show_skills = false
 
 [about]
+photo = "about-bar.jpg"            # src/assets/photos/; shown under the About text
+photo_alt = "Slava Chudaev, smiling, in a dark patterned shirt"
 text = """My career started far from the games industry. I worked with industrial equipment, hardware, communication protocols and software that had to work reliably in the real world.
 
 That experience shaped how I approach game development today. I enjoy understanding how systems work, solving difficult technical problems, and turning complex requirements into something that feels intuitive to players.

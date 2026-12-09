@@ -5,6 +5,7 @@ import { parse } from 'smol-toml';
 import { blockMd, esc, frontmatter, inlineMd, stripMd } from './md';
 import { RESUME_DIR, RESUME_REPO_URL, Resume } from './resume';
 import { folderImages, img } from './images';
+import { photo } from './photos';
 
 /** Width of the picture that opens on a click. */
 const FULL = 2400;
@@ -170,7 +171,7 @@ export async function buildData() {
   const sections = [...listed, ...SECTIONS.filter((d) => !listed.some((x) => x.id === d.id))]
     .map((x) => ({ ...SECTIONS.find((d) => d.id === x.id)!, ...x }))
     .filter((x) => x.enabled !== false)
-    .map((x, i) => ({ id: x.id as string, no: String(i + 1).padStart(2, '0'), nav: String(x.nav ?? ''), kicker: String(x.kicker ?? x.nav ?? ''), title: String(x.title ?? ''), intro: String(x.intro ?? ''), lead: String(x.lead ?? ''), interests_title: String(x.interests_title ?? 'What I enjoy building'), show_skills: !!x.show_skills, show_career: !!x.show_career, note: inlineMd(String(x.note ?? '')), tools_title: String(x.tools_title ?? 'Tools for designers'), skills_title: String(x.skills_title ?? 'Skills'), career_title: String(x.career_title ?? 'Career'), dark: !!x.dark }));
+    .map((x, i) => ({ id: x.id as string, no: String(i + 1).padStart(2, '0'), nav: String(x.nav ?? ''), kicker: String(x.kicker ?? x.nav ?? ''), title: String(x.title ?? ''), intro: String(x.intro ?? ''), lead: String(x.lead ?? ''), interests_title: String(x.interests_title ?? 'What I enjoy building'), show_skills: !!x.show_skills, show_career: !!x.show_career, note: inlineMd(String(x.note ?? '')), tools_title: String(x.tools_title ?? 'Tools for designers'), skills_title: String(x.skills_title ?? 'Skills'), career_title: String(x.career_title ?? 'Career'), dark: !!x.dark, photo: x.photo ? { file: String(x.photo), alt: String(x.photo_alt ?? ''), caption: inlineMd(String(x.photo_caption ?? '')) } : null }));
   const pageList = pages(cfg);
   const nav: string[][] = [
     ...sections.filter((x) => x.nav).map((x) => [x.nav, `/#${x.id}`]),
@@ -182,6 +183,11 @@ export async function buildData() {
   // The resume is one click away from every page.
   if (pdfs.length && hero.show_resume !== false) nav.splice(nav.length - 1, 0, [String(hero.resume_nav ?? 'Resume'), `/${pdfs[0][1]}`]);
   const about = cfg.about ?? {};
+  // Personal photos: file names in src/assets/photos/.
+  const heroPhoto = await photo(String(hero.photo ?? ''), String(hero.photo_alt ?? ''), [160, 320, 480]);
+  const aboutPhoto = await photo(String(about.photo ?? ''), String(about.photo_alt ?? ''), [400, 720, 1080]);
+  const secPhotos: Record<string, any> = {};
+  for (const x of sections) if (x.photo) secPhotos[x.id] = { ...(await photo(x.photo.file, x.photo.alt, [720, 1280, 1920, 2400])), caption: x.photo.caption };
   const contactBox = cfg.contact ?? {};
   const footer = cfg.footer ?? {};
 
@@ -194,7 +200,7 @@ export async function buildData() {
     email, location: esc(location),
     about: String(about.text ?? '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).map((x) => inlineMd(x)),
     about_links: pageList.map((p: any) => [p.title, `/${p.slug}/`]),
-    sections, nav,
+    sections, nav, heroPhoto, aboutPhoto, secPhotos,
     hero: { primary_label: String(hero.primary_label ?? 'Explore my work'), primary_href: String(hero.primary_href ?? '#work'), resume_label: String(hero.resume_label ?? 'View resume'), show_resume: hero.show_resume !== false },
     contact_title: String(contactBox.title ?? "Let's make something worth playing."),
     contact_text: String(contactBox.text ?? "I am looking for a full-time gameplay or game software engineering role, remote or in Portland, and I am open to relocating within the U.S."),
