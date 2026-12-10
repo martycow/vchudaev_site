@@ -12,8 +12,9 @@ description: The tools, computers and gear I work with.
 
 ## Computers
 
-- **Mac mini M6** (32 GB) as my main machine.
-- **Asus ROG Strix G16** (32 GB, RTX 4060) for Unreal and Windows.
+- **Mac mini M6** (32 GB), my main machine for work.
+- **Asus ROG Strix G16** laptop (32 GB, RTX 4060) for Unreal and Windows.
+- I'm at home in **Windows**, **macOS** and **Linux**.
 - **Raspberry Pi 4** with an electronics kit, a **Busy Bar** on the desk and **Govee** lights.
 
 ## Camera, sound and music
@@ -29,4 +30,6 @@ description: The tools, computers and gear I work with.
 ## This site
 
 - Built with **Astro** from Markdown and a TOML file.
-- **GitHub Actions** builds it. A **Raspberry Pi** at home serves it through **Cloudflare Tunnel**.
+- **GitHub Actions** builds it. A **Raspberry Pi 4** at home, in a case styled like an old console, serves it with nginx through **Cloudflare Tunnel**.
+
+![The server this site runs on: a Raspberry Pi 4 in a "Game 4 Pi" case](photos/raspberry-pi-server.jpg)
