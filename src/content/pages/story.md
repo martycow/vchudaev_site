@@ -53,7 +53,11 @@ After that I worked on a WPF IDE for the plant's controllers and on an Angular w
 
 ## How Unity started
 
-I first opened Unity in 2015 for a hobby platformer. Around 2018 I also tried Unreal Engine 4 and [made a camera like the one in INSIDE](https://www.youtube.com/watch?v=-ln56fMiRpo) for a game I wanted to call "Through The Pink-Tinted Glasses". That game never got past a set of references. In 2018 the plant wanted one application for PC, browser and phone, with real-time 2D and 3D schematics connected to its devices. I was the only person there who had used Unity, so I proposed it and built the first prototype alone.
+I first opened Unity in 2015 for a hobby platformer. Around 2018 I also tried Unreal Engine 4 and [made a camera like the one in INSIDE](https://www.youtube.com/watch?v=-ln56fMiRpo) for a game I wanted to call "Through The Pink-Tinted Glasses". That game never got past a set of references.
+
+@[My INSIDE-style camera test in Unreal Engine 4, around 2018](https://www.youtube.com/watch?v=-ln56fMiRpo)
+
+In 2018 the plant wanted one application for PC, browser and phone, with real-time 2D and 3D schematics connected to its devices. I was the only person there who had used Unity, so I proposed it and built the first prototype alone.
 
 The prototype won a Skolkovo innovation grant and became the base of the SuperSCADA product. For it I built graph editors for the IEC 61131-3 controller languages, dockable panels and the UI controls that Unity did not have.
 

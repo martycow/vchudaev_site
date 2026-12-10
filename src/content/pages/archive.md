@@ -48,6 +48,8 @@ Low-level drivers that read and write heat, water and electricity meters over RS
 - 2015: my first Unity project, a 2D platformer about a kangaroo named Matthew. A friend drew the sprite. It had basic controls only.
 - 2018: "Through The Pink-Tinted Glasses", an action platformer in old Moscow, made in Unreal Engine 4 as a hobby. I built a side-on cinematic camera in the style of INSIDE ([camera test on YouTube](https://www.youtube.com/watch?v=-ln56fMiRpo)), but the game itself never got past a set of references.
 
+@[My INSIDE-style camera test in Unreal Engine 4, around 2018](https://www.youtube.com/watch?v=-ln56fMiRpo)
+
 ## "Mingout": a Half-Life machinima
 
 **2009–2010, Garry's Mod, Faceposer, After Effects, Sony Vegas**
