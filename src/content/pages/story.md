@@ -34,7 +34,7 @@ I loved Garry's Mod and Half-Life. At 14 I learned Faceposer to animate faces an
 
 I'm also a lifelong Nintendo fan. In Moscow I went to fan meetups run by Nintendo's Russian office, and that community is what pushed me toward making games for a living. We called them StreetPass meetups.
 
-![At a StreetPass meetup of Nintendo fans. I'm on the left, with dark hair](photos/streetpass-meetup.jpg)
+![At a StreetPass meetup of Nintendo fans. I'm on the left](photos/streetpass-meetup.jpg)
 ![With Alexey Pajitnov, the creator of Tetris, at the Game Over store in Moscow, 2014](photos/2014-pajitnov.jpg)
 
 ## University and first code
