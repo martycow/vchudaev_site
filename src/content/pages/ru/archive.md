@@ -48,6 +48,8 @@ description: Старые работы до геймдева: прошивки, 
 - 2015: мой первый проект на Unity, 2D-платформер про кенгуру Мэтью. Спрайт нарисовал друг. Было только базовое управление.
 - 2018: «Through The Pink-Tinted Glasses», экшен-платформер в старой Москве на Unreal Engine 4, для себя. Я сделал боковую кинематографичную камеру в духе INSIDE ([тест камеры на YouTube](https://www.youtube.com/watch?v=-ln56fMiRpo)), но сама игра дальше набора референсов не ушла.
 
+@[Мой тест камеры в духе INSIDE на Unreal Engine 4, около 2018](https://www.youtube.com/watch?v=-ln56fMiRpo)
+
 ## «Мингаут»: машинима по Half-Life
 
 **2009–2010, Garry's Mod, Faceposer, After Effects, Sony Vegas**
@@ -63,7 +65,8 @@ description: Старые работы до геймдева: прошивки, 
 **Примерно 2005–2011, GameMaker 6, Blitz3D, ActionScript 2**
 
 - Игра на GameMaker 6 про грузовик с молоком в лабиринте, с плюшевым мишкой в качестве приза.
-- «The Lord of the Car», гонка на Blitz3D по ландшафту из карты высот с лесом из 300 случайных деревьев. Код сохранился, модели нет.
+- «The Lord of the Car», гонка на Blitz3D по ландшафту из карты высот с лесом из 300 случайных деревьев. Сохранились код и два скриншота.
 - Ремейк Battle City на Flash с одноклассником Пашей, мой экзаменационный проект в 9 классе: шесть уровней в XML, встроенный редактор уровней, музыка и звуки, два типа врагов и «AI» врагов на if/else.
 
+![The Lord of the Car в Blitz3D](photos/lord-of-the-car.jpg)
 ![Уровень Battle City, ActionScript 2, 2010](photos/2010-battle-city-level.png)

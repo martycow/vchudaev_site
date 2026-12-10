@@ -48,6 +48,8 @@ Low-level drivers that read and write heat, water and electricity meters over RS
 - 2015: my first Unity project, a 2D platformer about a kangaroo named Matthew. A friend drew the sprite. It had basic controls only.
 - 2018: "Through The Pink-Tinted Glasses", an action platformer in old Moscow, made in Unreal Engine 4 as a hobby. I built a side-on cinematic camera in the style of INSIDE ([camera test on YouTube](https://www.youtube.com/watch?v=-ln56fMiRpo)), but the game itself never got past a set of references.
 
+@[My INSIDE-style camera test in Unreal Engine 4, around 2018](https://www.youtube.com/watch?v=-ln56fMiRpo)
+
 ## "Mingout": a Half-Life machinima
 
 **2009–2010, Garry's Mod, Faceposer, After Effects, Sony Vegas**
@@ -63,8 +65,9 @@ A feature-length machinima that I co-directed with a friend at 15. I wrote a 28-
 **About 2005–2011, GameMaker 6, Blitz3D, ActionScript 2**
 
 - A GameMaker 6 game about a milk truck in a maze, with a teddy bear as the prize.
-- "The Lord of the Car", a Blitz3D driving game on a heightmap terrain with a forest of 300 random trees. The code survives; the models don't.
+- "The Lord of the Car", a Blitz3D driving game on a heightmap terrain with a forest of 300 random trees. The code and two screenshots survive.
 - A Flash remake of Battle City with my classmate Pasha, my 9th-grade exam project: six levels in XML, a built-in level editor, music and sound, two enemy types and if/else enemy "AI".
 
+![The Lord of the Car in Blitz3D](photos/lord-of-the-car.jpg)
 ![A Battle City level, ActionScript 2, 2010](photos/2010-battle-city-level.png)
 
