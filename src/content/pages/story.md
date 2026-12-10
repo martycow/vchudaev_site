@@ -7,7 +7,7 @@ description: From school games and a Half-Life machinima to meter firmware, live
 
 I started making games at school. The first one, in GameMaker 6, was about a milk truck: a classmate drew it, and I wrote the logic to drive it through a maze and collect bottles. The prize at the end was a teddy bear, because that was one of the default sprites.
 
-Then I found Blitz3D. I couldn't really program yet, so I copied code and hoped it would run. The game was called "The Lord of the Car", because my English was bad and it sounded cool. The models are lost, but the code survived:
+Then I found Blitz3D. I couldn't really program yet, so I copied code and hoped it would run. The game was called "The Lord of the Car", because my English was bad and it sounded cool. Two screenshots and the code survived:
 
 ```
 Graphics3D 1024,860,32,2
@@ -19,6 +19,9 @@ Obj=LoadMesh("models\derevo.b3d")
 PositionEntity Obj,Rnd(-10000,10000),0,Rnd(-10000,10000)
 Next
 ```
+
+![The Lord of the Car in Blitz3D: a terrain, trees and cubes to collect, with the code on the left](photos/lord-of-the-car.jpg)
+![An even earlier Blitz3D test: a cube and a sphere on a grass plane](photos/blitz3d-first-test.jpg)
 
 At the end of 9th grade my final exam was a game: a Flash remake of Battle City that I made in ActionScript 2 with my classmate Pasha, who drew the sprites. It had six levels stored in XML, a built-in level editor, music, sound effects and two kinds of enemies. Their "AI" was if/else: hit a wall, turn around. It was my first crunch, and I got a 4 out of 5.
 
