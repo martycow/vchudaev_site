@@ -32,7 +32,10 @@ I loved Garry's Mod and Half-Life. At 14 I learned Faceposer to animate faces an
 ![Mingout test scene: a character title card](photos/2010-mingout-title.jpg)
 ![Lip-sync I animated in Faceposer](photos/2010-mingout-lipsync.jpg)
 
-I'm also a lifelong Nintendo fan. In Moscow I went to fan meetups run by Nintendo's Russian office, and that community is what pushed me toward making games for a living.
+I'm also a lifelong Nintendo fan. In Moscow I went to fan meetups run by Nintendo's Russian office, and that community is what pushed me toward making games for a living. We called them StreetPass meetups.
+
+![At a StreetPass meetup of Nintendo fans. I'm on the left, with dark hair](photos/streetpass-meetup.jpg)
+![With Alexey Pajitnov, the creator of Tetris, at the Game Over store in Moscow, 2014](photos/2014-pajitnov.jpg)
 
 ## University and first code
 
@@ -61,6 +64,8 @@ The prototype won a Skolkovo innovation grant and became the base of the SuperSC
 ## 2020: moving into games
 
 During the 2020 lockdown I worked on SuperSCADA from my room, prepared for interviews in three directions at once (C#/.NET, Angular and Unity) and played a lot of Animal Crossing. Within weeks I had an offer from ChillBase, and Combat Quest became my first live mobile game. I loved that team, and we still keep in touch.
+
+![ChillGaming holiday party, December 2021](photos/2021-chillgaming-party.jpg)
 
 ![Animal Crossing got me through the lockdown, April 2020](photos/2020-animal-crossing.jpg)
 
