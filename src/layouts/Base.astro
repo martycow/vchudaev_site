@@ -9,8 +9,11 @@ interface Props {
   P: any;
   page: any;
   current?: string;
+  lang?: string;
+  /** Other languages of this page: [hreflang, absolute or root-relative URL]. */
+  alternates?: string[][];
 }
-const { title, description, canonical, ogImage, P, page, current = '' } = Astro.props;
+const { title, description, canonical, ogImage, P, page, current = '', lang = 'en', alternates = [] } = Astro.props;
 const t = page.theme;
 const vars = [
   ['bg', t.background], ['bg-dark', t.background_dark], ['surface', t.surface], ['surface-dark', t.surface_dark],
@@ -30,7 +33,7 @@ const person = JSON.stringify({
 const year = new Date().getFullYear();
 ---
 <!DOCTYPE html>
-<html lang="en" style={vars}>
+<html lang={lang} style={vars}>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
@@ -46,6 +49,7 @@ const year = new Date().getFullYear();
 <meta name="theme-color" content={t.background_dark} media="(prefers-color-scheme: dark)">
 {ogImage && <meta property="og:image" content={new URL(ogImage, base).href}>}
 <link rel="canonical" href={canonical}>
+{alternates.map((a: string[]) => <link rel="alternate" hreflang={a[0]} href={a[1]}>)}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="sitemap" href="/sitemap.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -291,6 +295,8 @@ footer .pi{margin-left:auto}
 .pagehead .kick:hover{color:var(--ink)}
 .pagehead h1{font-size:clamp(44px,5.6vw,72px)}
 .pagehead p{margin:16px 0 0;max-width:34em;font-size:20px;line-height:1.5;color:var(--mute)}
+.pagehead p.lang{font:14px/1.4 var(--mf);margin-top:20px}
+.pagehead p.lang a{color:var(--ink)}
 .prose{max-width:720px;padding-top:24px;padding-bottom:48px;font-size:18px;line-height:1.65}
 .prose h2{font-size:clamp(26px,3vw,34px);margin:48px 0 16px}
 .prose h3{font-size:22px;margin:32px 0 8px}

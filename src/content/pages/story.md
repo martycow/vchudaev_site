@@ -34,8 +34,8 @@ I loved Garry's Mod and Half-Life. At 14 I learned Faceposer to animate faces an
 
 I'm also a lifelong Nintendo fan. In Moscow I went to fan meetups run by Nintendo's Russian office, and that community is what pushed me toward making games for a living. We called them StreetPass meetups.
 
-![At a StreetPass meetup of Nintendo fans. I'm on the left, with dark hair](photos/streetpass-meetup.jpg)
-![With Alexey Pajitnov, the creator of Tetris, at the Game Over store in Moscow, 2014](photos/2014-pajitnov.jpg)
+![At a StreetPass meetup of Nintendo fans. I'm on the left](photos/streetpass-meetup.jpg)
+![With Alexey Pajitnov, the creator of Tetris, at the official launch of Mario Kart 8 on Wii U in Moscow, 2014](photos/2014-pajitnov.jpg)
 
 ## University and first code
 
@@ -53,7 +53,7 @@ After that I worked on a WPF IDE for the plant's controllers and on an Angular w
 
 ## How Unity started
 
-I first opened Unity in 2015 for a hobby platformer. In 2018 the plant wanted one application for PC, browser and phone, with real-time 2D and 3D schematics connected to its devices. I was the only person there who had used Unity, so I proposed it and built the first prototype alone.
+I first opened Unity in 2015 for a hobby platformer. Around 2018 I also tried Unreal Engine 4 and [made a camera like the one in INSIDE](https://www.youtube.com/watch?v=-ln56fMiRpo) for a game I wanted to call "Through The Pink-Tinted Glasses". That game never got past a set of references. In 2018 the plant wanted one application for PC, browser and phone, with real-time 2D and 3D schematics connected to its devices. I was the only person there who had used Unity, so I proposed it and built the first prototype alone.
 
 The prototype won a Skolkovo innovation grant and became the base of the SuperSCADA product. For it I built graph editors for the IEC 61131-3 controller languages, dockable panels and the UI controls that Unity did not have.
 
@@ -87,8 +87,13 @@ In the middle of 2024 I left Cubic Games, about a month before the Block City Wa
 
 Since early 2026 I've been making my own game, Cedar Station. Everything in Portland is new to me, from the opossums I had never heard of in Russia to the red-lit radio towers on the hills, and I want the game to feel that way. It will be cinematic, with scenes that play like a film.
 
+![The main menu: a night forest and a radio tower with a red light](photos/2026-cedar-station-menu.jpg)
+
 The hero is Russell, an opossum who is scared of everything. Drawing is not my strength, but I modeled Russell myself, from scratch, in Blender: low-poly and stylized, rigged with Auto-Rig Pro including a facial rig, and already walking around in Unity. I share progress in my devlog, Dev Dairy Diary.
 
+![An earlier, more cartoonish take on Russell](photos/russell-early-take.jpg)
+![Blocking out the body](photos/2026-russell-blockout.jpg)
+![Working on the head topology](photos/2026-russell-topology.jpg)
 ![Russell in Blender](photos/2026-russell-blender.jpg)
 ![Russell in Unity](photos/2026-russell-unity.jpg)
 

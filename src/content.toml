@@ -174,14 +174,38 @@ text = """An industrial SCADA suite needs dockable panels, lists, hierarchies an
 I proposed Unity for the product, built the first prototype alone, and wrote graph and code editors for the IEC 61131-3 controller languages. The prototype won a Skolkovo innovation grant."""
 tags = ["Unity UI", "Graph editors", "IEC 61131-3"]
 
+[[notes]]
+title = "Offers that tripled monthly revenue"
+where = "Combat Quest, monetization"
+text = """The old offers system gave players no reason to buy, and its code was a declarative builder that nobody could maintain.
+
+I rewrote it: special offers, a battle pass, a shop page and time-limited offers, personalized by level, dungeon, currency balance and purchase history. Everything is driven by configs pushed to Git, so the team could retune offers with no code change. We shipped it in steps and checked the metrics after each one. Monthly revenue tripled in about two weeks."""
+tags = ["LiveOps", "Monetization", "Config-driven"]
+
+[[notes]]
+title = "In-game mail from the database to the UI"
+where = "Pantheon, MMO systems"
+text = """Mail in an MMORPG carries items and coins between players, so nothing can be lost or duplicated on the way.
+
+I owned it end to end: MS SQL Server tables and stored-procedure contracts, network serialization between server and client, and the UI. It shipped to the public test realms."""
+tags = ["SQL Server", "Networking", "Full stack in a game"]
+
+[[notes]]
+title = "A shop menu that never hitches"
+where = "Block City Wars 2, UI"
+text = """The Arsenal and the Garage let players buy, preview, compare and upgrade weapons, vehicles and attachments, on many devices and in many languages.
+
+In NGUI I made every window and its icons load in the right frame, with no hitch when the layout rebuilt, and pixel-perfect to the mockups. Stats like fire rate and weight recalculate through the project's item architecture, and every feature syncs over Photon."""
+tags = ["NGUI", "Performance", "Photon"]
+
 # Projects: the 1st is the featured one, the rest are rows (a row with `image` shows a small screenshot).
 [[projects]]
 title = "Cedar Station"
 status = "In development"       # Released | In development | Prototype | Experiment | Concept
 text = "My own cinematic indie game, set in the Pacific Northwest that is still new to me. You play Russell, an opossum who is scared of everything. I modeled and rigged Russell myself in Blender, and I share progress in my devlog, Dev Dairy Diary."
 stack = "Unity 6, URP, Cinemachine, Blender, Auto-Rig Pro"
-image = "photos/2026-russell-blender.jpg"        # set to a Showcase path once a screenshot exists
-alt = "Russell the opossum, low-poly 3D model in Blender"
+image = "photos/2026-cedar-station-menu.jpg"        # set to a Showcase path once a screenshot exists
+alt = "Cedar Station main menu: a night forest and a radio tower with a red light"
 link_label = "Read the story"
 link_url = "https://vchudaev.dev/story/#cedar-station-and-russell"
 
@@ -217,18 +241,6 @@ stack = "Rust, Rune UI, SQLite, MCP"
 image = "photos/2026-cedar-hub-editor.png"
 alt = "Cedar Hub: Markdown editor with AI actions and a project file tree"
 
-[[projects]]
-title = "ConceptTool"
-text = "macOS suite for indie game development."
-stack = "Swift, SwiftUI"
-[[projects]]
-title = "Timelapser"
-text = "Timelapse capture for a Sony camera."
-stack = "Rust"
-[[projects]]
-title = "barkeep"
-text = "Command-line tool for the Busy Bar device."
-stack = "Rust"
 
 # ---- Look and layout. Every key below is optional: the values shown are the defaults.
 
