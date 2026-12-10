@@ -54,14 +54,19 @@ export function pages(cfg: any) {
     .filter((p: any) => fs.existsSync(path.resolve(p.file)));
 }
 
+/** A translation of a page sits next to it in a folder named after the language: pages/ru/story.md. */
+export const translatedFile = (file: string, lang: string) => path.join(path.dirname(file), lang, path.basename(file));
+export const hasTranslation = (file: string, lang: string) => fs.existsSync(path.resolve(translatedFile(file, lang)));
+
 /** One content page: HTML from its Markdown file. Images are paths in the resume repo. */
-export async function buildPage(slug: string) {
+export async function buildPage(slug: string, lang = 'en') {
   const cfg = readConfig();
   const p = pages(cfg).find((x: any) => x.slug === slug);
   if (!p) throw new Error(`no page ${slug} in content.toml`);
-  const { meta, body } = frontmatter(fs.readFileSync(path.resolve(p.file), 'utf8'));
+  const file = lang === 'en' ? p.file : translatedFile(p.file, lang);
+  const { meta, body } = frontmatter(fs.readFileSync(path.resolve(file), 'utf8'));
   const html = await blockMd(body, async (rel, alt) => {
-    if (/^\w+:/.test(rel)) { console.warn(`warning: ${p.file}: only images from the resume repo can be shown, skipped ${rel}`); return null; }
+    if (/^\w+:/.test(rel)) { console.warn(`warning: ${p.file}: only local images (resume repo or photos/) can be shown, skipped ${rel}`); return null; }
     const clean = decodeURIComponent(rel);
     return { thumb: await img(clean, 900), full: await img(clean, FULL), alt };
   });

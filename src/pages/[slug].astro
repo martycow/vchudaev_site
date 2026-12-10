@@ -1,22 +1,27 @@
 ---
 // Content pages (My Story, Uses, Archive, ...). The list is `[[pages]]` in src/content.toml;
-// the text of each page is a Markdown file in src/content/pages/.
+// the text of each page is a Markdown file in src/content/pages/. A Russian translation, if any,
+// is src/content/pages/ru/<slug>.md and is served at /ru/<slug>/.
 import Base from '../layouts/Base.astro';
-import { buildData, buildPage, pages, readConfig } from '../lib/data';
+import { buildData, buildPage, hasTranslation, pages, readConfig } from '../lib/data';
 
 export function getStaticPaths() {
-  return pages(readConfig()).map((p: any) => ({ params: { slug: p.slug } }));
+  return pages(readConfig()).map((p: any) => ({ params: { slug: p.slug }, props: { ru: hasTranslation(p.file, 'ru') } }));
 }
 const { slug } = Astro.params;
+const { ru } = Astro.props;
 const { P, page } = await buildData();
 const doc = await buildPage(slug!);
 const href = `/${slug}/`;
+const abs = (h: string) => (page.canonical ? new URL(h, page.canonical).href : h);
+const alternates = ru ? [['en', abs(href)], ['ru', abs(`/ru${href}`)]] : [];
 ---
-<Base title={`${doc.title} | ${page.name}`} description={doc.description || page.description} canonical={page.canonical ? new URL(href, page.canonical).href : ''} P={P} page={page} current={href}>
+<Base title={`${doc.title} | ${page.name}`} description={doc.description || page.description} canonical={page.canonical ? abs(href) : ''} P={P} page={page} current={href} alternates={alternates}>
   <header class="wrap pagehead" slot="band">
     <a class="kick" href="/">← {page.name}</a>
     <h1>{doc.title}</h1>
     {doc.description && <p>{doc.description}</p>}
+    {ru && <p class="lang"><a href={`/ru${href}`} hreflang="ru" lang="ru">Читать на русском</a></p>}
   </header>
   <div class="wrap"><div class="prose" set:html={doc.html} /></div>
 </Base>

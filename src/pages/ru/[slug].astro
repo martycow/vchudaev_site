@@ -1,0 +1,24 @@
+---
+// Russian translations of the content pages: src/content/pages/ru/<slug>.md, served at /ru/<slug>/.
+import Base from '../../layouts/Base.astro';
+import { buildData, buildPage, hasTranslation, pages, readConfig } from '../../lib/data';
+
+export function getStaticPaths() {
+  return pages(readConfig()).filter((p: any) => hasTranslation(p.file, 'ru')).map((p: any) => ({ params: { slug: p.slug } }));
+}
+const { slug } = Astro.params;
+const { P, page } = await buildData();
+const doc = await buildPage(slug!, 'ru');
+const href = `/ru/${slug}/`;
+const abs = (h: string) => (page.canonical ? new URL(h, page.canonical).href : h);
+const alternates = [['en', abs(`/${slug}/`)], ['ru', abs(href)]];
+---
+<Base title={`${doc.title} | Вячеслав Чудаев`} description={doc.description || page.description} canonical={page.canonical ? abs(href) : ''} P={P} page={page} current={href} lang="ru" alternates={alternates}>
+  <header class="wrap pagehead" slot="band">
+    <a class="kick" href="/">← {page.name}</a>
+    <h1>{doc.title}</h1>
+    {doc.description && <p>{doc.description}</p>}
+    <p class="lang"><a href={`/${slug}/`} hreflang="en" lang="en">Read in English</a></p>
+  </header>
+  <div class="wrap"><div class="prose" set:html={doc.html} /></div>
+</Base>
