@@ -1,4 +1,5 @@
 // Builds everything the page needs from content.toml + the resume repo (ported from the old build.py).
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'smol-toml';
@@ -73,6 +74,8 @@ export async function buildPage(slug: string, lang = 'en') {
   return { title: meta.title || p.title, description: meta.description || '', html };
 }
 
+const fileHash = (file: string) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 10);
+
 const shortUrl = (url: string) => url.replace(/^(https?:\/\/)?(www\.)?/, '').replace(/\/$/, '');
 
 export async function buildData() {
@@ -99,7 +102,8 @@ export async function buildData() {
   // PDFs are copied to /resume/ by the resumeFiles integration in astro.config.mjs.
   const pdfs = r.resumePdfs()
     .filter(([, rel]) => fs.existsSync(path.join(r.root, rel)))
-    .map(([label, rel]) => [label, `resume/${encodeURIComponent(path.basename(rel))}`] as const);
+    // ?v=<hash of the file>: a new PDF gets a new URL, so Cloudflare and browsers never show a stale one.
+    .map(([label, rel]) => [label, `resume/${encodeURIComponent(path.basename(rel))}?v=${fileHash(path.join(r.root, rel))}`] as const);
 
   const cases: any[] = [];
   for (const c of cfg.games ?? []) {
