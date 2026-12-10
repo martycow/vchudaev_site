@@ -66,3 +66,5 @@ A feature-length machinima that I co-directed with a friend at 15. I wrote a 28-
 - "The Lord of the Car", a Blitz3D driving game on a heightmap terrain with a forest of 300 random trees. The code survives; the models don't.
 - A Flash remake of Battle City with my classmate Pasha, my 9th-grade exam project: six levels in XML, a built-in level editor, music and sound, two enemy types and if/else enemy "AI".
 
+![A Battle City level, ActionScript 2, 2010](photos/2010-battle-city-level.png)
+

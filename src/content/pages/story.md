@@ -22,6 +22,8 @@ Next
 
 At the end of 9th grade my final exam was a game: a Flash remake of Battle City that I made in ActionScript 2 with my classmate Pasha, who drew the sprites. It had six levels stored in XML, a built-in level editor, music, sound effects and two kinds of enemies. Their "AI" was if/else: hit a wall, turn around. It was my first crunch, and I got a 4 out of 5.
 
+![My Battle City remake in Flash, 2010: enemy spawns, brick, water, forest, ice and the base star](photos/2010-battle-city-level.png)
+
 ## Directing a machinima at 15
 
 I loved Garry's Mod and Half-Life. At 14 I learned Faceposer to animate faces and lip-sync, and recorded tutorials about it. At 15 my friend and I co-directed a feature-length Half-Life machinima called "Mingout". We had a 28-scene plan and scripts. I shot everything in the game, edited it in After Effects and finished it in Sony Vegas. We got about 40 minutes of near-final footage with around 20 extras, all fifteen years old, on a server that kept threatening to crash.
