@@ -96,9 +96,15 @@ Since early 2026 I've been making my own game, Cedar Station. Everything in Port
 
 The game is in pre-production: a prototype, a rough GDD and a lot of references and moodboards. On the code side, I wrote my own dependency injection from scratch and laid down a solid base architecture with saves, input and a player controller. I've also started on an adaptive audio system.
 
+![Meeting a young opossum in Portland](photos/opossum-selfie.jpg)
+
 ![The main menu: a night forest and a radio tower with a red light](photos/2026-cedar-station-menu.jpg)
 
-The hero is Russell, an opossum who is scared of everything. Drawing is not my strength, but I modeled Russell myself, from scratch, in Blender: low-poly and stylized, rigged with Auto-Rig Pro including a facial rig, and already walking around in Unity. I share progress in my devlog, Dev Dairy Diary.
+The hero is Russell, an opossum who is scared of everything. Drawing is not my strength, but I modeled Russell myself, from scratch, in Blender: low-poly and stylized, rigged with Auto-Rig Pro including a facial rig, and already walking around in Unity. I share progress in my devlog, Dev Dairy Diary, and shoot the footage for it myself.
+
+![Filming for my devlog](photos/devlog-tripod.jpg)
+![A frame from my footage](photos/devlog-trail.jpg)
+![Another frame from the same shoot](photos/devlog-bridge.jpg)
 
 ![An earlier, more cartoonish take on Russell](photos/russell-early-take.jpg)
 ![Blocking out the body](photos/2026-russell-blockout.jpg)

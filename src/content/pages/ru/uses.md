@@ -15,6 +15,8 @@ description: Инструменты, компьютеры и железо, с к
 - **Mac mini M6** (32 ГБ), основная рабочая машина.
 - Ноутбук **Asus ROG Strix G16** (32 ГБ, RTX 4060) для Unreal и Windows.
 - Свободно работаю в **Windows**, **macOS** и **Linux**.
+
+![Моё рабочее место в Портленде](photos/desk-portland.jpg)
 - **Raspberry Pi 4** с набором электроники, **Busy Bar** на столе и подсветка **Govee**.
 
 ## Камера, звук и музыка
