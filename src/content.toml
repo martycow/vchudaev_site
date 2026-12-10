@@ -61,7 +61,7 @@ id = "bcw"
 about = "A 3D open-world multiplayer shooter with 50M+ downloads."
 role = "Unity Gameplay Engineer"
 platform = "iOS, Android"
-summary = "I built behavior-tree NPC AI on ECS that runs 100–200 open-world characters at once, plus customization systems and the designer tools behind them."
+summary = "With one colleague I built the single-player NPC system from scratch on ECS, 150–200 characters at once with gangs, a wanted level and bosses, and I owned the weapon and vehicle customization."
 title = "Block City Wars 2"
 short = "BCW2"
 kind = "Mobile open-world shooter"
@@ -150,12 +150,13 @@ I mapped the client-server interaction timeline step by step to find where the t
 tags = ["Client-server", "State machines", "Network physics"]
 
 [[notes]]
-title = "100–200 NPCs at once in a mobile open world"
+title = "150–200 NPCs at once in a mobile open world"
 where = "Block City Wars 2, AI"
-text = """Peaceful and hostile characters run behavior trees on top of ECS (Morpeh), so the open world can hold 100–200 NPCs at once.
+text = """
+A colleague and I built the single-player NPC system from scratch on ECS (Morpeh), with some Jobs and Burst. It usually runs 150–200 peaceful and hostile characters at once, and up to 300 when designers want.
 
-Every feature I delivered also had to stay in sync in multiplayer over Photon. Designers set up districts, spawners and routes with editor tools I built for them."""
-tags = ["Behavior trees", "ECS (Morpeh)", "Photon"]
+The world is split into chunks. A shot, a sighting or a hit becomes an event component in the ECS world, and the AI, spawning, pursuit and a GTA-style wanted level react to it. Designers set up districts, spawners and routes with editor tools I built for them."""
+tags = ["ECS (Morpeh)", "Jobs and Burst", "NPC AI"]
 
 [[notes]]
 title = "Cutting memory from 4 GB to 2 GB"
@@ -177,14 +178,17 @@ tags = ["Unity UI", "Graph editors", "IEC 61131-3"]
 [[projects]]
 title = "Cedar Station"
 status = "In development"       # Released | In development | Prototype | Experiment | Concept
-text = "My own indie game: a psychological thriller with stealth and puzzles, set in a small Pacific Northwest town. Low-poly 3D with a PS2-era look, atmospheric exploration and experimental game audio. You play Russell, an opossum. Every asset is made by hand."
-stack = "Unity 6, URP, Cinemachine, Blender"
-image = ""        # set to a Showcase path once a screenshot exists
+text = "My own cinematic indie game, set in the Pacific Northwest that is still new to me. You play Russell, an opossum who is scared of everything. I modeled and rigged Russell myself in Blender, and I share progress in my devlog, Dev Dairy Diary."
+stack = "Unity 6, URP, Cinemachine, Blender, Auto-Rig Pro"
+image = "photos/2026-russell-blender.jpg"        # set to a Showcase path once a screenshot exists
+alt = "Russell the opossum, low-poly 3D model in Blender"
+link_label = "Read the story"
+link_url = "https://vchudaev.dev/story/#cedar-station-and-russell"
 
 [[projects]]
 title = "Cedar Clerk"
-status = "In development"
-text = "Publishing platform for indie creators: multi-tenant blogs and one-click publishing to several platforms."
+status = "Released"
+text = "Publishing platform for indie creators: multi-tenant blogs and one-click publishing to four social networks. Built with AI coding agents under my direction; it got paying subscribers."
 stack = "ASP.NET Core, Angular, 1,700+ xUnit tests, Playwright"
 image = "Showcase/2026 - Cedar Clerk/Cedar Clerk .png"
 alt = "Cedar Clerk sign-in screen"
@@ -206,11 +210,12 @@ status = ""
 text = "A local-first developer tool that manages AI agent context as a graph and compiles it deterministically."
 stack = "Rust"
 [[projects]]
-title = "CedarHub"
-enabled = false
-status = ""
-text = "A personal game development workspace built around the needs of one independent game project."
-stack = ""
+title = "Cedar Hub"
+status = "In development"
+text = "My macOS toolkit for Cedar Station: design docs with AI actions, a task board linked to git, moodboards and maps, a media library, AI image, sound and 3D generation, and Unity and Blender control over MCP. I designed it and made every call; Claude Code wrote most of the Rust."
+stack = "Rust, Rune UI, SQLite, MCP"
+image = "photos/2026-cedar-hub-editor.png"
+alt = "Cedar Hub: Markdown editor with AI actions and a project file tree"
 
 [[projects]]
 title = "ConceptTool"
@@ -255,6 +260,8 @@ primary_label = "Explore my work"
 primary_href = "#work"
 resume_label = "View resume"
 show_resume = true
+photo = "portrait-lake.jpg"        # src/assets/photos/; shown next to the intro
+photo_alt = "Slava Chudaev, portrait by a lake"
 
 # Sections of the home page, top to bottom. Change the order here; `enabled = false` hides one.
 # ids: work (games), tools (engineering notes + tools), projects (the workshop), skills (about, career, skills).
@@ -265,6 +272,9 @@ nav = "Work"
 kicker = "Commercial projects"
 title = "Selected work"
 intro = "Different games, different challenges, the same curiosity. Here's a closer look at the projects I've helped build and the engineering behind them."
+photo = "work-event.jpg"           # optional wide photo under the section title (src/assets/photos/)
+photo_alt = "Slava and a colleague looking at a laptop at a Cubic Games event"
+photo_caption = "At a Cubic Games event, December 2023."
 [[sections]]
 id = "tools"
 nav = ""
@@ -291,11 +301,13 @@ show_career = false           # the career list and the full skills table live i
 show_skills = false
 
 [about]
+photo = "about-bar.jpg"            # src/assets/photos/; shown under the About text
+photo_alt = "Slava Chudaev, smiling, in a dark patterned shirt"
 text = """My career started far from the games industry. I worked with industrial equipment, hardware, communication protocols and software that had to work reliably in the real world.
 
 That experience shaped how I approach game development today. I enjoy understanding how systems work, solving difficult technical problems, and turning complex requirements into something that feels intuitive to players.
 
-Outside of work I'm developing my own indie game, experimenting with synthesizers and adaptive game audio, and building tools that make game development a little more enjoyable. I'm most interested in the place where engineering, creativity and play meet."""
+I've been making games since school, from a GameMaker maze and a Flash Battle City remake to a Half-Life machinima I co-directed, shot and edited at 15. Outside of work I'm developing my own cinematic indie game, modeling its characters in Blender, experimenting with synthesizers, and building tools that make game development a little more enjoyable. I'm most interested in the place where engineering, creativity and play meet."""
 
 # "What I enjoy building": interests, not a skills list.
 [[interests]]
@@ -311,6 +323,9 @@ text = "Editors, inspectors and small utilities that take the waiting out of som
 title = "Multiplayer and performance"
 text = "Keeping client and server in agreement, and keeping a game inside the memory and frame time it really has."
 [[interests]]
+title = "Cinematic moments"
+text = "Cutscenes, cameras and scenes that play like a film. I've loved directing and editing since a teenage machinima project."
+[[interests]]
 title = "Interactive audio"
 text = "Music and sound that respond to what the game is doing. For me this is an experiment, not a job title."
 [[interests]]
@@ -320,10 +335,10 @@ text = "I started with meters, controllers and serial protocols, and I still lik
 # Technologies, grouped by what they are for. Keep it short; the full list is in the resume.
 [[stack]]
 label = "Languages"
-items = "C#, TypeScript, SQL, C++ (Unreal, personal projects), Rust and Swift (personal tools), HLSL (basic)"
+items = "C#, TypeScript, SQL, C++ (university; now learning it with Unreal Engine 5), Rust and Swift (personal tools), HLSL (basic)"
 [[stack]]
 label = "Game development"
-items = "Unity, ECS (Morpeh), Zenject, UniTask, Addressables, Photon, UGUI and NGUI, Unity editor extensions"
+items = "Unity, ECS (Morpeh), Jobs, Burst, Zenject, UniTask, Addressables, Photon, UGUI and NGUI, Unity editor extensions, Blender"
 [[stack]]
 label = "Application development"
 items = "ASP.NET Core, Entity Framework Core, Angular, WPF, Electron"
@@ -345,7 +360,7 @@ slug = "story"
 title = "My Story"
 nav = "Story"
 file = "src/content/pages/story.md"
-in_nav = false
+in_nav = true
 in_footer = true
 [[pages]]
 slug = "archive"
