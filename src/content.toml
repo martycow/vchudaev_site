@@ -241,18 +241,6 @@ stack = "Rust, Rune UI, SQLite, MCP"
 image = "photos/2026-cedar-hub-editor.png"
 alt = "Cedar Hub: Markdown editor with AI actions and a project file tree"
 
-[[projects]]
-title = "ConceptTool"
-text = "macOS suite for indie game development."
-stack = "Swift, SwiftUI"
-[[projects]]
-title = "Timelapser"
-text = "Timelapse capture for a Sony camera."
-stack = "Rust"
-[[projects]]
-title = "barkeep"
-text = "Command-line tool for the Busy Bar device."
-stack = "Rust"
 
 # ---- Look and layout. Every key below is optional: the values shown are the defaults.
 

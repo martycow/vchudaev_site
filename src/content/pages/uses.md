@@ -18,7 +18,7 @@ description: The tools, computers and gear I work with.
 
 ## Camera, sound and music
 
-- **Sony ZV-E10** for devlog video and photos, with my own timelapse app.
+- **Sony ZV-E10** for devlog video and photos.
 - **Zoom H4essential** recorder and **Logic Pro**.
 - Synths: **Arturia MiniFreak**, **Teenage Engineering EP-1320 Medieval**, **Hydrasynth Explorer**, a **Bestie** mixer, plus a tongue drum and an ocarina. I'm a hobbyist, and I like chiptune and the demoscene.
 
