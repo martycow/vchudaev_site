@@ -15,8 +15,9 @@ export async function img(rel: string, width = 1400, fmt: 'webp' | 'jpg' = 'webp
   const key = `${rel}@${width}.${fmt}`;
   const hit = done.get(key);
   if (hit) return hit;
-  const src = path.join(RESUME_DIR, rel);
-  if (!fs.existsSync(src)) throw new Error(`image not found in resume repo: ${rel}`);
+  // "photos/<file>" is a personal photo kept in this repo (src/assets/photos/); anything else lives in the resume repo.
+  const src = rel.startsWith('photos/') ? path.resolve('src/assets', rel) : path.join(RESUME_DIR, rel);
+  if (!fs.existsSync(src)) throw new Error(`image not found: ${rel}`);
   const data = fs.readFileSync(src);
   const digest = crypto.createHash('sha1').update(data).update(String(width)).digest('hex').slice(0, 16);
   const folder = path.basename(path.dirname(rel)).replace(/^\d{4}\s*-\s*/, '');

@@ -1,6 +1,6 @@
 ---
 title: Archive
-description: Older work from before the games: firmware, desktop tools, web platforms and hobby projects.
+description: Older work from before the games: firmware, desktop tools, web platforms, school games and a machinima film.
 ---
 
 ## NewPromotion: dashboards for an SEO service
@@ -47,3 +47,24 @@ Low-level drivers that read and write heat, water and electricity meters over RS
 
 - 2015: my first Unity project, a 2D platformer about a kangaroo named Matthew. A friend drew the sprite. It had basic controls only.
 - 2018: "Through the pink-tinted glasses", an action platformer in old Moscow with a side-on cinematic camera, made in Unreal Engine 4 as a hobby. I stopped it early.
+
+## "Mingout": a Half-Life machinima
+
+**2009–2010, Garry's Mod, Faceposer, After Effects, Sony Vegas**
+
+A feature-length machinima that I co-directed with a friend at 15. I wrote a 28-scene plan with him, shot all in-game footage, animated faces and lip-sync in Faceposer, and edited in After Effects and Sony Vegas. We finished about 40 minutes of near-final footage with around 20 extras.
+
+![A character title card](photos/2010-mingout-title.jpg)
+![A lip-synced close-up](photos/2010-mingout-lipsync.jpg)
+![Playing with depth of field](photos/2010-mingout-focus.jpg)
+
+## School games
+
+**About 2005–2011, GameMaker 6, Blitz3D, ActionScript 2**
+
+- A GameMaker 6 game about a milk truck in a maze, with a teddy bear as the prize.
+- "The Lord of the Car", a Blitz3D driving game on a heightmap terrain with a forest of 300 random trees. The code survives; the models don't.
+- A Flash remake of Battle City with my classmate Pasha, my 9th-grade exam project: six levels in XML, a built-in level editor, music and sound, two enemy types and if/else enemy "AI".
+
+![A Battle City level, ActionScript 2, 2010](photos/2010-battle-city-level.png)
+

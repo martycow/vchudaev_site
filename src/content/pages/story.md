@@ -1,20 +1,53 @@
 ---
 title: My Story
-description: From meter firmware and web dashboards to gameplay code on live games.
+description: From school games and a Half-Life machinima to meter firmware, live mobile games, a PC MMORPG and my own indie game.
 ---
+
+## Games since school
+
+I started making games at school. The first one, in GameMaker 6, was about a milk truck: a classmate drew it, and I wrote the logic to drive it through a maze and collect bottles. The prize at the end was a teddy bear, because that was one of the default sprites.
+
+Then I found Blitz3D. I couldn't really program yet, so I copied code and hoped it would run. The game was called "The Lord of the Car", because my English was bad and it sounded cool. The models are lost, but the code survived:
+
+```
+Graphics3D 1024,860,32,2
+AppTitle "The lord of the car"
+
+;derevia (trees)
+For i=1 To 150
+Obj=LoadMesh("models\derevo.b3d")
+PositionEntity Obj,Rnd(-10000,10000),0,Rnd(-10000,10000)
+Next
+```
+
+At the end of 9th grade my final exam was a game: a Flash remake of Battle City that I made in ActionScript 2 with my classmate Pasha, who drew the sprites. It had six levels stored in XML, a built-in level editor, music, sound effects and two kinds of enemies. Their "AI" was if/else: hit a wall, turn around. It was my first crunch, and I got a 4 out of 5.
+
+![My Battle City remake in Flash, 2010: enemy spawns, brick, water, forest, ice and the base star](photos/2010-battle-city-level.png)
+
+## Directing a machinima at 15
+
+I loved Garry's Mod and Half-Life. At 14 I learned Faceposer to animate faces and lip-sync, and recorded tutorials about it. At 15 my friend and I co-directed a feature-length Half-Life machinima called "Mingout". We had a 28-scene plan and scripts. I shot everything in the game, edited it in After Effects and finished it in Sony Vegas. We got about 40 minutes of near-final footage with around 20 extras, all fifteen years old, on a server that kept threatening to crash.
+
+![With my first camcorder, 2008](photos/2008-camcorder.jpg)
+![Mingout test scene: a character title card](photos/2010-mingout-title.jpg)
+![Lip-sync I animated in Faceposer](photos/2010-mingout-lipsync.jpg)
+
+I'm also a lifelong Nintendo fan. In Moscow I went to fan meetups run by Nintendo's Russian office, and that community is what pushed me toward making games for a living. We called them StreetPass meetups.
+
+![At a StreetPass meetup of Nintendo fans. I'm on the left, with dark hair](photos/streetpass-meetup.jpg)
+![With Alexey Pajitnov, the creator of Tetris, at the Game Over store in Moscow, 2014](photos/2014-pajitnov.jpg)
 
 ## University and first code
 
-I studied Information Technology at RTU MIREA from 2012 to 2016: math, physics, C++ and Java, electronics, circuit design and neural networks.
-
-My first real C# program was a simple WPF audio player. For a Java course I wrote an app that recorded a voice command, sent it to the Google Speech API and ran a preset command. My diploma was a C++/Qt application that analyzed telemetry from spacecraft onboard systems. It read real CubeSat data in a low-level binary format and showed it as tables and graphs.
+I studied Computer Science and Engineering at RTU MIREA from 2012 to 2016: C++, Java, math, electronics and automata theory. For a Java course I built a voice-control app on the Google Speech API. My thesis was a C++/Qt application that parsed binary telemetry from a real CubeSat and showed it as tables and graphs.
 
 ## Firmware and industrial software
 
-My first job was at MZTA, a plant that makes industrial controllers. From 2015 to 2017 I wrote low-level C# drivers that read heat, water and electricity meters over RS-232, RS-485 and Modbus. I also went on site with my manager to install and update the devices.
+In my third year I joined MZTA, a Moscow plant that makes SCADA equipment for anything from office buildings to power plants. From 2015 to 2017 I wrote drivers that read heat, water and electricity meters over RS-232, RS-485 and Modbus, and went on site with my manager to install and update the devices.
 
+![The meter test bench I debugged drivers on, 2016](photos/2016-meter-bench.jpg)
+![Controllers and an electricity meter, 2017](photos/2017-controller.jpg)
 ![Debugging the data-acquisition unit](Showcase/2015 - USPD/Debugging USPD.jpg)
-![Writing a driver for a heat meter](Showcase/2015 - USPD/Writing Driver for heatmeter SA94.jpg)
 
 After that I worked on a WPF IDE for the plant's controllers and on an Angular web platform for property managers. The older projects are on the [Archive](/archive/) page.
 
@@ -22,17 +55,47 @@ After that I worked on a WPF IDE for the plant's controllers and on an Angular w
 
 I first opened Unity in 2015 for a hobby platformer. In 2018 the plant wanted one application for PC, browser and phone, with real-time 2D and 3D schematics connected to its devices. I was the only person there who had used Unity, so I proposed it and built the first prototype alone.
 
-The prototype won a Skolkovo innovation grant and became the base of the SuperSCADA product. For it I built graph editors for the IEC 61131-3 controller languages, dockable panels and the UI controls that Unity did not have. That project turned a firmware and web developer into a Unity engineer.
+The prototype won a Skolkovo innovation grant and became the base of the SuperSCADA product. For it I built graph editors for the IEC 61131-3 controller languages, dockable panels and the UI controls that Unity did not have.
 
 ![The function block diagram editor](Showcase/2019 - SuperScada/FBD Editor 1.PNG)
 ![The ladder diagram editor](Showcase/2019 - SuperScada/LD Editor.PNG)
+![My last month at MZTA, June 2020](photos/2020-mzta-building.jpg)
 
 ## 2020: moving into games
 
-During COVID in 2020 I looked for work in three directions: C#/.NET, TypeScript/Angular and Unity. Within weeks I had an offer from ChillBase, a small indie studio. Combat Quest became my first live mobile game.
+During the 2020 lockdown I worked on SuperSCADA from my room, prepared for interviews in three directions at once (C#/.NET, Angular and Unity) and played a lot of Animal Crossing. Within weeks I had an offer from ChillBase, and Combat Quest became my first live mobile game. I loved that team, and we still keep in touch.
 
-Since then I have worked on five professional game projects: Combat Quest, Dragon Game, Beauty Tycoon, Block City Wars 2 and Pantheon: Rise of the Fallen, on iOS, Android, PC and WebGL.
+![ChillGaming holiday party, December 2021](photos/2021-chillgaming-party.jpg)
+
+![Animal Crossing got me through the lockdown, April 2020](photos/2020-animal-crossing.jpg)
+
+## Georgia and Block City Wars 2
+
+In the fall of 2022 I moved to Georgia and kept working remotely. First I led a small prototype team at Ciprosoft, then joined Cubic Games on Block City Wars 2, an open-world mobile game with 50M+ downloads.
+
+There, a colleague and I spent half a year building the single-player NPC system from scratch on ECS: 150 to 200 characters at once, district gangs, a wanted level shown in stars, bosses, pursuit, waypoints and GPS. I also owned the Arsenal and the Garage, the weapon and vehicle shop with upgrades and attachments.
+
+![Summer in Georgia, 2023](photos/2023-georgia-sea.jpg)
+![Crowds of NPCs on ECS](Showcase/2023 - Block City Wars 2/Peaceful NPCs crowd.PNG)
+![Cubic Games holiday party, December 2023](photos/2023-cubic-games-party.jpg)
 
 ## Moving to the U.S.
 
-In the middle of 2024 I left Cubic Games, about a month before the Block City Wars 2 release, to relocate to the United States. After the move I returned to game development with Visionary Realms on Pantheon in September 2025. I now live in Portland, Oregon.
+In the middle of 2024 I left Cubic Games, about a month before the Block City Wars 2 release, to relocate to the United States. Learning how hiring works here took time: the interviews, the scale of companies and the way business is done were all new to me. In September 2025 I returned to game development with Visionary Realms on Pantheon: Rise of the Fallen, working alongside original EverQuest developers on mail, the player market, abilities and climbing. I now live in Portland, Oregon.
+
+## Cedar Station and Russell
+
+Since early 2026 I've been making my own game, Cedar Station. Everything in Portland is new to me, from the opossums I had never heard of in Russia to the red-lit radio towers on the hills, and I want the game to feel that way. It will be cinematic, with scenes that play like a film.
+
+The hero is Russell, an opossum who is scared of everything. Drawing is not my strength, but I modeled Russell myself, from scratch, in Blender: low-poly and stylized, rigged with Auto-Rig Pro including a facial rig, and already walking around in Unity. I share progress in my devlog, Dev Dairy Diary.
+
+![Russell in Blender](photos/2026-russell-blender.jpg)
+![Russell in Unity](photos/2026-russell-unity.jpg)
+
+## Cedar Hub
+
+To work on the game, I built Cedar Hub, a macOS app that keeps every tool I need in one window: a Markdown editor for the design docs, a task board linked to git, moodboards and maps, a media library, AI generation of images, sound and 3D, and control of Unity and Blender over MCP. I designed it and made every decision; Claude Code wrote most of the Rust.
+
+![Writing design docs with AI actions](photos/2026-cedar-hub-editor.png)
+![Generating and rating assets](photos/2026-cedar-hub-generate.png)
+![Boards that link ideas](photos/2026-cedar-hub-boards.png)
