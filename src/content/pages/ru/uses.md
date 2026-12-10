@@ -12,8 +12,9 @@ description: Инструменты, компьютеры и железо, с к
 
 ## Компьютеры
 
-- **Mac mini M6** (32 ГБ), основная машина.
-- **Asus ROG Strix G16** (32 ГБ, RTX 4060) для Unreal и Windows.
+- **Mac mini M6** (32 ГБ), основная рабочая машина.
+- Ноутбук **Asus ROG Strix G16** (32 ГБ, RTX 4060) для Unreal и Windows.
+- Свободно работаю в **Windows**, **macOS** и **Linux**.
 - **Raspberry Pi 4** с набором электроники, **Busy Bar** на столе и подсветка **Govee**.
 
 ## Камера, звук и музыка
@@ -29,4 +30,6 @@ description: Инструменты, компьютеры и железо, с к
 ## Этот сайт
 
 - Собран на **Astro** из Markdown и TOML-файла.
-- Собирает его **GitHub Actions**. Отдаёт **Raspberry Pi** дома через **Cloudflare Tunnel**.
+- Собирает его **GitHub Actions**. Отдаёт **Raspberry Pi 4** у меня дома, в корпусе под старую консоль: nginx через **Cloudflare Tunnel**.
+
+![Сервер, на котором работает этот сайт: Raspberry Pi 4 в корпусе «Game 4 Pi»](photos/raspberry-pi-server.jpg)
