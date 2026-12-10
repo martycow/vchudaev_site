@@ -204,8 +204,8 @@ title = "Cedar Station"
 status = "In development"       # Released | In development | Prototype | Experiment | Concept
 text = "My own cinematic indie game, set in the Pacific Northwest that is still new to me. You play Russell, an opossum who is scared of everything. I modeled and rigged Russell myself in Blender, and I share progress in my devlog, Dev Dairy Diary."
 stack = "Unity 6, URP, Cinemachine, Blender, Auto-Rig Pro"
-image = "photos/2026-russell-blender.jpg"        # set to a Showcase path once a screenshot exists
-alt = "Russell the opossum, low-poly 3D model in Blender"
+image = "photos/2026-cedar-station-menu.jpg"        # set to a Showcase path once a screenshot exists
+alt = "Cedar Station main menu: a night forest and a radio tower with a red light"
 link_label = "Read the story"
 link_url = "https://vchudaev.dev/story/#cedar-station-and-russell"
 

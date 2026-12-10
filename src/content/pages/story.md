@@ -87,8 +87,13 @@ In the middle of 2024 I left Cubic Games, about a month before the Block City Wa
 
 Since early 2026 I've been making my own game, Cedar Station. Everything in Portland is new to me, from the opossums I had never heard of in Russia to the red-lit radio towers on the hills, and I want the game to feel that way. It will be cinematic, with scenes that play like a film.
 
+![The main menu: a night forest and a radio tower with a red light](photos/2026-cedar-station-menu.jpg)
+
 The hero is Russell, an opossum who is scared of everything. Drawing is not my strength, but I modeled Russell myself, from scratch, in Blender: low-poly and stylized, rigged with Auto-Rig Pro including a facial rig, and already walking around in Unity. I share progress in my devlog, Dev Dairy Diary.
 
+![An earlier, more cartoonish take on Russell](photos/russell-early-take.jpg)
+![Blocking out the body](photos/2026-russell-blockout.jpg)
+![Working on the head topology](photos/2026-russell-topology.jpg)
 ![Russell in Blender](photos/2026-russell-blender.jpg)
 ![Russell in Unity](photos/2026-russell-unity.jpg)
 
