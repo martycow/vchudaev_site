@@ -202,7 +202,7 @@ tags = ["NGUI", "Performance", "Photon"]
 [[projects]]
 title = "Cedar Station"
 status = "In development"       # Released | In development | Prototype | Experiment | Concept
-text = "My own cinematic indie game, set in the Pacific Northwest that is still new to me. You play Russell, an opossum who is scared of everything. I modeled and rigged Russell myself in Blender, and I share progress in my devlog, Dev Dairy Diary."
+text = "My own cinematic indie game, set in the Pacific Northwest that is still new to me. You play Russell, an opossum who is scared of everything. In pre-production: I wrote my own dependency injection and the base architecture with saves, input and the player controller, started adaptive audio, and modeled and rigged Russell myself in Blender. I share progress in my devlog, Dev Dairy Diary."
 stack = "Unity 6, URP, Cinemachine, Blender, Auto-Rig Pro"
 image = "photos/2026-cedar-station-menu.jpg"        # set to a Showcase path once a screenshot exists
 alt = "Cedar Station main menu: a night forest and a radio tower with a red light"

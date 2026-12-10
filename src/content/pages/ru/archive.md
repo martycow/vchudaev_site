@@ -48,6 +48,8 @@ description: Старые работы до геймдева: прошивки, 
 - 2015: мой первый проект на Unity, 2D-платформер про кенгуру Мэтью. Спрайт нарисовал друг. Было только базовое управление.
 - 2018: «Through The Pink-Tinted Glasses», экшен-платформер в старой Москве на Unreal Engine 4, для себя. Я сделал боковую кинематографичную камеру в духе INSIDE ([тест камеры на YouTube](https://www.youtube.com/watch?v=-ln56fMiRpo)), но сама игра дальше набора референсов не ушла.
 
+@[Мой тест камеры в духе INSIDE на Unreal Engine 4, около 2018](https://www.youtube.com/watch?v=-ln56fMiRpo)
+
 ## «Мингаут»: машинима по Half-Life
 
 **2009–2010, Garry's Mod, Faceposer, After Effects, Sony Vegas**

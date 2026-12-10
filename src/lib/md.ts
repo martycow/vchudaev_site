@@ -124,6 +124,14 @@ export async function blockMd(md: string, shot: (path: string, alt: string) => P
       continue;
     }
     if (/^(-{3,}|\*{3,})$/.test(t)) { out.push('<hr>'); i++; continue; }
+    // A YouTube video on its own line: @[caption](https://www.youtube.com/watch?v=ID). Embedded from youtube-nocookie.com.
+    const video = t.match(/^@\[([^\]]*)\]\((?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})[^)]*\)$/);
+    if (video) {
+      const cap = video[1];
+      out.push(`<figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/${video[2]}" title="${esc(cap || 'Video')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>${cap ? `<figcaption>${inlineMd(cap)}</figcaption>` : ''}</figure>`);
+      i++;
+      continue;
+    }
     if (image.test(t)) {
       const shots: string[] = [];
       while (i < lines.length && (image.test(lines[i].trim()) || !lines[i].trim())) {

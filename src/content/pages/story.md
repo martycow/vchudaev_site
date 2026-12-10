@@ -29,7 +29,7 @@ At the end of 9th grade my final exam was a game: a Flash remake of Battle City 
 
 ## Directing a machinima at 15
 
-I loved Garry's Mod and Half-Life. At 14 I learned Faceposer to animate faces and lip-sync, and recorded tutorials about it. At 15 my friend and I co-directed a feature-length Half-Life machinima called "Mingout". We had a 28-scene plan and scripts. I shot everything in the game, edited it in After Effects and finished it in Sony Vegas. We got about 40 minutes of near-final footage with around 20 extras, all fifteen years old, on a server that kept threatening to crash.
+I loved Garry's Mod and Half-Life. At 14 I learned Faceposer to animate faces and lip-sync, and recorded tutorials about it. Once a regional TV channel even messaged me to discuss ordering lip-sync animation for an episode of one of their shows, though in the end it fell through. At 15 my friend and I co-directed a feature-length Half-Life machinima called "Mingout". We had a 28-scene plan and scripts. I shot everything in the game, edited it in After Effects and finished it in Sony Vegas. We got about 40 minutes of near-final footage with around 20 extras, all fifteen years old, on a server that kept threatening to crash.
 
 ![With my first camcorder, 2008](photos/2008-camcorder.jpg)
 ![Mingout test scene: a character title card](photos/2010-mingout-title.jpg)
@@ -56,7 +56,11 @@ After that I worked on a WPF IDE for the plant's controllers and on an Angular w
 
 ## How Unity started
 
-I first opened Unity in 2015 for a hobby platformer. Around 2018 I also tried Unreal Engine 4 and [made a camera like the one in INSIDE](https://www.youtube.com/watch?v=-ln56fMiRpo) for a game I wanted to call "Through The Pink-Tinted Glasses". That game never got past a set of references. In 2018 the plant wanted one application for PC, browser and phone, with real-time 2D and 3D schematics connected to its devices. I was the only person there who had used Unity, so I proposed it and built the first prototype alone.
+I first opened Unity in 2015 for a hobby platformer. Around 2018 I also tried Unreal Engine 4 and [made a camera like the one in INSIDE](https://www.youtube.com/watch?v=-ln56fMiRpo) for a game I wanted to call "Through The Pink-Tinted Glasses". That game never got past a set of references.
+
+@[My INSIDE-style camera test in Unreal Engine 4, around 2018](https://www.youtube.com/watch?v=-ln56fMiRpo)
+
+In 2018 the plant wanted one application for PC, browser and phone, with real-time 2D and 3D schematics connected to its devices. I was the only person there who had used Unity, so I proposed it and built the first prototype alone.
 
 The prototype won a Skolkovo innovation grant and became the base of the SuperSCADA product. For it I built graph editors for the IEC 61131-3 controller languages, dockable panels and the UI controls that Unity did not have.
 
@@ -89,6 +93,8 @@ In the middle of 2024 I left Cubic Games, about a month before the Block City Wa
 ## Cedar Station and Russell
 
 Since early 2026 I've been making my own game, Cedar Station. Everything in Portland is new to me, from the opossums I had never heard of in Russia to the red-lit radio towers on the hills, and I want the game to feel that way. It will be cinematic, with scenes that play like a film.
+
+The game is in pre-production: a prototype, a rough GDD and a lot of references and moodboards. On the code side, I wrote my own dependency injection from scratch and laid down a solid base architecture with saves, input and a player controller. I've also started on an adaptive audio system.
 
 ![The main menu: a night forest and a radio tower with a red light](photos/2026-cedar-station-menu.jpg)
 
