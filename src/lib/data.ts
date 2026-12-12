@@ -11,9 +11,53 @@ import { photo } from './photos';
 /** Width of the picture that opens on a click. */
 const FULL = 2400;
 
-export function readConfig(): any {
-  return parse(fs.readFileSync(path.resolve('src/content.toml'), 'utf8'));
+/** Languages the home page exists in. English is `src/content.toml`; another one adds `src/content.<lang>.toml`. */
+export const LANGS = ['en', 'ru'];
+export const langFile = (lang: string) => path.resolve(`src/content.${lang}.toml`);
+export const hasHome = (lang: string) => lang === 'en' || fs.existsSync(langFile(lang));
+
+const isTable = (x: any) => x && typeof x === 'object' && !Array.isArray(x);
+
+/** Lays a translation over the English settings. Tables merge key by key. Lists of tables merge item by item:
+ *  by `id` or `slug` when the items have one, otherwise by position. Any other value replaces the English one. */
+export function overlay(base: any, over: any): any {
+  if (Array.isArray(base) && Array.isArray(over)) {
+    if (!over.every(isTable) || !base.every(isTable)) return over;
+    return base.map((b, i) => {
+      const key = b.id !== undefined ? 'id' : b.slug !== undefined ? 'slug' : null;
+      const o = key ? over.find((x: any) => x[key] === b[key]) : over[i];
+      return o ? overlay(b, o) : b;
+    });
+  }
+  if (isTable(base) && isTable(over)) {
+    const out: any = { ...base };
+    for (const k of Object.keys(over)) out[k] = k in base ? overlay(base[k], over[k]) : over[k];
+    return out;
+  }
+  return over;
 }
+
+export function readConfig(lang = 'en'): any {
+  const cfg = parse(fs.readFileSync(path.resolve('src/content.toml'), 'utf8'));
+  if (lang === 'en' || !fs.existsSync(langFile(lang))) return cfg;
+  return overlay(cfg, parse(fs.readFileSync(langFile(lang), 'utf8')));
+}
+
+// Words of the page frame that are not in content.toml.
+const WORDS: Record<string, Record<string, string>> = {
+  en: {
+    role: 'Role', platform: 'Platform', studio: 'Studio', years: 'Years', more: 'More detail', case_study: 'Read the case study',
+    trade: 'Tools of the trade', email_me: 'Email me', download: 'Download resume', contact: 'Contact', resume: 'Resume',
+    personal: 'Personal pages', snapshot: 'Professional snapshot', open: 'open the pictures', open_one: 'open the picture',
+    served: 'Served from a Raspberry Pi at home', skip: 'Skip to content', home: 'home', other: 'Русский', email: 'Email',
+  },
+  ru: {
+    role: 'Роль', platform: 'Платформа', studio: 'Студия', years: 'Годы', more: 'Подробнее', case_study: 'Читать разбор',
+    trade: 'Чем я работаю', email_me: 'Написать мне', download: 'Скачать резюме', contact: 'Контакты', resume: 'Резюме',
+    personal: 'Личные страницы', snapshot: 'Коротко в цифрах', open: 'открыть картинки', open_one: 'открыть картинку',
+    served: 'Сайт работает на Raspberry Pi у меня дома', skip: 'К содержанию', home: 'главная', other: 'English', email: 'Почта',
+  },
+};
 
 // What the page shows when content.toml says nothing. Every key can be set there.
 // Design tokens ("The Engineer's Workshop"): warm canvas, cedar green, a little lime and coral.
@@ -78,8 +122,12 @@ const fileHash = (file: string) => crypto.createHash('sha256').update(fs.readFil
 
 const shortUrl = (url: string) => url.replace(/^(https?:\/\/)?(www\.)?/, '').replace(/\/$/, '');
 
-export async function buildData() {
-  const cfg: any = readConfig();
+export async function buildData(lang = 'en') {
+  const cfg: any = readConfig(lang);
+  const words = WORDS[lang] ?? WORDS.en;
+  // Links inside a translated home page stay in that language where a translation exists.
+  const root = lang === 'en' ? '/' : `/${lang}/`;
+  const pageHref = (p: any) => (lang !== 'en' && hasTranslation(p.file, lang) ? `/${lang}/${p.slug}/` : `/${p.slug}/`);
   const site = cfg.site ?? {};
   const r = new Resume(RESUME_DIR, site.resume_md ?? 'Gamedev/Gameplay/Resume_Gameplay_Engineer.md');
   const { primary, contact, prefs } = r;
@@ -94,16 +142,24 @@ export async function buildData() {
   const linkedin = stripMd(contact['linkedin'] ?? '');
   const location = stripMd(contact['location'] ?? '');
 
-  const meta: string[] = location ? [location] : [];
+  const hero = cfg.hero ?? {};
+  let meta: string[] = location ? [location] : [];
   if (prefs['preferred location']) meta.push('Prefers ' + stripMd(prefs['preferred location']));
   if (prefs['relocation']) meta.push(stripMd(prefs['relocation']));
   if (stripMd(primary['authorized to work in the u.s.'] ?? '').toLowerCase() === 'yes') meta.push('Authorized to work in the U.S.');
+  // `[hero] facts = [...]` replaces the lines taken from the README (a translation needs its own).
+  if (Array.isArray(hero.facts)) meta = [location, ...hero.facts.map(String)].filter(Boolean);
 
   // PDFs are copied to /resume/ by the resumeFiles integration in astro.config.mjs.
   const pdfs = r.resumePdfs()
     .filter(([, rel]) => fs.existsSync(path.join(r.root, rel)))
     // ?v=<hash of the file>: a new PDF gets a new URL, so Cloudflare and browsers never show a stale one.
-    .map(([label, rel]) => [label, `resume/${encodeURIComponent(path.basename(rel))}?v=${fileHash(path.join(r.root, rel))}`] as const);
+    .map(([label, rel]) => [label, `resume/${encodeURIComponent(path.basename(rel))}?v=${fileHash(path.join(r.root, rel))}`, rel] as const);
+  // `[[resumes]]` picks which of them the Contact block lists, and under which words. Without it: the first one.
+  const resumes: string[][] = (cfg.resumes ?? [])
+    .map((x: any) => { const f = pdfs.find(([, , rel]) => rel === String(x.pdf ?? '')); return f ? [String(x.kind ?? 'Resume PDF'), String(x.label ?? f[0]), f[1]] : null; })
+    .filter(Boolean);
+  if (!resumes.length && pdfs.length) resumes.push(['Resume PDF', pdfs[0][0], pdfs[0][1]]);
 
   const cases: any[] = [];
   for (const c of cfg.games ?? []) {
@@ -177,10 +233,10 @@ export async function buildData() {
   if (edu) tl.push([esc(stripMd(edu.years)), esc(stripMd(edu.school).split(' (')[0]), esc(stripMd(edu.degree)), '']);
 
   const clist: string[][] = [];
-  if (email) clist.push(['Email', esc(email), `mailto:${email}`]);
+  if (email) clist.push([words.email, esc(email), `mailto:${email}`]);
   if (linkedin) clist.push(['LinkedIn', esc(shortUrl(linkedin)), linkedin]);
   if (github) clist.push(['GitHub', esc(shortUrl(github)), github]);
-  if (pdfs.length) clist.push(['Resume PDF', esc(pdfs[0][0]), pdfs[0][1]]);
+  for (const x of resumes) clist.push([esc(x[0]), esc(x[1]), x[2]]);
 
 
   // Sections of the home page, in the order of `[[sections]]`. Unknown ids are dropped; missing ones keep their default place.
@@ -191,14 +247,13 @@ export async function buildData() {
     .map((x, i) => ({ id: x.id as string, no: String(i + 1).padStart(2, '0'), nav: String(x.nav ?? ''), kicker: String(x.kicker ?? x.nav ?? ''), title: String(x.title ?? ''), intro: String(x.intro ?? ''), lead: String(x.lead ?? ''), interests_title: String(x.interests_title ?? 'What I enjoy building'), show_skills: !!x.show_skills, show_career: !!x.show_career, note: inlineMd(String(x.note ?? '')), tools_title: String(x.tools_title ?? 'Tools for designers'), skills_title: String(x.skills_title ?? 'Skills'), career_title: String(x.career_title ?? 'Career'), dark: !!x.dark, photo: x.photo ? { file: String(x.photo), alt: String(x.photo_alt ?? ''), caption: inlineMd(String(x.photo_caption ?? '')) } : null }));
   const pageList = pages(cfg);
   const nav: string[][] = [
-    ...sections.filter((x) => x.nav).map((x) => [x.nav, `/#${x.id}`]),
-    ...pageList.filter((p: any) => p.in_nav).map((p: any) => [p.nav, `/${p.slug}/`]),
+    ...sections.filter((x) => x.nav).map((x) => [x.nav, `${root}#${x.id}`]),
+    ...pageList.filter((p: any) => p.in_nav).map((p: any) => [p.nav, pageHref(p)]),
     ...(cfg.nav ?? []).filter((n: any) => n.label && n.href).map((n: any) => [String(n.label), String(n.href)]),
-    ['Contact', '/#contact'],
+    [words.contact, `${root}#contact`],
   ];
-  const hero = cfg.hero ?? {};
   // The resume is one click away from every page.
-  if (pdfs.length && hero.show_resume !== false) nav.splice(nav.length - 1, 0, [String(hero.resume_nav ?? 'Resume'), `/${pdfs[0][1]}`]);
+  if (pdfs.length && hero.show_resume !== false) nav.splice(nav.length - 1, 0, [String(hero.resume_nav ?? words.resume), `/${resumes[0][2]}`]);
   const about = cfg.about ?? {};
   // Personal photos: file names in src/assets/photos/.
   const heroPhoto = await photo(String(hero.photo ?? ''), String(hero.photo_alt ?? ''), [160, 320, 480]);
@@ -216,16 +271,19 @@ export async function buildData() {
     headline: String(hero.headline ?? ''), intro: inlineMd(String(hero.intro ?? '')),
     email, location: esc(location),
     about: String(about.text ?? '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).map((x) => inlineMd(x)),
-    about_links: pageList.map((p: any) => [p.title, `/${p.slug}/`]),
+    about_links: pageList.map((p: any) => [p.title, pageHref(p)]),
+    words, root, lang, resume_href: resumes.length ? `/${resumes[0][2]}` : '',
+    // The same page in the other language, for the footer.
+    other: lang === 'en' ? (hasHome('ru') ? ['/ru/', WORDS.en.other, 'ru'] : null) : ['/', words.other, 'en'],
     sections, nav, heroPhoto, aboutPhoto, secPhotos,
     hero: { primary_label: String(hero.primary_label ?? 'Explore my work'), primary_href: String(hero.primary_href ?? '#work'), resume_label: String(hero.resume_label ?? 'View resume'), show_resume: hero.show_resume !== false },
     contact_title: String(contactBox.title ?? "Let's make something worth playing."),
     contact_text: String(contactBox.text ?? "I am looking for a full-time gameplay or game software engineering role, remote or in Portland, and I am open to relocating within the U.S."),
     footer_text: String(footer.text ?? ''),
-    footer_links: pageList.filter((p: any) => p.in_footer).map((p: any) => [p.nav, `/${p.slug}/`]),
+    footer_links: pageList.filter((p: any) => p.in_footer).map((p: any) => [p.nav, pageHref(p)]),
   };
   const page = {
-    title: site.title || `${name}, ${role}`,
+    title: site.title || `${name}, ${role}`, lang,
     description: stripMd(String(site.description || pitch)).slice(0, 300),
     pages: pageList.map((p: any) => `/${p.slug}/`),
     canonical: site.base_url ?? '',

@@ -5,7 +5,7 @@ description: The tools, computers and gear I work with.
 
 ## Game development
 
-- **Unity** for all professional game work, and **Unreal Engine 5** while I learn it.
+- **Unity** for all professional game work, and **Unreal Engine 5** for personal projects.
 - **Blender** with **Auto-Rig Pro** for modeling and rigging, and **Anchorpoint** to version the art.
 - **Cedar Hub**, my own macOS app, for design docs, tasks, moodboards and asset generation.
 - **Git** for version control.

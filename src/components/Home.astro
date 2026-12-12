@@ -1,0 +1,163 @@
+---
+// Home page in one language. Content: src/content.toml (+ src/content.<lang>.toml laid over it) and the
+// vchudaev_resume repo (see src/lib/data.ts). Sections come in the order of `[[sections]]` in content.toml.
+import Base from '../layouts/Base.astro';
+import { buildData, hasHome } from '../lib/data';
+import Photo from './Photo.astro';
+interface Props { lang?: string }
+const { lang = 'en' } = Astro.props;
+const { P, page } = await buildData(lang);
+const W = P.words;
+const pdfHref = P.resume_href;
+const pdf = !!pdfHref;
+const abs = (h: string) => (page.canonical ? new URL(h, page.canonical).href : h);
+const alternates = hasHome('ru') ? [['en', abs('/')], ['ru', abs('/ru/')], ['x-default', abs('/')]] : [];
+const canonical = page.canonical ? abs(P.root) : '';
+// The line above the headline already names the city.
+const shortcuts = P.about_links;
+const facts = P.meta.filter((m) => m !== P.location);
+const linkedNotes = P.sections.some(s => s.id === 'tools') ? P.notes : [];
+const lead = P.projects[0];
+const rest = P.projects.slice(1);
+---
+<Base title={page.title} description={page.description} canonical={canonical} ogImage={P.cases[0]?.og} P={P} page={page} lang={lang} alternates={alternates}>
+  <div class="wrap hero" id="top" slot="band">
+    <div>
+      <p class="kick"><span>{P.role}</span>{P.location && <span set:html={P.location} />}</p>
+      {P.headline ? <h1 class="say">{P.headline}</h1> : <h1 set:html={P.name} />}
+      {P.intro && (P.heroPhoto
+        ? <div class="me"><Photo p={P.heroPhoto} cls="ava" sizes="112px" eager /><p class="lead hi" set:html={P.intro} /></div>
+        : <p class="lead hi" set:html={P.intro} />)}
+      <p class={P.intro ? 'lead2' : 'lead'}>{P.pitch}</p>
+      <div class="cta">
+        <a class="btn" href={P.hero.primary_href}>{P.hero.primary_label}</a>
+        {pdf && P.hero.show_resume && <a class="btn o" href={pdfHref}>{P.hero.resume_label}</a>}
+        {P.email && <a class="lnk" href={`mailto:${P.email}`}>{P.email}</a>}
+      </div>
+      {shortcuts.length > 0 && <nav class="shortcuts" aria-label={W.personal}>
+        {shortcuts.map(([label, href]: string[]) => (
+          <a href={href}><span>{label}</span><span aria-hidden="true">→</span></a>
+        ))}
+      </nav>}
+      {facts.length > 0 && <ul class="facts">{facts.map((m) => <li set:html={m} />)}</ul>}
+    </div>
+    <div class="shots3">{P.cases.slice(0, 3).map((c, i) => (
+      <a href={`#${c.id}`}>
+        <span class="im"><img src={c.img} srcset={c.set} sizes={i === 0 ? '(max-width: 960px) 92vw, 560px' : '(max-width: 960px) 50vw, 320px'} alt={`${c.t}, ${c.kind}`} fetchpriority={i === 0 ? 'high' : undefined} /></span>
+        <span class="cap"><span>{String(i + 1).padStart(2, '0')}</span><b set:html={c.short} />{i === 0 && <span set:html={c.kind} />}</span>
+      </a>
+    ))}</div>
+  </div>
+  {P.figs.length > 0 && <div class="wrap"><dl class="figs" aria-label={W.snapshot}>{P.figs.map((f) => <div><dt set:html={f[0]} /><dd set:html={f[1]} /></div>)}</dl></div>}
+  {P.sections.map((s) => (
+    <section id={s.id} class={s.dark ? 'dark' : undefined} aria-labelledby={`${s.id}-h`}><div class="wrap">
+      <div class="sh"><p class="kick"><b>{s.no}</b>{s.kicker}</p><h2 id={`${s.id}-h`}>{s.title}</h2>{s.intro && <p>{s.intro}</p>}</div>
+      {P.secPhotos[s.id] && <figure class="secph"><Photo p={P.secPhotos[s.id]} sizes="(max-width: 1200px) 92vw, 1140px" />{P.secPhotos[s.id].caption && <figcaption set:html={P.secPhotos[s.id].caption} />}</figure>}
+      {s.id === 'work' && <div class="cases">{P.cases.map((c) => (
+        <article class="case" id={c.id} data-group>
+          <div class="media">
+            <span class="cov"><img class="zoom" tabindex="0" role="button" src={c.img} srcset={c.set} sizes="(max-width: 960px) 92vw, 700px" data-full={c.full} data-cap={c.t} alt={`${c.t}: ${W.open}`} loading="lazy" /></span>
+            <div class="thumbs">{c.gal.slice(1, 5).map((g) => <img class="zoom" tabindex="0" role="button" src={g[0]} data-full={g[2]} data-cap={g[1]} alt={g[1]} loading="lazy" />)}</div>
+            {c.gal.slice(5).map((g) => <span hidden data-full={g[2]} data-cap={g[1]} />)}
+          </div>
+          <div class="b">
+            <p class="hd">{c.stat && <span class="lbl" set:html={c.stat} />}<span class="sub" set:html={c.kind} /></p>
+            <h3 set:html={c.t} />
+            {c.about && <p class="abt" set:html={c.about} />}
+            {(c.role || c.platform || c.co || c.yr) && <dl class="mini">{c.role && <div><dt>{W.role}</dt><dd set:html={c.role} /></div>}{c.platform && <div><dt>{W.platform}</dt><dd set:html={c.platform} /></div>}{c.co && <div><dt>{W.studio}</dt><dd set:html={c.co} /></div>}{c.yr && <div><dt>{W.years}</dt><dd set:html={c.yr} /></div>}</dl>}
+            {c.summary && <p class="sum" set:html={c.summary} />}
+            {c.li.length > 0 && <ul>{c.li.map((x) => <li set:html={x} />)}</ul>}
+            {c.more.length > 0 && <details class="more"><summary>{W.more}</summary><ul>{c.more.map((x) => <li set:html={x} />)}</ul></details>}
+            {c.tags.length > 0 && <p class="stack" set:html={c.tags.join(', ')} />}
+            {linkedNotes.filter(n => n.game && n.game === c.id).map(n => (
+              <a class="read-note" href={`#note-${n.id}`}><span set:html={n.t} /> <span aria-hidden="true">↓</span></a>
+            ))}
+            <p class="links">{c.page && <a class="lnk" href={c.page}>{W.case_study} →</a>}{c.link && <a class="lnk" href={c.link[1]} set:html={c.link[0] + ' ↗'} />}</p>
+          </div>
+        </article>
+      ))}</div>}
+      {s.id === 'tools' && <>
+        {P.notes.length > 0 && <div class="notes">{P.notes.map((n, i) => (
+          <details class="note" id={n.id ? `note-${n.id}` : undefined} open={i === 0}>
+            <summary><span class="sub" set:html={n.where} /><h3 set:html={n.t} /></summary>
+            <div class="bd"><div>{n.d.map((x) => <p set:html={x} />)}{n.tags.length > 0 && <p class="stack" set:html={n.tags.join(', ')} />}</div></div>
+          </details>
+        ))}</div>}
+        {P.tools.length > 0 && <>
+          {P.notes.length > 0 && <p class="h3k">{s.tools_title}</p>}
+          <div class="tools" data-group>{P.tools.map((t) => <figure><img class="zoom" tabindex="0" role="button" src={t.img} data-full={t.full} data-cap={t.t} alt={`${t.t}: ${W.open_one}`} loading="lazy" /><figcaption><h3 set:html={t.t} /><p set:html={t.d} /></figcaption></figure>)}</div>
+        </>}
+      </>}
+      {s.id === 'projects' && <>
+        {s.lead && <p class="wlead">{s.lead}</p>}
+        {lead && <div class={lead.img ? 'feat' : 'feat solo'} data-group>
+          <div><p class="hd">{lead.status && <span class="lbl" set:html={lead.status} />}<span class="stack" set:html={lead.s} /></p><h3 set:html={lead.t} /><p set:html={lead.d} />{lead.link && <a class="lnk" href={lead.link[1]} set:html={lead.link[0] + ' ↗'} />}</div>
+          {lead.img && <img class="zoom" tabindex="0" role="button" src={lead.img} data-full={lead.full} data-cap={lead.t} alt={lead.alt} loading="lazy" />}
+        </div>}
+        <div class="plist">{rest.map((p) => (
+          <div class={p.img ? 'prow pic' : 'prow'}>
+            <div><h3 set:html={p.t} />{p.status && <span class="lbl" set:html={p.status} />}</div>
+            <div><p set:html={p.d} />{p.link && <p style="margin-top:8px"><a class="lnk" href={p.link[1]} set:html={p.link[0] + ' ↗'} /></p>}</div>
+            <div><p class="stack" set:html={p.s} />{p.img && <img class="zoom" tabindex="0" role="button" src={p.img} data-full={p.full} data-cap={p.t} alt={p.alt} loading="lazy" />}</div>
+          </div>
+        ))}</div>
+        {s.note && <p class="wnote" set:html={s.note} />}
+      </>}
+      {s.id === 'skills' && <div class="about">
+        <div class="txt">
+          {P.about.map((x) => <p set:html={x} />)}
+          {P.about_links.length > 0 && <div class="more-links">{P.about_links.map((l) => <a class="lnk" href={l[1]}>{l[0]} →</a>)}</div>}
+          {P.aboutPhoto && <Photo p={P.aboutPhoto} cls="aph" sizes="(max-width: 960px) 92vw, 400px" />}
+        </div>
+        {P.interests.length > 0 && <div class="enjoy">
+          <h3 class="h3m">{s.interests_title}</h3>
+          <dl>{P.interests.map((x) => <div><dt set:html={x.t} /><dd set:html={x.d} /></div>)}</dl>
+        </div>}
+        {P.stack.length > 0 && <div class="sk">
+          <h3 class="h3m">{W.trade}</h3>
+          <dl>{P.stack.map((k) => <div><dt set:html={k[0]} /><dd set:html={k[1]} /></div>)}</dl>
+        </div>}
+        {s.show_career && <div>
+          <h3 class="h3m">{s.career_title}</h3>
+          <ol class="tl">{P.tl.map((r) => <li><span class="y" set:html={r[0]} /><span><b set:html={r[1]} /><span set:html={r[2]} /></span></li>)}</ol>
+        </div>}
+        {s.show_skills && <div class="sk">
+          <h3 class="h3m">{s.skills_title}</h3>
+          <dl>{P.skills.map((k) => <div><dt set:html={k[0]} /><dd set:html={k[1]} /></div>)}</dl>
+        </div>}
+      </div>}
+    </div></section>
+  ))}
+  <section class="contact" id="contact" aria-labelledby="contact-h"><div class="wrap">
+    <div><h2 id="contact-h">{P.contact_title}</h2><p>{P.contact_text}</p><p class="cbtn">{P.email && <a class="btn" href={`mailto:${P.email}`}>{W.email_me}</a>}{pdf && <a class="btn o" href={pdfHref}>{W.download}</a>}</p></div>
+    <ul class="cl">{P.contact.map((c) => <li><span>{c[0]}</span><a href={c[2].startsWith('resume/') ? `/${c[2]}` : c[2]} set:html={c[1]} /></li>)}</ul>
+  </div></section>
+</Base>
+
+<style>
+  .shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 clamp(14px, 4vw, 32px);
+    margin: 12px 0 -12px;
+  }
+  .shortcuts a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--green);
+    font-size: clamp(14px, 3.7vw, 16px);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .shortcuts a:is(:hover, :focus-visible) span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 360px) {
+    .shortcuts { gap: 0 10px; }
+    .shortcuts a { gap: 3px; }
+  }
+</style>

@@ -5,7 +5,7 @@
 [site]
 title = "Viacheslav (Slava) Chudaev, Gameplay Engineer"   # browser tab and search results; empty = display_name, role
 display_name = "Slava Chudaev"          # empty = "Short name + Last name" from the README
-role = "Unity Gameplay Engineer"
+role = "Gameplay Engineer"
 pitch = "I've worked on a PC MMORPG and mobile games with millions of downloads, building combat systems, open-world AI and multiplayer features. I love fine-tuning how characters move and building tools that let designers test new ideas right in Unity."
 description = "Gameplay engineer based in Portland, Oregon. Commercial PC and mobile games, gameplay systems, developer tools and independent game development."   # for search results and link previews; empty = pitch
                                         # empty = SUMMARY paragraph of the resume .md
@@ -35,7 +35,7 @@ label = "less memory used by Combat Quest"
 [[games]]
 id = "pantheon"
 about = ""
-role = "Unity Gameplay Engineer"
+role = "Gameplay Engineer"
 platform = "PC"
 summary = "I worked on how players move through the world and how they exchange items."
 bullets = [
@@ -64,7 +64,7 @@ gallery = [
 [[games]]
 id = "bcw"
 about = ""
-role = "Unity Gameplay Engineer"
+role = "Gameplay Engineer"
 platform = "iOS, Android"
 summary = "A colleague and I built the single-player NPC simulation from scratch. I also built the Arsenal and Garage."
 bullets = [
@@ -93,7 +93,7 @@ gallery = [
 [[games]]
 id = "cq"
 about = ""
-role = "Unity Gameplay Engineer"
+role = "Gameplay Engineer"
 platform = "iOS, Android"
 summary = "My first live game taught me how much a release can change who gets to play."
 bullets = [
@@ -255,21 +255,6 @@ image = "Showcase/2026 - Cedar Clerk/Cedar Clerk .png"
 alt = "Cedar Clerk sign-in screen"
 link_label = "Code on GitHub"
 link_url = "https://github.com/martycow/CedarClerk"
-
-# Hidden until the real status is set: put Released, In development, Prototype, Experiment or Concept
-# in `status`, check the text, then delete `enabled = false`.
-[[projects]]
-title = "Adaptaudio"
-enabled = false
-status = ""
-text = "An experimental tool for writing adaptive game music: soundtracks that follow game state, with hardware synthesizers in the loop."
-stack = ""
-[[projects]]
-title = "Cowtext"
-enabled = false
-status = ""
-text = "A local-first developer tool that manages AI agent context as a graph and compiles it deterministically."
-stack = "Rust"
 [[projects]]
 title = "Cedar Hub"
 status = "In development"
@@ -384,7 +369,7 @@ text = "I started with meters, controllers and serial protocols, and I still lik
 # Technologies, grouped by what they are for. Keep it short; the full list is in the resume.
 [[stack]]
 label = "Languages"
-items = "C#, TypeScript, SQL, C++ (university; now learning it with Unreal Engine 5), Rust and Swift (personal tools), HLSL (basic)"
+items = "C#, TypeScript, SQL, C++ (university, Qt), Rust and Swift (personal tools), HLSL (basic)"
 [[stack]]
 label = "Game development"
 items = "Unity, ECS (Morpeh), Jobs, Burst, Zenject, UniTask, Addressables, Photon, UGUI and NGUI, Unity editor extensions, Blender"
@@ -425,6 +410,16 @@ nav = "Uses"
 file = "src/content/pages/uses.md"
 in_nav = false
 in_footer = true
+
+[[resumes]]
+kind = "Game development resume"
+label = "Gameplay Engineer"
+pdf = "Gamedev/Gameplay/Resume_Gameplay_Engineer.pdf"
+
+[[resumes]]
+kind = "Software resume"
+label = "Software Engineer"
+pdf = "Software/Resume_Software_Engineer.pdf"
 
 # Extra menu links, after the sections and pages:
 # [[nav]]

@@ -398,9 +398,9 @@ footer .pi{margin-left:0}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{P.words.skip}</a>
 <header class="top"><div class="wrap">
-  <a class="logo" href="/" aria-label={`${page.name}, home`} set:html={P.name} />
+  <a class="logo" href={P.root} aria-label={`${page.name}, ${P.words.home}`} set:html={P.name} />
   <nav aria-label="Main"><ul>{P.nav.map((n: string[]) => <li><a href={n[1]} class={n[1].startsWith('/resume/') ? 'res' : undefined} aria-current={n[1] === current ? 'page' : undefined}>{n[0]}</a></li>)}</ul></nav>
 </div></header>
 <main id="main">
@@ -410,7 +410,8 @@ footer .pi{margin-left:0}
 <footer><div class="wrap">
   <span>{P.footer_text || `© ${year} ${page.name}${page.location ? `, ${page.location}` : ''}`}</span>
   {P.footer_links.map((l: string[]) => <a href={l[1]}>{l[0]}</a>)}
-  <span class="pi">Served from a Raspberry Pi at home</span>
+  {P.other && <a href={P.other[0]} hreflang={P.other[2]} lang={P.other[2]}>{P.other[1]}</a>}
+  <span class="pi">{P.words.served}</span>
 </div></footer>
 <div class="lb" hidden role="dialog" aria-modal="true" aria-label="Picture viewer"><img alt=""><p></p><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous picture">‹</button><button class="n" aria-label="Next picture">›</button></div>
 <script is:inline src="/notes.js" defer></script>
