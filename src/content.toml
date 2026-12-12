@@ -6,7 +6,7 @@
 title = "Viacheslav (Slava) Chudaev, Gameplay Engineer"   # browser tab and search results; empty = display_name, role
 display_name = "Slava Chudaev"          # empty = "Short name + Last name" from the README
 role = "Unity Gameplay Engineer"
-pitch = "I built mail and trading systems for Pantheon. On Block City Wars 2, a colleague and I built a city where up to 300 NPCs react to the player."
+pitch = "I've worked on a PC MMORPG and mobile games with millions of downloads, building combat systems, open-world AI and multiplayer features. I love fine-tuning how characters move and building tools that let designers test new ideas right in Unity."
 description = "Gameplay engineer based in Portland, Oregon. Commercial PC and mobile games, gameplay systems, developer tools and independent game development."   # for search results and link previews; empty = pitch
                                         # empty = SUMMARY paragraph of the resume .md
 resume_md = "Gamedev/Gameplay/Resume_Gameplay_Engineer.md"
