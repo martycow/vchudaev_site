@@ -150,7 +150,15 @@ export async function buildData() {
 
   // Engineering notes: a short problem, how I went at it, and what came out. Open on a click.
   const notes = (cfg.notes ?? []).filter((n: any) => n.title && n.text)
-    .map((n: any) => ({ t: esc(n.title), where: esc(n.where ?? ''), d: String(n.text).split(/\n\s*\n/).map((x) => inlineMd(x.trim())), tags: (n.tags ?? []).map(esc) }));
+    .map((n: any) => ({ id: String(n.id ?? ''), game: String(n.game ?? ''), t: esc(n.title), where: esc(n.where ?? ''), d: String(n.text).split(/\n\s*\n/).map((x) => inlineMd(x.trim())), tags: (n.tags ?? []).map(esc) }));
+
+  const noteIds = new Set<string>();
+  for (const n of notes) {
+    if (n.game && !cases.some(c => c.id === n.game)) throw new Error('Unknown note game: ' + n.game);
+    if (!n.id && !n.game) continue;
+    if (!/^[a-z0-9-]{1,40}$/.test(n.id) || noteIds.has(n.id)) throw new Error('Invalid or duplicate note id: ' + n.id);
+    noteIds.add(n.id);
+  }
 
   // "What I enjoy building" and the compact technology list.
   const interests = (cfg.interests ?? []).filter((x: any) => x.title).map((x: any) => ({ t: esc(x.title), d: inlineMd(String(x.text ?? '')) }));
@@ -173,7 +181,7 @@ export async function buildData() {
   if (linkedin) clist.push(['LinkedIn', esc(shortUrl(linkedin)), linkedin]);
   if (github) clist.push(['GitHub', esc(shortUrl(github)), github]);
   if (pdfs.length) clist.push(['Resume PDF', esc(pdfs[0][0]), pdfs[0][1]]);
-  clist.push(['Resume repo', 'vchudaev_resume on GitHub', RESUME_REPO_URL]);
+
 
   // Sections of the home page, in the order of `[[sections]]`. Unknown ids are dropped; missing ones keep their default place.
   const listed: any[] = (cfg.sections ?? []).filter((x: any) => SECTIONS.some((d) => d.id === x.id));

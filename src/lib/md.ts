@@ -103,7 +103,14 @@ export async function blockMd(md: string, shot: (path: string, alt: string) => P
   const out: string[] = [];
   const image = /^!\[([^\]]*)\]\(([^)]+)\)$/;
   let i = 0;
-  const slug = (s: string) => stripMd(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const headingIds = new Set<string>();
+  const slug = (s: string) => {
+    const base = stripMd(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
+    let id = base;
+    for (let i = 2; headingIds.has(id); i++) id = base + '-' + i;
+    headingIds.add(id);
+    return id;
+  };
   while (i < lines.length) {
     const line = lines[i];
     const t = line.trim();

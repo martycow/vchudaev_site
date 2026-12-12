@@ -9,6 +9,7 @@ const pdf = P.contact.find((c) => c[0] === 'Resume PDF');
 const pdfHref = pdf ? `/${pdf[2]}` : '';
 // The line above the headline already names the city.
 const facts = P.meta.filter((m) => m !== P.location);
+const linkedNotes = P.sections.some(s => s.id === 'tools') ? P.notes : [];
 const lead = P.projects[0];
 const rest = P.projects.slice(1);
 ---
@@ -56,13 +57,16 @@ const rest = P.projects.slice(1);
             {c.li.length > 0 && <ul>{c.li.map((x) => <li set:html={x} />)}</ul>}
             {c.more.length > 0 && <details class="more"><summary>More detail</summary><ul>{c.more.map((x) => <li set:html={x} />)}</ul></details>}
             {c.tags.length > 0 && <p class="stack" set:html={c.tags.join(', ')} />}
+            {linkedNotes.filter(n => n.game && n.game === c.id).map(n => (
+              <a class="read-note" href={`#note-${n.id}`}><span set:html={n.t} /> <span aria-hidden="true">↓</span></a>
+            ))}
             <p class="links">{c.page && <a class="lnk" href={c.page}>Read the case study →</a>}{c.link && <a class="lnk" href={c.link[1]} set:html={c.link[0] + ' ↗'} />}</p>
           </div>
         </article>
       ))}</div>}
       {s.id === 'tools' && <>
-        {P.notes.length > 0 && <div class="notes">{P.notes.map((n) => (
-          <details class="note">
+        {P.notes.length > 0 && <div class="notes">{P.notes.map((n, i) => (
+          <details class="note" id={n.id ? `note-${n.id}` : undefined} open={i === 0}>
             <summary><span class="sub" set:html={n.where} /><h3 set:html={n.t} /></summary>
             <div class="bd"><div>{n.d.map((x) => <p set:html={x} />)}{n.tags.length > 0 && <p class="stack" set:html={n.tags.join(', ')} />}</div></div>
           </details>

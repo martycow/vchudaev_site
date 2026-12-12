@@ -110,7 +110,7 @@ p{text-wrap:pretty}
 .sub,.stack,.cap{color:var(--mute)}
 
 /* Hero */
-.hero{display:grid;grid-template-columns:minmax(0,13fr) minmax(0,11fr);gap:64px;align-items:center;padding-top:64px;padding-bottom:64px}
+.hero{display:grid;grid-template-columns:minmax(0,13fr) minmax(0,11fr);gap:64px;align-items:center;padding-top:40px;padding-bottom:40px}
 .hero .kick{display:flex;flex-wrap:wrap;gap:4px 24px;color:var(--mute);margin:0 0 16px;text-transform:uppercase;letter-spacing:.06em}
 .hero .kick span:first-child{color:var(--ink)}
 .hero h1{font-size:clamp(48px,6vw,76px)}
@@ -124,7 +124,7 @@ p{text-wrap:pretty}
 .hero .lead2{font-size:17px;line-height:1.6;color:var(--mute);margin:0 0 32px;max-width:36em}
 .hero .lead{font-size:clamp(19px,1.6vw,21px);line-height:1.5;margin:24px 0;max-width:34em}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
-.facts{list-style:none;margin:32px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:4px;font:13px/1.5 var(--mf);color:var(--mute)}
+.facts{list-style:none;margin:20px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;gap:4px;font:13px/1.5 var(--mf);color:var(--mute)}
 .facts li{display:flex;gap:10px}
 .facts li::before{content:'';flex:none;width:6px;height:6px;background:var(--green);margin-top:7px}
 .shots3{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;margin:0}
@@ -142,7 +142,7 @@ p{text-wrap:pretty}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0}
 .figs div{padding:24px 24px 24px 0}
 .figs div+div{padding-left:24px;border-left:1px solid var(--line)}
-.figs dt{font:700 clamp(30px,3.2vw,44px)/1 var(--hf);letter-spacing:-.03em;white-space:nowrap}
+.figs dt{color:var(--green);font:700 clamp(30px,3.2vw,44px)/1 var(--hf);letter-spacing:-.03em;white-space:nowrap}
 .figs dd{margin:8px 0 0;font:13px/1.5 var(--mf);color:var(--mute)}
 
 /* Sections */
@@ -170,7 +170,7 @@ section{padding:96px 0 0}
 .mini dt{font:12px/1.5 var(--mf);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 .mini dd{margin:0;font-size:15px;font-weight:500}
 .case .sum{font-size:18px;line-height:1.5;margin:0 0 16px}
-.case .links{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0}
+.case .links{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 24px}
 .case ul{margin:0 0 16px;padding-left:20px;font-size:16px}
 .case li{margin-bottom:8px}
 .case li::marker{color:var(--green)}
@@ -183,6 +183,11 @@ details summary::-webkit-details-marker{display:none}
 .more[open] summary::before{content:'−'}
 .more summary:hover{color:var(--ink)}
 
+.hero .btn:not(.o){background:var(--lime);border-color:var(--lime);color:var(--label-ink)}
+.hero .btn:not(.o):hover{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--green)}
+.read-note{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding:11px 0;font-size:15px;color:var(--green);font-weight:600;text-decoration:none}
+.read-note:hover span:first-child{text-decoration:underline}
+.note:target h3{color:var(--lime)}
 /* Engineering: the one cedar section */
 .dark{background:var(--band);color:var(--on-band);margin-top:96px;padding:96px 0}
 .dark+section{padding-top:96px}
@@ -342,14 +347,34 @@ section{padding-top:64px}
 .feat{padding:32px}
 .contact .wrap{align-items:start}
 }
+@media(min-width:721px) and (max-width:880px){
+.top li a{padding:9px 6px}
+.top ul{font-size:14px}
+.top .wrap{gap:8px}
+}
 @media(max-width:720px){
-.top .wrap{flex-wrap:wrap;gap:0;padding-top:8px}
+.top .wrap{flex-wrap:wrap;gap:0;padding-top:0}
 .top nav{margin:0 -12px;width:calc(100% + 24px);overflow-x:auto;scrollbar-width:none}
 .top ul{font-size:14px;gap:0}
-.top li a{padding:13px 10px;white-space:nowrap}
+.top li a{padding:10px 6px;white-space:nowrap}
 .top nav{margin:0 -10px;width:calc(100% + 20px)}
 .top li a.res{border:0;margin:0;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
-html{scroll-padding-top:110px}
+.top ul{justify-content:space-between;font-size:clamp(12px,3.3vw,14px)}
+.top .logo{min-height:35px;font-size:17px}
+html{scroll-padding-top:85px}
+.hero{gap:22px;padding-block:24px}
+.hero h1.say{font-size:clamp(32px,9vw,40px)}
+.hero .me{margin:16px 0 10px}
+.hero .lead.hi,.hero .lead2{font-size:16px;line-height:1.45}
+.hero .lead2{margin-bottom:16px}
+.hero .facts{margin-top:14px;font-size:12px;gap:2px}
+.hero .cta{gap:10px}
+.hero .btn{padding:11px 14px;font-size:15px}
+.hero .ava{width:64px;height:64px}
+.case .mini{gap:6px 12px;padding-block:8px}
+#work .sh{margin-bottom:12px}
+#work .case{padding-block:24px}
+@media(max-width:375px){.top li a{padding-inline:4px}.hero .btn{padding-inline:10px;font-size:14px}}
 body{font-size:16px}
 .note summary{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
 .note summary .sub{grid-column:1/-1}
@@ -388,6 +413,7 @@ footer .pi{margin-left:0}
   <span class="pi">Served from a Raspberry Pi at home</span>
 </div></footer>
 <div class="lb" hidden role="dialog" aria-modal="true" aria-label="Picture viewer"><img alt=""><p></p><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous picture">‹</button><button class="n" aria-label="Next picture">›</button></div>
+<script is:inline src="/notes.js" defer></script>
 <script is:inline src="/lightbox.js" defer></script>
 <script is:inline src="/t.js" defer></script>
 <script is:inline src="/egg.js" defer></script>

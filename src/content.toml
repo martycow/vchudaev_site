@@ -5,8 +5,8 @@
 [site]
 title = "Viacheslav (Slava) Chudaev, Gameplay Engineer"   # browser tab and search results; empty = display_name, role
 display_name = "Slava Chudaev"          # empty = "Short name + Last name" from the README
-role = "Gameplay Engineer"              # empty = second line of the resume .md
-pitch = "I build gameplay systems, developer tools and interactive experiences. My background spans a multiplayer PC MMORPG, live mobile games and industrial software. I care about how games feel, how their systems work, and how enjoyable they are to build."
+role = "Unity Gameplay Engineer"
+pitch = "I built mail and trading systems for Pantheon. On Block City Wars 2, a colleague and I built a city where up to 300 NPCs react to the player."
 description = "Gameplay engineer based in Portland, Oregon. Commercial PC and mobile games, gameplay systems, developer tools and independent game development."   # for search results and link previews; empty = pitch
                                         # empty = SUMMARY paragraph of the resume .md
 resume_md = "Gamedev/Gameplay/Resume_Gameplay_Engineer.md"
@@ -20,11 +20,11 @@ label = "years of software engineering"
 value = "7+"
 label = "years building with Unity"
 [[figures]]
-value = "5"
-label = "professional game projects on PC, mobile and WebGL"
+value = "150–200"
+label = "active NPCs in a typical mobile scene"
 [[figures]]
-value = "4"
-label = "programmers on a team I led"
+value = "≈50%"
+label = "less memory used by Combat Quest"
 
 # Games, in order. `summary` is the one-sentence story; the first two bullets show at once,
 # the rest open under "More detail" (lead_bullets = 2, max_bullets = 6).
@@ -34,10 +34,15 @@ label = "programmers on a team I led"
 
 [[games]]
 id = "pantheon"
-about = "A 3D high-fantasy MMORPG in Steam Early Access."
+about = ""
 role = "Unity Gameplay Engineer"
 platform = "PC"
-summary = "I owned the in-game mail and market systems end to end, from SQL schemas and stored procedures to network serialization and UI, and reworked open-world climbing."
+summary = "I worked on how players move through the world and how they exchange items."
+bullets = [
+  "**Mail and trading.** I built the UI, network serialization and SQL Server storage. Mail reached the public test realms.",
+  "**Traversal.** I reworked ladders, slopes and ledge detection, and fixed a knockback loop at high latency.",
+  "I designed SQL schemas and migrated player data across the shared MMO codebase.",
+]
 title = "Pantheon: Rise of the Fallen"
 short = "Pantheon"
 kind = "PC MMORPG"
@@ -58,10 +63,15 @@ gallery = [
 
 [[games]]
 id = "bcw"
-about = "A 3D open-world multiplayer shooter with 50M+ downloads."
+about = ""
 role = "Unity Gameplay Engineer"
 platform = "iOS, Android"
-summary = "With one colleague I built the single-player NPC system from scratch on ECS, 150–200 characters at once with gangs, a wanted level and bosses, and I owned the weapon and vehicle customization."
+summary = "A colleague and I built the single-player NPC simulation from scratch. I also built the Arsenal and Garage."
+bullets = [
+  "**City AI.** I implemented patrols, pursuit and a wanted system with district gangs and bosses.",
+  "**Designer tools.** I built Unity inspectors and scene gizmos for configuring districts, routes and spawners, then trained the team.",
+  "I handled Photon synchronization for my multiplayer features, including vehicle and weapon customization.",
+]
 title = "Block City Wars 2"
 short = "BCW2"
 kind = "Mobile open-world shooter"
@@ -82,10 +92,15 @@ gallery = [
 
 [[games]]
 id = "cq"
-about = "A 3D action RPG with 1M+ downloads and a 4.5+ rating."
+about = ""
 role = "Unity Gameplay Engineer"
 platform = "iOS, Android"
-summary = "My first live game: PvP, abilities, live-ops features and the offers rework that tripled monthly revenue."
+summary = "My first live game taught me how much a release can change who gets to play."
+bullets = [
+  "**Device support.** I cut memory use from about 4 GB to 2 GB, so older phones could run the game again.",
+  "**Live operations.** I rebuilt the offers system. Monthly revenue tripled within about two weeks of the update.",
+  "I built PvP gameplay, worked on abilities and implemented visual and sound effect systems.",
+]
 title = "Combat Quest"
 short = "Combat Quest"
 kind = "Mobile action RPG"
@@ -107,10 +122,14 @@ gallery = [
 
 [[games]]
 id = "dragon"
-about = "A 2D RPG battler prototype."
+about = ""
 role = "Lead Unity Engineer"
 platform = "Prototype, ported to WebGL"
-summary = "Lead and primary developer of a new prototype: architecture, combat, inventory and a WebGL port, through frequent design pivots."
+summary = "I led development of a five-person team's RPG prototype and ported it to WebGL."
+bullets = [
+  "**Prototype.** I owned architecture and estimates, and built combat, inventory and customization as the design evolved.",
+  "**Separate live game at Ciprosoft.** I led four programmers, reviewed code and interviewed candidates.",
+]
 title = "Dragon Game (Working Title)"
 resume_project = "Dragon Game"   # the heading of this project in the resume
 short = "Dragon Game"
@@ -119,7 +138,7 @@ stat = "Prototype"
 company = "Ciprosoft"
 years = "2022–2023"
 cover = "Showcase/2022 - Dragon Game/Gameplay.PNG"
-tags = ["Architecture", "Combat", "WebGL", "Team lead"]
+tags = ["Architecture", "Combat", "WebGL"]
 gallery = [
   { image = "Showcase/2022 - Dragon Game/Gameplay.PNG", caption = "Battle" },
   { image = "Showcase/2022 - Dragon Game/Battle Preparation.PNG", caption = "Battle formation" },
@@ -142,31 +161,43 @@ text = "Dockable IDE-style UI with graph and code editors for IEC 61131-3. The p
 # Engineering notes: one problem each. They open on a click, so the title must say what the problem was.
 # Keep to facts from the resume; `text` can have several paragraphs (blank line between them).
 [[notes]]
+id = "knockback"
+game = "pantheon"
 title = "A knockback loop that only showed up at high ping"
 where = "Pantheon, networking"
-text = """At high ping, knockback into slopes and hills could loop between the client and the server state machines.
+text = """**The symptom.** At high latency, a player knocked back into a slope could get stuck in a loop. The terrain mattered, but so did the timing of the network messages.
 
-I mapped the client-server interaction timeline step by step to find where the two sides disagreed, then fixed it with a guard condition."""
+**The investigation.** I drew the client and server state transitions on one timeline. Following the same knockback on both sides showed where the two state machines disagreed and kept the interaction going.
+
+**The fix.** I added a guard condition to stop the repeated transition. The useful debugging tool here was a drawing of the order of events."""
 tags = ["Client-server", "State machines", "Network physics"]
 
 [[notes]]
+id = "city-ai"
+game = "bcw"
 title = "150–200 NPCs at once in a mobile open world"
 where = "Block City Wars 2, AI"
-text = """
-A colleague and I built the single-player NPC system from scratch on ECS (Morpeh), with some Jobs and Burst. It usually runs 150–200 peaceful and hostile characters at once, and up to 300 when designers want.
+text = """**The budget.** A colleague and I spent six months building the single-player simulation. A typical scene runs 150–200 characters, with room for designers to push it to 300.
 
-The world is split into chunks. A shot, a sighting or a hit becomes an event component in the ECS world, and the AI, spawning, pursuit and a GTA-style wanted level react to it. Designers set up districts, spawners and routes with editor tools I built for them."""
+**How the city reacts.** The world is divided into chunks. A sighting or a hit becomes an event component in Morpeh ECS. Systems for NPC behavior, spawning and pursuit can react to that event. We used Jobs and Burst for parts of the simulation.
+
+**How designers use it.** I built custom inspectors and scene gizmos so designers could place spawners, define districts and lay out patrol routes in Unity. I also trained the team to use them."""
 tags = ["ECS (Morpeh)", "Jobs and Burst", "NPC AI"]
 
 [[notes]]
+id = "memory"
+game = "cq"
 title = "Cutting memory from 4 GB to 2 GB"
 where = "Combat Quest, performance"
-text = """Combat Quest used about 4 GB of memory, and older devices could no longer run it.
+text = """**The constraint.** Older phones could no longer run Combat Quest. The game was using roughly 4 GB of memory.
 
-Profiling plus graphics and UI optimization brought it down to about 2 GB and restored support for those devices."""
+**The work.** I profiled the game and optimized graphics and UI. I also reduced the build size, a separate concern from the memory the running game needed.
+
+**The result.** Memory use fell to about 2 GB. The most useful measure of that change was that players on older devices could run the game again."""
 tags = ["Profiling", "Memory", "Low-end devices"]
 
 [[notes]]
+id = "scada"
 title = "An IDE-style interface inside Unity"
 where = "SuperSCADA, tools"
 text = """An industrial SCADA suite needs dockable panels, lists, hierarchies and code editors. Unity has none of them out of the box.
@@ -175,6 +206,8 @@ I proposed Unity for the product, built the first prototype alone, and wrote gra
 tags = ["Unity UI", "Graph editors", "IEC 61131-3"]
 
 [[notes]]
+id = "offers"
+game = "cq"
 title = "Offers that tripled monthly revenue"
 where = "Combat Quest, monetization"
 text = """The old offers system gave players no reason to buy, and its code was a declarative builder that nobody could maintain.
@@ -183,6 +216,8 @@ I rewrote it: special offers, a battle pass, a shop page and time-limited offers
 tags = ["LiveOps", "Monetization", "Config-driven"]
 
 [[notes]]
+id = "mail"
+game = "pantheon"
 title = "In-game mail from the database to the UI"
 where = "Pantheon, MMO systems"
 text = """Mail in an MMORPG carries items and coins between players, so nothing can be lost or duplicated on the way.
@@ -191,6 +226,8 @@ I owned it end to end: MS SQL Server tables and stored-procedure contracts, netw
 tags = ["SQL Server", "Networking", "Full stack in a game"]
 
 [[notes]]
+id = "garage"
+game = "bcw"
 title = "A shop menu that never hitches"
 where = "Block City Wars 2, UI"
 text = """The Arsenal and the Garage let players buy, preview, compare and upgrade weapons, vehicles and attachments, on many devices and in many languages.
@@ -202,7 +239,7 @@ tags = ["NGUI", "Performance", "Photon"]
 [[projects]]
 title = "Cedar Station"
 status = "In development"       # Released | In development | Prototype | Experiment | Concept
-text = "My own cinematic indie game, set in the Pacific Northwest that is still new to me. You play Russell, an opossum who is scared of everything. In pre-production: I wrote my own dependency injection and the base architecture with saves, input and the player controller, started adaptive audio, and modeled and rigged Russell myself in Blender. I share progress in my devlog, Dev Dairy Diary."
+text = "Russell is an opossum who’s afraid of almost everything. Now strange things are happening in his small town in the Pacific Northwest. I modeled and rigged Russell in Blender, built the player controller, input and saves in Unity, and started work on adaptive audio."
 stack = "Unity 6, URP, Cinemachine, Blender, Auto-Rig Pro"
 image = "photos/2026-cedar-station-menu.jpg"        # set to a Showcase path once a screenshot exists
 alt = "Cedar Station main menu: a night forest and a radio tower with a red light"
@@ -212,7 +249,7 @@ link_url = "https://vchudaev.dev/story/#cedar-station-and-russell"
 [[projects]]
 title = "Cedar Clerk"
 status = "Released"
-text = "Publishing platform for indie creators: multi-tenant blogs and one-click publishing to four social networks. Built with AI coding agents under my direction; it got paying subscribers."
+text = "I launched a publishing platform for indie creators and gained paying subscribers. Creators can run their own blogs and publish to four social networks in one click. I directed AI coding agents during development."
 stack = "ASP.NET Core, Angular, 1,700+ xUnit tests, Playwright"
 image = "Showcase/2026 - Cedar Clerk/Cedar Clerk .png"
 alt = "Cedar Clerk sign-in screen"
@@ -236,7 +273,7 @@ stack = "Rust"
 [[projects]]
 title = "Cedar Hub"
 status = "In development"
-text = "My macOS toolkit for Cedar Station: design docs with AI actions, a task board linked to git, moodboards and maps, a media library, AI image, sound and 3D generation, and Unity and Blender control over MCP. I designed it and made every call; Claude Code wrote most of the Rust."
+text = "I designed this macOS toolkit to keep Cedar Station’s design notes, Git-linked tasks, maps and assets together. It connects to Unity and Blender through MCP. Claude Code wrote most of the Rust under my direction."
 stack = "Rust, Rune UI, SQLite, MCP"
 image = "photos/2026-cedar-hub-editor.png"
 alt = "Cedar Hub: Markdown editor with AI actions and a project file tree"
@@ -266,8 +303,8 @@ body_font = "Inter"
 radius = 10                   # corner radius of pictures, px
 
 [hero]
-headline = "I build the systems behind the play."
-intro = "Hey, I'm **Viacheslav Chudaev**, but everyone calls me **Slava**. I'm a gameplay engineer based in Portland, Oregon."
+headline = "I make games and the tools to build them."
+intro = "I'm **Slava Chudaev**. I've spent 10+ years building software, including 7+ years making games and tools with **Unity and C#**."
 primary_label = "Explore my work"
 primary_href = "#work"
 resume_label = "View resume"
@@ -283,16 +320,13 @@ id = "work"
 nav = "Work"
 kicker = "Commercial projects"
 title = "Selected work"
-intro = "Different games, different challenges, the same curiosity. Here's a closer look at the projects I've helped build and the engineering behind them."
-photo = "work-event.jpg"           # optional wide photo under the section title (src/assets/photos/)
-photo_alt = "Slava and a colleague looking at a laptop at a Cubic Games event"
-photo_caption = "At a Cubic Games event, December 2023."
+intro = ""
 [[sections]]
 id = "tools"
-nav = ""
+nav = "Engineering"
 kicker = "Engineering"
 title = "Problems I liked solving"
-intro = "Short notes on how I work through technical problems. Open one to read more."
+intro = ""
 tools_title = "Tools I built for designers"
 dark = true
 [[sections]]
@@ -301,10 +335,13 @@ nav = "Workshop"
 kicker = "Personal projects"
 title = "The Workshop"
 intro = "The things I build when nobody asks me to."
-lead = "Not everything I make starts with a production roadmap. Sometimes it starts with a strange idea, a technical question, or a tool I wish existed. This is where I try out game mechanics, experiment with sound, build developer tools and work on my own indie game."
+lead = ""
 note = "This site is a workshop project too: built with Astro, served from a Raspberry Pi at home through Cloudflare Tunnel. The details are on the [Uses](/uses/) page."
 [[sections]]
 id = "skills"
+photo = "work-event.jpg"
+photo_alt = "Slava and a colleague at a Cubic Games event"
+photo_caption = "At a Cubic Games event, December 2023."
 nav = "About"
 kicker = "About"
 title = "An engineer with a soft spot for video games"
@@ -315,11 +352,11 @@ show_skills = false
 [about]
 photo = "about-bar.jpg"            # src/assets/photos/; shown under the About text
 photo_alt = "Slava Chudaev, smiling, in a dark patterned shirt"
-text = """My career started far from the games industry. I worked with industrial equipment, hardware, communication protocols and software that had to work reliably in the real world.
+text = """My first engineering job involved meters, industrial controllers and communication protocols. These days I still trace messages between machines, usually to figure out why a player got stuck on a hill.
 
-That experience shaped how I approach game development today. I enjoy understanding how systems work, solving difficult technical problems, and turning complex requirements into something that feels intuitive to players.
+At 15 I co-directed, shot and edited a Half-Life machinima. I still love working with cameras and sound. Now I get to try both in Cedar Station.
 
-I've been making games since school, from a GameMaker maze and a Flash Battle City remake to a Half-Life machinima I co-directed, shot and edited at 15. Outside of work I'm developing my own cinematic indie game, modeling its characters in Blender, experimenting with synthesizers, and building tools that make game development a little more enjoyable. I'm most interested in the place where engineering, creativity and play meet."""
+When I'm not working on someone else's game, I'm usually making my own. Or building a tool for it."""
 
 # "What I enjoy building": interests, not a skills list.
 [[interests]]
@@ -359,8 +396,8 @@ label = "Engineering tools"
 items = "Git, Unity Profiler, Xcode Memory Profiler, NUnit, xUnit, Playwright, CI/CD, Claude Code, Codex"
 
 [contact]
-title = "Let's make something worth playing."
-text = "I'm interested in joining a team that cares about thoughtful gameplay, solid engineering and memorable experiences for players. I'm based in Portland, Oregon, and open to remote work or relocating within the U.S. Feel free to reach out. I'd love to hear what you're building."
+title = "Looking for a gameplay engineer?"
+text = "I’m based in Portland, Oregon, and open to remote work or relocation within the U.S. Tell me about your game and the systems you need help building."
 
 [footer]
 text = ""                     # empty = "© year name, location"
@@ -372,7 +409,7 @@ slug = "story"
 title = "My Story"
 nav = "Story"
 file = "src/content/pages/story.md"
-in_nav = true
+in_nav = false
 in_footer = true
 [[pages]]
 slug = "archive"
