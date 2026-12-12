@@ -8,6 +8,9 @@ const { P, page } = await buildData();
 const pdf = P.contact.find((c) => c[0] === 'Resume PDF');
 const pdfHref = pdf ? `/${pdf[2]}` : '';
 // The line above the headline already names the city.
+const shortcuts = P.about_links.filter(([, href]: string[]) =>
+  ['/story/', '/archive/', '/uses/'].includes(href)
+);
 const facts = P.meta.filter((m) => m !== P.location);
 const linkedNotes = P.sections.some(s => s.id === 'tools') ? P.notes : [];
 const lead = P.projects[0];
@@ -27,6 +30,11 @@ const rest = P.projects.slice(1);
         {pdf && P.hero.show_resume && <a class="btn o" href={pdfHref}>{P.hero.resume_label}</a>}
         {P.email && <a class="lnk" href={`mailto:${P.email}`}>{P.email}</a>}
       </div>
+      {shortcuts.length > 0 && <nav class="shortcuts" aria-label="Personal pages">
+        {shortcuts.map(([label, href]: string[]) => (
+          <a href={href}><span>{label}</span><span aria-hidden="true">→</span></a>
+        ))}
+      </nav>}
       {facts.length > 0 && <ul class="facts">{facts.map((m) => <li set:html={m} />)}</ul>}
     </div>
     <div class="shots3">{P.cases.slice(0, 3).map((c, i) => (
@@ -121,3 +129,31 @@ const rest = P.projects.slice(1);
     <ul class="cl">{P.contact.map((c) => <li><span>{c[0]}</span><a href={c[2].startsWith('resume/') ? `/${c[2]}` : c[2]} set:html={c[1]} /></li>)}</ul>
   </div></section>
 </Base>
+
+<style>
+  .shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 clamp(14px, 4vw, 32px);
+    margin: 12px 0 -12px;
+  }
+  .shortcuts a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--green);
+    font-size: clamp(14px, 3.7vw, 16px);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .shortcuts a:is(:hover, :focus-visible) span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 360px) {
+    .shortcuts { gap: 0 10px; }
+    .shortcuts a { gap: 3px; }
+  }
+</style>
