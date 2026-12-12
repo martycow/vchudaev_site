@@ -15,9 +15,9 @@ description: The tools, computers and gear I work with.
 - **Mac mini M6** (32 GB), my main machine for work.
 - **Asus ROG Strix G16** laptop (32 GB, RTX 4060) for Unreal and Windows.
 - I'm at home in **Windows**, **macOS** and **Linux**.
+- **Raspberry Pi 4** with an electronics kit, a **Busy Bar** on the desk and **Govee** lights.
 
 ![My desk in Portland](photos/desk-portland.jpg)
-- **Raspberry Pi 4** with an electronics kit, a **Busy Bar** on the desk and **Govee** lights.
 
 ## Camera, sound and music
 

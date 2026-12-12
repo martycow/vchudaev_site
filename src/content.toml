@@ -41,7 +41,7 @@ summary = "I worked on how players move through the world and how they exchange 
 bullets = [
   "**Mail and trading.** I built the UI, network serialization and SQL Server storage. Mail reached the public test realms.",
   "**Traversal.** I reworked ladders, slopes and ledge detection, and fixed a knockback loop at high latency.",
-  "I designed SQL schemas and migrated player data across the shared MMO codebase.",
+  "I designed SQL schemas and the player-data migration for the shared MMO codebase.",
 ]
 title = "Pantheon: Rise of the Fallen"
 short = "Pantheon"
